@@ -1,0 +1,126 @@
+/* Style général de la page */
+
+body {
+  font-family: 'Rudik', Arial, sans-serif;
+  margin: 0;
+  background-color: #121212;
+  color: white;
+  overflow-x: hidden;
+}
+
+.home {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px; /* Augmenter l'espacement du bas */
+  padding-left: 40px; /* Ajouter plus d'espacement à gauche */
+  padding-top: 20px; /* Ajouter de l'espacement du haut */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f5f5f5;
+  margin-left: 2%; /* Ajouter un espacement supplémentaire à gauche du logo */
+}
+
+.nav-icons {
+  display: flex;
+  gap: 30px; /* Espacement plus grand entre les icônes */
+  margin-right: 2%; /* Ajouter un peu de marge à droite */
+}
+
+.nav-icons img {
+  width: 25px; /* Augmenter la taille des icônes */
+  height: 25px;
+}
+
+/* Section couverture */
+.cover-section {
+  background-color: #333;
+  padding: 50px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+.cover-text {
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+/* Espacement du carrousel et des éléments tendances */
+.trending {
+  margin-top: 60px; /* Plus d'espacement par rapport à la section au-dessus */
+  padding: 20px 0;
+  padding-left: 40px; /* Plus d'espace à gauche */
+}
+
+.trending h2 {
+  font-size: 1.5rem; /* Agrandir le titre */
+  margin-bottom: 30px; /* Augmenter l'espacement sous le titre */
+  margin-left: 40px; /* Espacer encore plus le titre de la gauche */
+}
+
+/* Style du carrousel */
+.carousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 20px; /* Pour espacer les images du bord */
+}
+
+.carousel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s ease-in-out;
+  margin: 0 40px; /* Augmenter l'espace entre les images */
+}
+
+.carousel-item img {
+  border-radius: 20px; /* Bords arrondis */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+/* Taille du jeu au centre - Carrousel très grand */
+.carousel-item.center img {
+  width: 400px; /* Augmenter encore la taille de l'image au centre */
+  height: 600px;
+  transform: scale(1.0); /* Légèrement plus grand */
+}
+
+/* Taille des jeux sur les côtés - Réduits mais visibles */
+.carousel-item.small img {
+  width: 280px; /* Augmenter légèrement la taille des images latérales */
+  height: 400px;
+  opacity: 0.7;
+}
+
+/* Flèches de navigation */
+.arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  margin: 0 30px; /* Plus d'espace entre les flèches et le carrousel */
+}
+
+.arrow img {
+  width: 50px; /* Augmenter la taille des flèches */
+  height: 50px;
+  transition: transform 0.3s ease;
+}
+
+.arrow:hover img {
+  transform: scale(1.1);
+}
