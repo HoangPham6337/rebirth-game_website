@@ -1,104 +1,175 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from "react";
 import './Home.css';
 
-const trendingGames = [
-  {
-    id: 1,
-    title: 'LIKE A DRAGON',
-    coverUrl: '/images/yakuza_like_a_dragon.jpg',
-  },
-  {
-    id: 2,
-    title: 'YAKUZA 0',
-    coverUrl: '/images/yakuza_0.jpg',
-  },
-  {
-    id: 3,
-    title: 'YAKUZA KIWAMI 2',
-    coverUrl: '/images/yakuza_2.jpg',
-  },
-  // Ajoute d'autres jeux ici
-];
-
-function Home() {
-  const [currentGameIndex, setCurrentGameIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      nextGame();
-    }, 5000); // Défiler toutes les 5 secondes
-    return () => clearInterval(interval);
-  }, [currentGameIndex]);
-
-  const nextGame = () => {
-    setCurrentGameIndex((prevIndex) => (prevIndex + 1) % trendingGames.length);
-  };
-
-  const prevGame = () => {
-    setCurrentGameIndex(
-      (prevIndex) =>
-        (prevIndex - 1 + trendingGames.length) % trendingGames.length
-    );
-  };
-
-  // Calcul des indices des jeux visibles
-  const previousGameIndex = (currentGameIndex - 1 + trendingGames.length) % trendingGames.length;
-  const nextGameIndex = (currentGameIndex + 1) % trendingGames.length;
+function Home({ images }) {
+  const imagesGroup1 = images.slice(0, 3);
+  const imagesGroup2 = images.slice(3, 6);
+  const imagesGroup3 = images.slice(6, 9);
 
   return (
     <div className="home">
       <header className="header">
-        <div className="logo">MyGameList</div>
-        <nav className="nav-icons">
-          <a href="/search"><i className="icon-search"><img src="/images/search.svg" alt="search" /></i></a>
-          <a href="/favorites"><i className="icon-favorite"><img src="/images/favorite.svg" alt="favorite" /></i></a>
-          <a href="/login"><i className="icon-login"><img src="/images/profile.svg" alt="login" /></i></a>
-        </nav>
-      </header>
+  <div className="logo">
+    <span className="logo-text">GameVerse</span>
+    <img src="/images/logo.png" alt="Logo" className="logo-img" />
+  </div>
+  <nav className="nav-icons">
+    <a href="/search">
+      <i className="icon-search">
+        <img src="/images/search.svg" alt="search" />
+      </i>
+    </a>
+    <a href="/favorites">
+      <i className="icon-favorite">
+        <img src="/images/favorite.svg" alt="favorite" />
+      </i>
+    </a>
+    <a href="/login">
+      <i className="icon-login">
+        <img src="/images/profile.svg" alt="login" />
+      </i>
+    </a>
+  </nav>
+</header>
 
       <div className="cover-section">
-        <div className="cover-placeholder">
-          {/* Remplace ceci par une image explicative */}
-          <div className="cover-text">Découvrez et explorez vos jeux préférés</div>
+        <img
+          src="/images/affiche3.jpg"
+          alt="Découvrez les jeux"
+          className="cover-image"
+        />
+        <div className="cover-text">
+          <h1 className="main-title">
+            Découvrez les Meilleurs Jeux Vidéo<br />
+            <span className="secondary-title">Trouvez. Explorez et Favorisez vos Nouveautés !</span>
+          </h1>
+          <p className="sub-title">
+            Explorez des milliers de jeux vidéos dans toutes les catégories. Trouvez
+            ce qui vous correspond le mieux grâce à notre moteur de recherche
+            intuitif.<br /> Découvrez les jeux les mieux notés dans chaque catégorie et
+            consultez les classements les plus populaires pour ne jamais manquer les
+            incontournables.
+          </p>
         </div>
       </div>
 
       <section className="trending">
-        <h2>Les jeux les plus appreciés</h2>
-        <div className="carousel">
-          <button className="arrow left" onClick={prevGame}>
-            <img src="/images/arrow-left.svg" alt="Précédent" />
-          </button>
-          
-          <div className="carousel-item small">
-            <img
-              src={trendingGames[previousGameIndex].coverUrl}
-              alt={trendingGames[previousGameIndex].title}
-            />
-            <h3>{trendingGames[previousGameIndex].title}</h3>
-          </div>
-
-          <div className="carousel-item center">
-            <img
-              src={trendingGames[currentGameIndex].coverUrl}
-              alt={trendingGames[currentGameIndex].title}
-            />
-            <h3>{trendingGames[currentGameIndex].title}</h3>
-          </div>
-
-          <div className="carousel-item small">
-            <img
-              src={trendingGames[nextGameIndex].coverUrl}
-              alt={trendingGames[nextGameIndex].title}
-            />
-            <h3>{trendingGames[nextGameIndex].title}</h3>
-          </div>
-
-          <button className="arrow right" onClick={nextGame}>
-            <img src="/images/arrow-right.svg" alt="Suivant" />
-          </button>
+        <h2>Les jeux les plus appréciés</h2>
+        <div className="carousel-container">
+          <Carousel images={imagesGroup1} />
+          <Carousel images={imagesGroup2} />
+          <Carousel images={imagesGroup3} />
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">
+            <img src="/images/logo.png" alt="Logo" className="footer-logo-img" />
+          </div>
+          <div className="footer-links">
+            <ul>
+              <li><a href="/about">À propos</a></li>
+              <li><a href="/terms">Conditions d'utilisation</a></li>
+              <li><a href="/privacy">Politique de confidentialité</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div className="footer-socials">
+            <a href="https://facebook.com" target="_blank" className="social-icon">Facebook</a>
+            <a href="https://twitter.com" target="_blank" className="social-icon">Twitter</a>
+            <a href="https://instagram.com" target="_blank" className="social-icon">Instagram</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; 2024 GameVerse. Tous droits réservés.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function Carousel({ images }) {
+  const [current, setCurrent] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  let timeOut = null;
+
+  useEffect(() => {
+    timeOut =
+      autoPlay &&
+      setTimeout(() => {
+        slideRight();
+      }, 2500);
+  }, [current, autoPlay]);
+
+  const slideRight = () => {
+    setCurrent((current + 1) % images.length);
+  };
+
+  const slideLeft = () => {
+    setCurrent((current - 1 + images.length) % images.length);
+  };
+
+  return (
+    <div
+      className="carousel"
+      onMouseEnter={() => {
+        setAutoPlay(false);
+        clearTimeout(timeOut);
+      }}
+      onMouseLeave={() => {
+        setAutoPlay(true);
+      }}
+    >
+      <div className="carousel_wrapper">
+        {images.map((image, index) => (
+          <div
+            key={index}
+            className={
+              index === current
+                ? "carousel_card carousel_card-active"
+                : "carousel_card"
+            }
+          >
+            <img className="card_image" src={image.image} alt="" />
+            <div className="card_overlay">
+              <h2 className="card_title">{image.title}</h2>
+            </div>
+
+            {/* Flèches et Dots intégrés au même niveau */}
+            {index === current && (
+              <>
+                <button
+                  className="carousel_arrow carousel_arrow_left"
+                  onClick={slideLeft}
+                >
+                  &lsaquo;
+                </button>
+                <button
+                  className="carousel_arrow carousel_arrow_right"
+                  onClick={slideRight}
+                >
+                  &rsaquo;
+                </button>
+                <div className="carousel_pagination">
+                  {images.map((_, dotIndex) => (
+                    <div
+                      key={dotIndex}
+                      className={
+                        dotIndex === current
+                          ? "pagination_dot pagination_dot-active"
+                          : "pagination_dot"
+                      }
+                      onClick={() => setCurrent(dotIndex)}
+                    ></div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

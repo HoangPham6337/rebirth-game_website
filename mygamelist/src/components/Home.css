@@ -1,5 +1,3 @@
-/* Style général de la page */
-
 body {
   font-family: 'Rudik', Arial, sans-serif;
   margin: 0;
@@ -21,12 +19,19 @@ body {
   padding-top: 20px; /* Ajouter de l'espacement du haut */
 }
 
-.logo {
-  font-size: 1.5rem;
+
+.logo-text {
+  display: inline-block;
+  font-size: 2rem;
   font-weight: bold;
-  color: #f5f5f5;
-  margin-left: 2%; /* Ajouter un espacement supplémentaire à gauche du logo */
+  color: white;
 }
+
+.logo-img {
+  display: none; /* Masquer le logo par défaut */
+}
+
+
 
 .nav-icons {
   display: flex;
@@ -41,86 +46,405 @@ body {
 
 /* Section couverture */
 .cover-section {
+  position: relative;
   background-color: #333;
-  padding: 50px;
   text-align: center;
   border-radius: 10px;
   margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%; /* Le conteneur occupe toute la largeur disponible */
+  height: 50vw; /* La hauteur est proportionnelle à la largeur de la fenêtre */
+  max-height: 600px; /* Limite maximale pour des grands écrans */
 }
 
-.cover-text {
-  font-size: 1.5rem;
-  color: #aaa;
+/* Image de fond */
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
+
+/* Texte superposé */
+.cover-text {
+  position: absolute;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  padding: 0 10px; /* Assure une bonne lisibilité */
+  max-width: 80%; /* Limite la largeur du texte pour éviter qu'il soit trop large */
+}
+
+/* Grand titre */
+.main-title {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+/* Petit titre */
+.sub-title {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
 
 /* Espacement du carrousel et des éléments tendances */
 .trending {
   margin-top: 60px; /* Plus d'espacement par rapport à la section au-dessus */
-  padding: 20px 0;
-  padding-left: 40px; /* Plus d'espace à gauche */
+
+
 }
 
 .trending h2 {
-  font-size: 1.5rem; /* Agrandir le titre */
+
   margin-bottom: 30px; /* Augmenter l'espacement sous le titre */
   margin-left: 40px; /* Espacer encore plus le titre de la gauche */
 }
 
+/* Container for all carousels */
+.carousel-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top:60px;
+  border-radius: 15px;
+  margin-bottom:60px;
+}
 /* Style du carrousel */
 .carousel {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   position: relative;
+  width: 100%;
+  height: 800px;
+  max-width: 85%;
+  border-radius: 15px;
+  margin: 0 auto;
   overflow: hidden;
-  max-width: 100%;
-  padding: 20px; /* Pour espacer les images du bord */
+ 
+  transition: all 0.3s ease; 
 }
 
-.carousel-item {
+.carousel_wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cartes de carrousel */
+.carousel_card {
+  border-radius: 15px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.5s ease-in-out;
-  margin: 0 40px; /* Augmenter l'espace entre les images */
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.carousel-item img {
-  border-radius: 20px; /* Bords arrondis */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
+.carousel_card-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: visible;
 }
 
-/* Taille du jeu au centre - Carrousel très grand */
-.carousel-item.center img {
-  width: 400px; /* Augmenter encore la taille de l'image au centre */
-  height: 600px;
-  transform: scale(1.0); /* Légèrement plus grand */
+/* Image dans chaque carte */
+.card_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
 }
 
-/* Taille des jeux sur les côtés - Réduits mais visibles */
-.carousel-item.small img {
-  width: 280px; /* Augmenter légèrement la taille des images latérales */
-  height: 400px;
-  opacity: 0.7;
+/* Overlay de la carte */
+.card_overlay {
+  justify-content: start;
+  position: absolute;
+  width: 100%;
+  height: 95%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  padding: 40px 0;
+  align-items: flex-end;
 }
 
-/* Flèches de navigation */
-.arrow {
-  background: none;
+.card_overlay .card_title{
+  font-size: 18px;
+  margin-bottom:50px;
+  
+}
+
+/* Flèches */
+.carousel_arrow {
+  position: absolute;
+  font-size: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  background-color: transparent;
+  color: white;
   border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   cursor: pointer;
-  outline: none;
-  margin: 0 30px; /* Plus d'espace entre les flèches et le carrousel */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10; 
 }
 
-.arrow img {
-  width: 50px; /* Augmenter la taille des flèches */
-  height: 50px;
-  transition: transform 0.3s ease;
+.carousel_arrow_left {
+  left: 10px;
 }
 
-.arrow:hover img {
-  transform: scale(1.1);
+.carousel_arrow_right {
+  right: 10px;
+}
+
+/* Pagination dots */
+.carousel_pagination {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.pagination_dot {
+  width: 12px;
+  height: 12px;
+  background-color: #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.pagination_dot-active {
+  background-color: steelblue;
+}
+
+.pagination_dot:hover {
+  transform: scale(1.2);
+}
+
+
+
+/* Footer Principal */
+/* Footer Principal */
+.footer {
+  
+  color: white;
+  width: 100%; /* Le footer prend toute la largeur de la page */
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  bottom: 0;
+}
+
+/* Contenu du Footer */
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0; /* Espacement autour du contenu du footer */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Logo dans le footer */
+.footer-logo {
+  flex: 1;
+}
+
+.footer-logo-img {
+  max-width: 150px; /* Taille du logo */
+}
+
+/* Liens du footer */
+.footer-links {
+  flex: 2;
+  text-align: center;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 10px 0;
+}
+
+.footer-links ul li a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.footer-links ul li a:hover {
+  color: #f5f5f5;
+}
+
+/* Réseaux sociaux */
+.footer-socials {
+  flex: 1;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.social-icon {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.social-icon:hover {
+  color: #f5f5f5;
+}
+
+/* Footer bas (copyright) */
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  padding-bottom: 10px;
+}
+
+
+
+/* Pour les écrans larges (PC) */
+@media (min-width: 769px) {
+  .carousel-container {
+    grid-template-columns: repeat(3, 1fr); /* Trois carrousels par ligne */
+    gap: 30px; /* Espacement entre les carrousels */
+    justify-items: center; /* Centre les carrousels dans leur conteneur */
+  }
+
+  .carousel {
+    height: 40vw; /* Hauteur proportionnelle à la largeur de la fenêtre */
+    max-height: 1000px; /* Limite la hauteur sur les très grands écrans */
+    max-width: 85%; /* Réduit la largeur si la fenêtre est trop grande */
+    margin: 10px auto; /* Centre le carrousel dans sa colonne */
+  }
+}
+
+@media (max-width: 715px) {
+  .secondary-title {
+    display: none; /* Cache uniquement la deuxième partie du titre */
+  }
+
+  .sub-title {
+    display: none; /* Cache aussi le sous-titre */
+  }
+
+  .main-title {
+    font-size: 2rem; /* Ajuste la taille du titre principal pour compenser */
+  }
+}
+/* Pour les écrans moyens (tablettes) */
+@media (max-width: 768px) {
+  .header {
+    padding-left: 0;  /* Aucune marge à gauche */
+    margin-left: 0;   /* Aucune marge à gauche */
+  }
+  .logo-text {
+    display: none; /* Masquer le texte sur les petits écrans */
+  }
+
+  .logo-img {
+    display: inline-block; /* Afficher le logo */
+    max-width: 120px; /* Ajustez la taille du logo à votre convenance */
+  }
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+    margin-top: 15px;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+
+  .sub-title {
+    font-size: 1rem;
+  }
+
+  .carousel-container {
+    justify-items: center;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .carousel {
+    max-width: 90%;
+    margin: 10px;
+    height: 60vw; /* Ajuster la hauteur pour rester proportionnel */
+  }
+
+  .carousel_arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+
+  .pagination_dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Pour les petits écrans (mobiles) */
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 1.4rem;
+  }
+
+  .sub-title {
+    display: none;
+  }
+
+   .secondary-title {
+    display: none; /* Cache uniquement la deuxième partie du titre */
+  }
+
+  .carousel-container {
+    grid-template-columns: 1fr;
+    gap:20px;
+    justify-items: center
+  }
+
+  .carousel {
+    height: 70vw;
+    margin: 20px 0;
+    max-width: 90%;
+  }
+
+  .carousel_arrow {
+    width: 25px;
+    height: 25px;
+    font-size: 15px;
+  }
+
+  .pagination_dot {
+    width: 6px;
+    height: 6px;
+  }
 }
