@@ -12,20 +12,29 @@ const mongoURI = `mongodb://localhost:27017/${dbName}`;
 mongoose
   .connect(mongoURI)
   .then(async () => {
-    console.log("Connecté à MongoDB");
+    console.log("✅ Connecté à MongoDB");
     await mongoose.connection.db.dropDatabase(); // Suppression de la base
-    console.log(`Base de données "${dbName}" supprimée et prête pour une nouvelle importation.`);
+    console.log(`🗑️  Base de données "${dbName}" supprimée et prête pour une nouvelle importation.`);
     await importData(); // Importer les données JSON
     process.exit(0); // Terminer après le traitement
   })
   .catch((error) => {
-    console.error("Erreur de connexion MongoDB:", error);
+    console.error("❌ Erreur de connexion MongoDB:", error);
     process.exit(1);
   });
 
-// Définir un schéma pour les jeux
+// Schéma pour gérer le compteur d'ID
+const counterSchema = new mongoose.Schema({
+  name: { type: String, required: true }, // Nom du compteur (exemple : "gameId")
+  seq: { type: Number, required: true }, // Dernier ID utilisé
+});
+
+const Counter = mongoose.model("Counter", counterSchema);
+
+// Schéma pour les jeux
 const gameSchema = new mongoose.Schema({
-  title: String,
+  id: { type: Number, unique: true }, // ID incrémental
+  title: { type: String, required: true },
   description: String,
   platforms: [String],
   platform_logos: [
@@ -68,10 +77,25 @@ const gameSchema = new mongoose.Schema({
   total_rating_count: Number,
 });
 
-// Ajouter des index pour optimiser les recherches
-gameSchema.index({ platforms: 1 });
-gameSchema.index({ release_date: -1 });
-gameSchema.index({ total_rating: -1 });
+// Middleware : incrémenter automatiquement l'ID avant d'insérer un jeu
+gameSchema.pre("save", async function (next) {
+  if (this.isNew) {
+    try {
+      const counter = await Counter.findOneAndUpdate(
+        { name: "gameId" },        // Nom du compteur
+        { $inc: { seq: 1 } },      // Incrémenter `seq` de 1
+        { new: true, upsert: true } // Crée un document si inexistant
+      );
+
+      this.id = counter.seq; // Assigner le prochain ID
+      next();
+    } catch (error) {
+      next(error); // Transmettre l'erreur
+    }
+  } else {
+    next(); // Pas de modification si ce n'est pas un nouveau document
+  }
+});
 
 const Game = mongoose.model("Game", gameSchema);
 
@@ -87,13 +111,28 @@ async function importData() {
       release_date: isValidDate(game.release_date) ? new Date(game.release_date) : null,
     }));
 
+    // Gérer l'incrémentation manuelle des IDs
+    let counter = await Counter.findOneAndUpdate(
+      { name: "gameId" },
+      { $inc: { seq: cleanedData.length } }, // Réserve une plage pour les IDs
+      { new: true, upsert: true }
+    );
+
+    let currentId = counter.seq - cleanedData.length + 1;
+
+    const dataWithIds = cleanedData.map((game) => ({
+      ...game,
+      id: currentId++, // Ajouter un ID incrémental
+    }));
+
     // Insérer les données dans la collection
-    await Game.insertMany(cleanedData);
-    console.log("Données importées avec succès !");
+    await Game.insertMany(dataWithIds);
+    console.log("✅ Données importées avec succès !");
   } catch (error) {
-    console.error("Erreur lors de l'import des données :", error);
+    console.error("❌ Erreur lors de l'import des données :", error);
   }
 }
+
 
 // Fonction utilitaire pour vérifier si une date est valide
 function isValidDate(date) {
