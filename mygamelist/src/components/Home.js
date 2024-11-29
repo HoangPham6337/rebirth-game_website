@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import './Home.css';
+import React from "react";
+import "./Home.css";
+import Carousel from "./Carousel";
 
 function Home({ images }) {
   const imagesGroup1 = images.slice(0, 3);
@@ -9,28 +10,28 @@ function Home({ images }) {
   return (
     <div className="home">
       <header className="header">
-  <div className="logo">
-    <span className="logo-text">GameVerse</span>
-    <img src="/images/logo.png" alt="Logo" className="logo-img" />
-  </div>
-  <nav className="nav-icons">
-    <a href="/search">
-      <i className="icon-search">
-        <img src="/images/search.svg" alt="search" />
-      </i>
-    </a>
-    <a href="/favorites">
-      <i className="icon-favorite">
-        <img src="/images/favorite.svg" alt="favorite" />
-      </i>
-    </a>
-    <a href="/login">
-      <i className="icon-login">
-        <img src="/images/profile.svg" alt="login" />
-      </i>
-    </a>
-  </nav>
-</header>
+        <div className="logo">
+          <span className="logo-text">GameVerse</span>
+          <img src="/images/logo.png" alt="Logo" className="logo-img" />
+        </div>
+        <nav className="nav-icons">
+          <a href="/search">
+            <i className="icon-search">
+              <img src="/images/search.svg" alt="search" />
+            </i>
+          </a>
+          <a href="/favorites">
+            <i className="icon-favorite">
+              <img src="/images/favorite.svg" alt="favorite" />
+            </i>
+          </a>
+          <a href="/login">
+            <i className="icon-login">
+              <img src="/images/profile.svg" alt="login" />
+            </i>
+          </a>
+        </nav>
+      </header>
 
       <div className="cover-section">
         <img
@@ -86,90 +87,6 @@ function Home({ images }) {
           <p>&copy; 2024 GameVerse. Tous droits réservés.</p>
         </div>
       </footer>
-    </div>
-  );
-}
-
-function Carousel({ images }) {
-  const [current, setCurrent] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  let timeOut = null;
-
-  useEffect(() => {
-    timeOut =
-      autoPlay &&
-      setTimeout(() => {
-        slideRight();
-      }, 2500);
-  }, [current, autoPlay]);
-
-  const slideRight = () => {
-    setCurrent((current + 1) % images.length);
-  };
-
-  const slideLeft = () => {
-    setCurrent((current - 1 + images.length) % images.length);
-  };
-
-  return (
-    <div
-      className="carousel"
-      onMouseEnter={() => {
-        setAutoPlay(false);
-        clearTimeout(timeOut);
-      }}
-      onMouseLeave={() => {
-        setAutoPlay(true);
-      }}
-    >
-      <div className="carousel_wrapper">
-        {images.map((image, index) => (
-          <div
-            key={index}
-            className={
-              index === current
-                ? "carousel_card carousel_card-active"
-                : "carousel_card"
-            }
-          >
-            <img className="card_image" src={image.image} alt="" />
-            <div className="card_overlay">
-              <h2 className="card_title">{image.title}</h2>
-            </div>
-
-            {/* Flèches et Dots intégrés au même niveau */}
-            {index === current && (
-              <>
-                <button
-                  className="carousel_arrow carousel_arrow_left"
-                  onClick={slideLeft}
-                >
-                  &lsaquo;
-                </button>
-                <button
-                  className="carousel_arrow carousel_arrow_right"
-                  onClick={slideRight}
-                >
-                  &rsaquo;
-                </button>
-                <div className="carousel_pagination">
-                  {images.map((_, dotIndex) => (
-                    <div
-                      key={dotIndex}
-                      className={
-                        dotIndex === current
-                          ? "pagination_dot pagination_dot-active"
-                          : "pagination_dot"
-                      }
-                      onClick={() => setCurrent(dotIndex)}
-                    ></div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

@@ -14,9 +14,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px; /* Augmenter l'espacement du bas */
-  padding-left: 40px; /* Ajouter plus d'espacement à gauche */
-  padding-top: 20px; /* Ajouter de l'espacement du haut */
+  margin-bottom: 40px;
+  padding-left: 40px;
+  padding-top: 20px;
 }
 
 
@@ -55,11 +55,10 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  width: 100%; /* Le conteneur occupe toute la largeur disponible */
-  height: 50vw; /* La hauteur est proportionnelle à la largeur de la fenêtre */
-  max-height: 600px; /* Limite maximale pour des grands écrans */
+  width: 100%;
+  height: 50vw;
+  max-height: 600px;
 }
-
 /* Image de fond */
 .cover-image {
   width: 100%;
@@ -105,134 +104,6 @@ body {
   margin-bottom: 30px; /* Augmenter l'espacement sous le titre */
   margin-left: 40px; /* Espacer encore plus le titre de la gauche */
 }
-
-/* Container for all carousels */
-.carousel-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top:60px;
-  border-radius: 15px;
-  margin-bottom:60px;
-}
-/* Style du carrousel */
-.carousel {
-  position: relative;
-  width: 100%;
-  height: 800px;
-  max-width: 85%;
-  border-radius: 15px;
-  margin: 0 auto;
-  overflow: hidden;
- 
-  transition: all 0.3s ease; 
-}
-
-.carousel_wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* Cartes de carrousel */
-.carousel_card {
-  border-radius: 15px;
-  display: flex;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transform: scale(0.8);
-  pointer-events: none;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.carousel_card-active {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: visible;
-}
-
-/* Image dans chaque carte */
-.card_image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-
-}
-
-/* Overlay de la carte */
-.card_overlay {
-  justify-content: start;
-  position: absolute;
-  width: 100%;
-  height: 95%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  padding: 40px 0;
-  align-items: flex-end;
-}
-
-.card_overlay .card_title{
-  font-size: 18px;
-  margin-bottom:50px;
-  
-}
-
-/* Flèches */
-.carousel_arrow {
-  position: absolute;
-  font-size: 40px;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(0, 0, 0, 0.6);
-  background-color: transparent;
-  color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10; 
-}
-
-.carousel_arrow_left {
-  left: 10px;
-}
-
-.carousel_arrow_right {
-  right: 10px;
-}
-
-/* Pagination dots */
-.carousel_pagination {
-  position: absolute;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-}
-
-.pagination_dot {
-  width: 12px;
-  height: 12px;
-  background-color: #ddd;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.3s, transform 0.3s;
-}
-
-.pagination_dot-active {
-  background-color: steelblue;
-}
-
-.pagination_dot:hover {
-  transform: scale(1.2);
-}
-
 
 
 /* Footer Principal */
@@ -287,7 +158,7 @@ body {
 .footer-links ul li a {
   color: #ddd;
   text-decoration: none;
-  font-size: 1rem;
+
 }
 
 .footer-links ul li a:hover {
@@ -322,21 +193,7 @@ body {
 
 
 
-/* Pour les écrans larges (PC) */
-@media (min-width: 769px) {
-  .carousel-container {
-    grid-template-columns: repeat(3, 1fr); /* Trois carrousels par ligne */
-    gap: 30px; /* Espacement entre les carrousels */
-    justify-items: center; /* Centre les carrousels dans leur conteneur */
-  }
 
-  .carousel {
-    height: 40vw; /* Hauteur proportionnelle à la largeur de la fenêtre */
-    max-height: 1000px; /* Limite la hauteur sur les très grands écrans */
-    max-width: 85%; /* Réduit la largeur si la fenêtre est trop grande */
-    margin: 10px auto; /* Centre le carrousel dans sa colonne */
-  }
-}
 
 @media (max-width: 715px) {
   .secondary-title {
@@ -387,28 +244,6 @@ body {
     font-size: 1rem;
   }
 
-  .carousel-container {
-    justify-items: center;
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .carousel {
-    max-width: 90%;
-    margin: 10px;
-    height: 60vw; /* Ajuster la hauteur pour rester proportionnel */
-  }
-
-  .carousel_arrow {
-    width: 30px;
-    height: 30px;
-    font-size: 20px;
-  }
-
-  .pagination_dot {
-    width: 8px;
-    height: 8px;
-  }
 }
 
 /* Pour les petits écrans (mobiles) */
@@ -423,28 +258,5 @@ body {
 
    .secondary-title {
     display: none; /* Cache uniquement la deuxième partie du titre */
-  }
-
-  .carousel-container {
-    grid-template-columns: 1fr;
-    gap:20px;
-    justify-items: center
-  }
-
-  .carousel {
-    height: 70vw;
-    margin: 20px 0;
-    max-width: 90%;
-  }
-
-  .carousel_arrow {
-    width: 25px;
-    height: 25px;
-    font-size: 15px;
-  }
-
-  .pagination_dot {
-    width: 6px;
-    height: 6px;
   }
 }
