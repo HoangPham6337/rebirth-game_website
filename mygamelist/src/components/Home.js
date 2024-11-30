@@ -1,25 +1,72 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Home.css";
+import SearchBar from "./SearchBar";
 import Carousel from "./Carousel";
 
 function Home({ images }) {
-  const imagesGroup1 = images.slice(0, 3);
-  const imagesGroup2 = images.slice(3, 6);
-  const imagesGroup3 = images.slice(6, 9);
+  const [isSearching, setIsSearching] = useState(false); // Pour gérer l'état de la recherche
+  const [selectedGame, setSelectedGame] = useState(null); // Jeu sélectionné
+
+  const handleSearchClick = () => {
+    setIsSearching(true); // Passe à l'état "Recherche uniquement"
+    setSelectedGame(null); // Réinitialise le jeu sélectionné
+  };
+
+  const handleGameSelect = (game) => {
+    setSelectedGame(game); // Définit le jeu sélectionné
+  };
+
+  const handleBack = () => {
+    setIsSearching(false); // Retour à l'écran principal
+    setSelectedGame(null); // Réinitialise tout
+  };
+
+  if (selectedGame) {
+    return (
+      <div className="game-details">
+        <div className="details-content">
+          <button className="back-button" onClick={handleBack}>
+            Retour
+          </button>
+          <img src={selectedGame.image} alt={selectedGame.title} className="game-poster" />
+        </div>
+      </div>
+    );
+  }
+  
+  
+
+  if (isSearching) {
+    return (
+      <div className="search-only">
+        <div className="search-header">
+          <button className="back-button" onClick={handleBack}>
+            Retour
+          </button>
+          <SearchBar images={images} onGameSelect={handleGameSelect} />
+        </div>
+      </div>
+    );
+  }
+  
+
 
   return (
     <div className="home">
       <header className="header">
         <div className="logo">
           <span className="logo-text">GameVerse</span>
-          <img src="/images/logo.png" alt="Logo" className="logo-img" />
+           <img src="/images/logo.png" alt="Logo" class="logo-img" />
+          
         </div>
         <nav className="nav-icons">
-          <a href="/search">
-            <i className="icon-search">
-              <img src="/images/search.svg" alt="search" />
-            </i>
-          </a>
+        <button onClick={handleSearchClick} className="search-logo-button">
+            <img
+              src="/images/search.svg"
+              alt="Logo de recherche"
+              className="search-logo"
+            />
+          </button>
           <a href="/favorites">
             <i className="icon-favorite">
               <img src="/images/favorite.svg" alt="favorite" />
@@ -57,13 +104,12 @@ function Home({ images }) {
       <section className="trending">
         <h2>Les jeux les plus appréciés</h2>
         <div className="carousel-container">
-          <Carousel images={imagesGroup1} />
-          <Carousel images={imagesGroup2} />
-          <Carousel images={imagesGroup3} />
+          <Carousel images={images.slice(0, 3)} />
+          <Carousel images={images.slice(3, 6)} />
+          <Carousel images={images.slice(6, 9)} />
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-logo">
@@ -87,6 +133,7 @@ function Home({ images }) {
           <p>&copy; 2024 GameVerse. Tous droits réservés.</p>
         </div>
       </footer>
+      
     </div>
   );
 }

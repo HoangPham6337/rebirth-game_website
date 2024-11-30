@@ -1,0 +1,312 @@
+.search-page {
+  display: flex;
+  flex-wrap: wrap; /* Permet aux blocs de passer à la ligne si nécessaire */
+  justify-content: space-between; /* Distribution égale avec espace entre les blocs */
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Style commun pour tous les blocs (filtre, résultats, classement) */
+.filter-block, .ranking-block {
+  margin-top: 5%;
+  flex: 1 1 20%; /* Les blocs s'ajustent pour occuper environ 30% chacun */
+ 
+  background: #2a2a2a;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  box-sizing: border-box;
+}
+/* Bloc des filtres */
+.filter-block {
+  height: 50%; /* La hauteur du bloc s'ajuste automatiquement */
+}
+
+.filter-block h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #f5f5f5;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.filter-section label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.apply-filters-button {
+  width: 35%;
+  margin-left:60%;
+  padding: 10px;
+  background-color: #3F7FC8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.apply-filters-button:hover {
+  background-color: #245081;
+}
+
+/* Bloc des résultats */
+.results-container {
+
+  flex: 3 1 50%; /* Bloc principal qui occupe plus d'espace */
+  background: #363636;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.search-bar {
+  width: 100%;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-bar input {
+  width: 80%;
+  padding: 10px;
+  border: 1px solid #2a2a2a;
+  border-radius: 35px;
+  outline: none;
+  font-size: 16px;
+  background-color: #2a2a2a;
+  color: white;
+}
+
+/* Résultats de recherche */
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Mise en 3 colonnes pour les résultats */
+  gap: 20px;
+  justify-content: center;
+}
+
+.search-result-item {
+  background: #6b6b6b;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.search-result-item img {
+  width: 100%;
+ 
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.search-result-item:hover {
+  transform: scale(1.05);
+}
+
+.game-title {
+  display: none;
+}
+
+.no-results {
+  text-align: center;
+  color: #f5f5f5;
+  font-size: 18px;
+}
+
+/* Bloc du classement */
+.ranking-block {
+  height: 50%; /* La hauteur du bloc s'ajuste automatiquement */
+}
+
+.ranking-block h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #f5f5f5;
+}
+
+.ranking-item {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #444;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.ranking-item:hover {
+  background-color: #3F7FC8;
+}
+
+.ranking-block ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ranking-block li {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #444;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+  color: white;
+}
+
+.ranking-block li:hover {
+  background-color: #3F7FC8;
+}
+/* Style pour le bouton du filtre */
+.filter-toggle {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  display: inline-block;
+  border-radius: 5px;
+  margin: 10px;
+}
+
+.filter-toggle:hover {
+  background-color: #0056b3;
+}
+
+/* Masquer les filtres par défaut sur mobile */
+.filter-block.hidden {
+  display: none;
+}
+
+
+
+@media (max-width: 1024px) {
+  .filter-block {
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+  }
+  
+  .results-container {
+    flex: 1 1 100%;
+  }
+
+  .ranking-block {
+    flex: 1 1 100%;
+  }
+
+  .filter-toggle {
+    display: flex; /* Active le bouton rond */
+  }
+}
+
+/* Bouton rond pour afficher les filtres sur mobile */
+.filter-toggle {
+  width: 14%;
+  height: 7%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: none; /* Masqué par défaut */
+}
+
+.filter-icon {
+  font-size: 20px;
+}
+
+.filter-toggle i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.filter-toggle img {
+  width: 70%; /* Taille de l'image dans le bouton */
+  height: auto; /* Garde les proportions de l'image */
+}
+/* Le bloc des filtres est caché par défaut sur mobile */
+
+
+/* Cacher le bloc filtre sur mobile si l'état "showFilters" est false */
+.filter-block.hidden {
+  display: none;
+}
+
+
+/* Masquer le bloc filtre par défaut en mode paysage */
+@media screen and (max-width: 768px) {
+  
+  .filter-toggle {
+    display: block;
+  }
+
+  .filter-block.hidden {
+    display: block; /* Afficher le filtre lorsque le bouton est cliqué */
+  }
+
+  .search-results {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
+  }
+  .filter-toggle {
+    display: block;
+  }
+
+  .filter-block.hidden {
+    display: block; /* Afficher le filtre lorsque le bouton est cliqué */
+  }
+
+  .search-results {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
+  }
+}
+
+/* Lorsque le filtre est activé */
+.filter-block.hidden {
+  
+  border:5px solid #3F7FC8;
+  background-color: #363636;
+  padding: 20px;
+  z-index: 999;
+}
+
+/* Résultats sur les écrans plus grands */
+@media screen and (min-width: 769px) {
+  .search-results {
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur les écrans larges */
+  }
+}
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  /* Afficher le bouton toggle en mode paysage */
+  .filter-toggle {
+    display: block;
+  }
+
+  .search-results {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile en mode paysage */
+  }
+}
