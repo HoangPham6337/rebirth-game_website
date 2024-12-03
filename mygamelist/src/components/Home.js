@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./Home.css";
 import SearchBar from "./SearchBar";
 import Carousel from "./Carousel";
+import GameDetails from "./GameDetails";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
@@ -16,15 +17,15 @@ const fetchTopRatedGamesByGenre = async (genre) => {
 };
 
 function Home() {
-  const [isSearching, setIsSearching] = useState(false);
-  const [selectedGame, setSelectedGame] = useState(null);
+  const [isSearching, setIsSearching] = useState(false); // Indique si la recherche est active
+  const [selectedGame, setSelectedGame] = useState(null); // Contient le jeu sélectionné
   const [gamesByGenre, setGamesByGenre] = useState({
     Platform: [],
     Adventure: [],
     "Role-playing (RPG)": [],
   });
 
-  // Charger les jeux pour chaque genre lors du montage du composant
+  // Charger les jeux par genre lors du montage du composant
   useEffect(() => {
     const loadGamesByGenre = async () => {
       const platformGames = await fetchTopRatedGamesByGenre("Platform");
@@ -41,39 +42,32 @@ function Home() {
     loadGamesByGenre();
   }, []);
 
+  // Active la recherche
   const handleSearchClick = () => {
     setIsSearching(true);
-    setSelectedGame(null);
+    setSelectedGame(null); // Réinitialise le jeu sélectionné
   };
 
+  // Gestion de la sélection d'un jeu
   const handleGameSelect = (game) => {
     setSelectedGame(game);
   };
 
+  // Retourne à la recherche ou à la page d'accueil
   const handleBack = () => {
-    setIsSearching(false);
-    setSelectedGame(null);
+    if (selectedGame) {
+      setSelectedGame(null);
+    } else {
+      setIsSearching(false);
+    }
   };
 
+  // Vue : Affichage des détails du jeu sélectionné
   if (selectedGame) {
-    return (
-      <div className="game-details">
-        <div className="details-content">
-          <button className="back-button" onClick={handleBack}>
-            Retour
-          </button>
-          <img
-            src={selectedGame.cover.original} // Affiche l'image du jeu
-            alt={selectedGame.title}
-            className="game-poster"
-          />
-          <h2>{selectedGame.title}</h2>
-          <p>{selectedGame.description}</p>
-        </div>
-      </div>
-    );
+    return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
 
+  // Vue : Recherche active
   if (isSearching) {
     return (
       <div className="search-only">
@@ -87,6 +81,7 @@ function Home() {
     );
   }
 
+  // Vue : Accueil avec les carrousels
   return (
     <div className="home">
       <header className="header">
@@ -146,7 +141,7 @@ function Home() {
 
             return (
               <div key={index} className="genre-section">
-                <h3 className="genre-title">{genre}</h3> {/* Titre du genre */}
+                <h3 className="genre-title">{genre}</h3>
                 {topGames.length > 0 ? (
                   <Carousel images={topGames} />
                 ) : (
