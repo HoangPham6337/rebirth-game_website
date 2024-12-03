@@ -1,24 +1,58 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Home.css";
 import SearchBar from "./SearchBar";
 import Carousel from "./Carousel";
 
-function Home({ images }) {
-  const [isSearching, setIsSearching] = useState(false); // Pour gérer l'état de la recherche
-  const [selectedGame, setSelectedGame] = useState(null); // Jeu sélectionné
+// Fonction pour récupérer les jeux par genre depuis l'API
+const fetchTopRatedGamesByGenre = async (genre) => {
+  try {
+    const response = await fetch(`http://localhost:5001/top_rated_games_by_genre?genre=${genre}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Erreur lors de la récupération des jeux par genre :", error);
+    return [];
+  }
+};
+
+function Home() {
+  const [isSearching, setIsSearching] = useState(false);
+  const [selectedGame, setSelectedGame] = useState(null);
+  const [gamesByGenre, setGamesByGenre] = useState({
+    Platform: [],
+    Adventure: [],
+    "Role-playing (RPG)": [],
+  });
+
+  // Charger les jeux pour chaque genre lors du montage du composant
+  useEffect(() => {
+    const loadGamesByGenre = async () => {
+      const platformGames = await fetchTopRatedGamesByGenre("Platform");
+      const adventureGames = await fetchTopRatedGamesByGenre("Adventure");
+      const rpgGames = await fetchTopRatedGamesByGenre("Role-playing (RPG)");
+
+      setGamesByGenre({
+        Platform: platformGames,
+        Adventure: adventureGames,
+        "Role-playing (RPG)": rpgGames,
+      });
+    };
+
+    loadGamesByGenre();
+  }, []);
 
   const handleSearchClick = () => {
-    setIsSearching(true); // Passe à l'état "Recherche uniquement"
-    setSelectedGame(null); // Réinitialise le jeu sélectionné
+    setIsSearching(true);
+    setSelectedGame(null);
   };
 
   const handleGameSelect = (game) => {
-    setSelectedGame(game); // Définit le jeu sélectionné
+    setSelectedGame(game);
   };
 
   const handleBack = () => {
-    setIsSearching(false); // Retour à l'écran principal
-    setSelectedGame(null); // Réinitialise tout
+    setIsSearching(false);
+    setSelectedGame(null);
   };
 
   if (selectedGame) {
@@ -28,13 +62,17 @@ function Home({ images }) {
           <button className="back-button" onClick={handleBack}>
             Retour
           </button>
-          <img src={selectedGame.image} alt={selectedGame.title} className="game-poster" />
+          <img
+            src={selectedGame.cover.original} // Affiche l'image du jeu
+            alt={selectedGame.title}
+            className="game-poster"
+          />
+          <h2>{selectedGame.title}</h2>
+          <p>{selectedGame.description}</p>
         </div>
       </div>
     );
   }
-  
-  
 
   if (isSearching) {
     return (
@@ -43,24 +81,21 @@ function Home({ images }) {
           <button className="back-button" onClick={handleBack}>
             Retour
           </button>
-          <SearchBar images={images} onGameSelect={handleGameSelect} />
+          <SearchBar images={Object.values(gamesByGenre).flat()} onGameSelect={handleGameSelect} />
         </div>
       </div>
     );
   }
-  
-
 
   return (
     <div className="home">
       <header className="header">
         <div className="logo">
           <span className="logo-text">GameVerse</span>
-           <img src="/images/logo.png" alt="Logo" class="logo-img" />
-          
+          <img src="/images/logo.png" alt="Logo" className="logo-img" />
         </div>
         <nav className="nav-icons">
-        <button onClick={handleSearchClick} className="search-logo-button">
+          <button onClick={handleSearchClick} className="search-logo-button">
             <img
               src="/images/search.svg"
               alt="Logo de recherche"
@@ -89,7 +124,9 @@ function Home({ images }) {
         <div className="cover-text">
           <h1 className="main-title">
             Découvrez les Meilleurs Jeux Vidéo<br />
-            <span className="secondary-title">Trouvez. Explorez et Favorisez vos Nouveautés !</span>
+            <span className="secondary-title">
+              Trouvez. Explorez et Favorisez vos Nouveautés !
+            </span>
           </h1>
           <p className="sub-title">
             Explorez des milliers de jeux vidéos dans toutes les catégories. Trouvez
@@ -104,9 +141,20 @@ function Home({ images }) {
       <section className="trending">
         <h2>Les jeux les plus appréciés</h2>
         <div className="carousel-container">
-          <Carousel images={images.slice(0, 3)} />
-          <Carousel images={images.slice(3, 6)} />
-          <Carousel images={images.slice(6, 9)} />
+          {["Platform", "Adventure", "Role-playing (RPG)"].map((genre, index) => {
+            const topGames = gamesByGenre[genre];
+
+            return (
+              <div key={index} className="genre-section">
+                <h3 className="genre-title">{genre}</h3> {/* Titre du genre */}
+                {topGames.length > 0 ? (
+                  <Carousel images={topGames} />
+                ) : (
+                  <p className="no-games">Aucun jeu trouvé pour ce genre.</p>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -133,7 +181,6 @@ function Home({ images }) {
           <p>&copy; 2024 GameVerse. Tous droits réservés.</p>
         </div>
       </footer>
-      
     </div>
   );
 }

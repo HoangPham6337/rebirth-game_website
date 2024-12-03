@@ -27,7 +27,7 @@
   }
   
   /* Cartes de carrousel */
-  .carousel_card {
+  .carousel_card{
     min-width: 100%;
   transition: all 0.5s ease;
     border-radius: 15px;
@@ -48,11 +48,26 @@
   }
   
   /* Image dans chaque carte */
-  .card_image {
+  .card_image , .genre-section{
+    justify-items: center;
     width: 100%;
     height: 100%;
     object-fit: cover;
   
+  }
+
+  
+  .genre-title {
+
+
+
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+
+    padding: 5px 20px; /* Espacement autour du titre */
+
+
   }
   
   /* Overlay de la carte */
