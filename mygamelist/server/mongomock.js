@@ -36,53 +36,70 @@ const checkIfCommentExist = (comment_id)=>{
   }
 }
 
- export const mongomock={
-  findGames: (object,page_number) => {
+const caseInsensitiveIncludes = (str, substr) => {
+  return str.toLowerCase().includes(substr.toLowerCase());
+};
+
+export const mongomock = {
+  findGames: (object, page_number) => {
     return new Promise((resolve, reject) => {
-        try {
+      try {
+        // Vérifications initiales
+        if (Object.keys(object).length === 0)
+          return reject(new ReferenceError(`Aucun paramètre n'a été spécifié.`));
+        if (page_number === undefined)
+          return reject(new ReferenceError(`Veuillez spécifier le numéro de la page !!!`));
+        if (typeof page_number !== "number")
+          return reject(new TypeError(`L'argument page_number doit être de type number.`));
+        if (mockData["games"].length === 0)
+          return reject(new Error(`La collection jeux semble vide.`));
 
-          if(Object.keys(object).length === 0) return reject(new ReferenceError(`Aucun paramètre n'a été spécifié.`));
-          if(page_number === undefined) return reject(new ReferenceError(`Veuillez spécifier le numéro de la page !!!`));
-          if(typeof page_number !== "number") return reject(new TypeError(`l'argument page_number doit être de type number`));
-          if(mockData["games"].length === 0) return reject(new Error(`La collection jeux a l'air vide.`));
+        const maxGamesPerPage = 10; // Nombre maximum de jeux par page
+        const lastPage = page_number - 1; // Page précédente (basée sur un index 0)
+        const indexFirstGameOfThePage = lastPage * maxGamesPerPage; // Index du premier jeu de la page
+        const indexLastGameOfThePage = page_number * maxGamesPerPage; // Index du dernier jeu de la page
 
-          const maxGamesPerPage=10;
-          const lastPage= page_number - 1;
-          const indexFirstGameOfThePage = lastPage * maxGamesPerPage;
-          const indexLastGameOfThePage = page_number * maxGamesPerPage;
+        // Filtrage des résultats selon les critères
+        const results = mockData["games"].filter(game =>
+          Object.keys(object).every(key => {
+            const keyValue = object[key];
+            const gameValue = game[key];
 
-          const results = mockData["games"].filter(game =>   // Récupère les jeux correspondant aux filtres.
-            Object.keys(object).every(key => {
-                const keyValue = object[key];
-                const gameValue = game[key];
-                if (keyValue && (typeof  keyValue === "string" || typeof  keyValue === "number")) {
-                    if (typeof gameValue === "number") {  // Dans le cas où la valeur de l'attribut du jeu est un number.
-                        return gameValue ===  keyValue;
-                    }
-                    if (Array.isArray(gameValue)) { 
-                        return gameValue.some(item => item.includes( keyValue)); 
-                    }
-                    return String(gameValue).includes(keyValue); 
-                }
-                return isEqual(keyValue, gameValue); // Dans le cas où le filtre est un tableau.
-            })
-          );
+            if (keyValue && (typeof keyValue === "string" || typeof keyValue === "number")) {
+              if (typeof gameValue === "number") {
+                // Si la valeur de l'attribut du jeu est un nombre
+                return gameValue === keyValue;
+              }
+              if (Array.isArray(gameValue)) {
+                // Si l'attribut est un tableau
+                return gameValue.some(item => 
+                  String(item).toLowerCase().includes(String(keyValue).toLowerCase())
+                );
+              }
+              // Comparaison de chaînes de caractères insensible à la casse
+              return String(gameValue).toLowerCase().includes(String(keyValue).toLowerCase());
+            }
+            // Comparaison pour des structures plus complexes (tableaux, objets, etc.)
+            return isEqual(keyValue, gameValue);
+          })
+        );
 
-          if(results.length === 0) return reject(new Error(`Aucune données n'a été trouvé pour la requête saisie.`));
+        // Vérifications post-filtrage
+        if (results.length === 0)
+          return reject(new Error(`Aucune donnée trouvée pour la requête saisie.`));
 
-          if(results.length - 1 >= indexFirstGameOfThePage){
-            return resolve(results.slice(indexFirstGameOfThePage,indexLastGameOfThePage));
-          } else {
-            return resolve([]);
-          }
-            
-        } catch (e) {
-            return reject(new Error(`Un soucis avec la base de données a empêché la récupération des jeux: ${e.message}`));
+        // Pagination des résultats
+        if (results.length - 1 >= indexFirstGameOfThePage) {
+          return resolve(results.slice(indexFirstGameOfThePage, indexLastGameOfThePage));
+        } else {
+          return resolve([]); // Pas de résultats pour cette page
         }
+      } catch (e) {
+        return reject(new Error(`Un problème avec la base de données a empêché la récupération des jeux : ${e.message}`));
+      }
     });
-},
+  },
 
-   
 
   userGameList :(user_id) =>{
     return new Promise((resolve, reject) => {
