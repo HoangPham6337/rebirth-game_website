@@ -1,6 +1,7 @@
 import { mockData } from "./mockdata.js";
 
 
+
 const isEqual = (first_array,second_array)=>{
 
     if(first_array.length === second_array.length){
@@ -36,6 +37,25 @@ const checkIfCommentExist = (comment_id)=>{
   }
 }
 
+const findTitleAbbreviation = (str)=>{
+  try{
+    const str_trim = str.trim();
+    let abreviation="";
+    const words = str_trim.split(" ");
+
+    for(let word of words){
+      if(word.length > 0){
+        abreviation += word[0];
+      }
+    } 
+
+    return abreviation;
+  }catch(e){
+    console.error(e.message);
+  }
+
+}
+
  export const mongomock={
   findGames: (object,page_number) => {
     return new Promise((resolve, reject) => {
@@ -60,9 +80,9 @@ const checkIfCommentExist = (comment_id)=>{
                         return gameValue ===  keyValue;
                     }
                     if (Array.isArray(gameValue)) { 
-                        return gameValue.some(item => item.includes( keyValue)); 
+                        return gameValue.some(item => item.includes(keyValue)); 
                     }
-                    return String(gameValue).includes(keyValue); 
+                    return String(gameValue.toLowerCase()).includes(keyValue.toLowerCase()) ||  String(findTitleAbbreviation(gameValue).toLowerCase()).includes(keyValue.toLowerCase()); // return true si je jeu contient la valeur du paramètre ou si on abbréviation est égal à celui-ci.
                 }
                 return isEqual(keyValue, gameValue); // Dans le cas où le filtre est un tableau.
             })
@@ -300,23 +320,22 @@ const checkIfCommentExist = (comment_id)=>{
       }
   },
 
-  login_process: (user_email, user_pass) => {
+  findUser: (user_email) => {
     return new Promise((resolve, reject) => {
       try {
         if(!user_email) return reject(new ReferenceError(`Aucun mail n'a été spécifié.`));
-        if(!user_pass) return reject(new ReferenceError(`Aucun mot de passe n'a été spécifié.`));
-        if(typeof user_email !== "string" || typeof user_pass !== "string") return reject(new TypeError(`Les attributs doivent être de type string !!!`));
+        if(typeof user_email !== "string") return reject(new TypeError(`L'attribut user_email doit être de type string !!!`));
 
-        const match = mockData["users"].some(
-          (user) => user["email"] === user_email && user["pass"] === user_pass
+        const user = mockData["users"].find(
+          (user) => user["email"] === user_email
         );
-        if (match) {
-          return resolve("Ouverture de session pour l'utilisateur.");
+        if (user) {
+          return resolve(user);
         } else {
-          return reject(new Error("Les données saisies n'ont pas permis de vous authentifier."));
+          return resolve(null);
         }
       } catch (e) {
-          return reject(new Error(`Une erreur est survenue pendant l'authentification: ${e.message}`));
+          return reject(new Error(`Une erreur est survenue lors de la récupération d'un user: ${e.message}`));
       }
     });
   },

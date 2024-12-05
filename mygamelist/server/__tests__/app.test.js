@@ -1,4 +1,5 @@
 import request from 'supertest';
+import agent from 'supertest-session'; // Pour des requêtes avec cookie persistant.
 import app from '../app.js';
 
 describe('/search_game.',()=>{
@@ -296,15 +297,17 @@ describe('/add_user',()=>{
 });
 
 describe('/login_process',()=>{
+   
     test('Should create a session, if the informations are rights.', async() =>{
         //Arrange
-        const attempt_user_email="8481@gmail.com";
-        const attempt_user_pass="pass_8481";
-
-        const expected_response = "Ouverture de session pour l'utilisateur.";
+        const attempt_user_email="3316@gmail.com";
+        const attempt_user_pass="monMotDePasseSecurise123!";
+        
+        const expeted_user_id = 3316;
+        const expected_response = `Ouverture de session pour l'utilisateur ${expeted_user_id}.`;
 
         // Act
-        const response = await request(app).post('/login_process').send({user_email:attempt_user_email, user_pass:attempt_user_pass}); 
+        const response = await agent(app).post('/login_process').send({user_email:attempt_user_email, user_pass:attempt_user_pass}); 
 
         // Asserts
         expect(response.status).toBe(200);
@@ -323,7 +326,7 @@ describe('/login_process',()=>{
       const response = await request(app).post('/login_process').send({user_email:attempt_user_email, user_pass:attempt_user_pass}); 
 
       // Asserts
-      expect(response.status).toBe(401);
+      expect(response.status).toBe(500);
       expect(response.body.message).toEqual(expected_response);
 
     });

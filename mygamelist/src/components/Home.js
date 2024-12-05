@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Home.css";
-import SearchBar from "./SearchBar";
-import Carousel from "./Carousel";
+import SearchBar from "./SearchBar.js";
+import Carousel from "./Carousel.js";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
