@@ -71,9 +71,10 @@ export const mongomock = {
                 return gameValue === keyValue;
               }
               if (Array.isArray(gameValue)) {
-                // Si l'attribut est un tableau
-                return gameValue.some(item => 
-                  String(item).toLowerCase().includes(String(keyValue).toLowerCase())
+                // Si l'attribut est un tableau (par exemple, genres ou plateformes)
+                const keyValues = keyValue.split(',').map(value => value.trim().toLowerCase());
+                return keyValues.every(item =>
+                  gameValue.some(gameItem => String(gameItem).toLowerCase().includes(item))
                 );
               }
               // Comparaison de chaînes de caractères insensible à la casse
