@@ -60,17 +60,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* Conteneur principal pour le bouton et l'affiche */
-.back-button {
-  margin-top: 5%;
-  margin-left: 86.5%;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  border-radius: 4px;
-}
 
 
 
