@@ -125,13 +125,13 @@ body {
 
 /* Espacement du carrousel et des éléments tendances */
 .trending {
+  
   margin-top: 60px; /* Plus d'espacement par rapport à la section au-dessus */
 
 
 }
 
 .trending h2 {
-
   margin-bottom: 30px; /* Augmenter l'espacement sous le titre */
   margin-left: 40px; /* Espacer encore plus le titre de la gauche */
 }

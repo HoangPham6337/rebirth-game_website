@@ -1,7 +1,14 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Home from './components/Home';
+import LoginPage from './components/LoginPage';
+import RegisterPage from './components/RegisterPage';
+import ChangePasswordPage from './components/ChangePasswordPage';
+import AboutPage from './components/about';
+import TermsPage from './components/terms';
+import PrivacyPage from './components/privacy';
 
+ 
 function App() {
   useEffect(() => {
     // Empêche la fenêtre d'être redimensionnée sous 375px
@@ -25,8 +32,13 @@ function App() {
     <Router>
       <div className="App">
         <Routes>
-          <Route path="/" element={<Home />} /> {/* Suppression de la prop images */}
-          {/* Ajoutez d'autres routes ici si nécessaire */}
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/change-password" element={<ChangePasswordPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </div>
     </Router>

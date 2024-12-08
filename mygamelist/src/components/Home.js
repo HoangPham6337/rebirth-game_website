@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom"; // Importation de Link
 import "./Home.css";
 import SearchBar from "./SearchBar";
 import Carousel from "./Carousel";
@@ -53,7 +54,6 @@ function Home() {
     setSelectedGame(game);
     window.scrollTo(0, 0); // Remonter en haut de la page
   };
-  
 
   // Retourne à la recherche ou à la page d'accueil
   const handleBack = () => {
@@ -93,22 +93,18 @@ function Home() {
         </div>
         <nav className="nav-icons">
           <button onClick={handleSearchClick} className="search-logo-button">
-            <img
-              src="/images/search.svg"
-              alt="Logo de recherche"
-              className="search-logo"
-            />
+            <img src="/images/search.svg" alt="Logo de recherche" className="search-logo" />
           </button>
-          <a href="/favorites">
+          <Link to="/favorites"> {/* Utilisation de Link */}
             <i className="icon-favorite">
               <img src="/images/favorite.svg" alt="favorite" />
             </i>
-          </a>
-          <a href="/login">
+          </Link>
+          <Link to="/login"> {/* Utilisation de Link */}
             <i className="icon-login">
               <img src="/images/profile.svg" alt="login" />
             </i>
-          </a>
+          </Link>
         </nav>
       </header>
 
@@ -162,10 +158,9 @@ function Home() {
           </div>
           <div className="footer-links">
             <ul>
-              <li><a href="/about">À propos</a></li>
-              <li><a href="/terms">Conditions d'utilisation</a></li>
-              <li><a href="/privacy">Politique de confidentialité</a></li>
-              <li><a href="/contact">Contact</a></li>
+              <li><Link to="./about">À propos</Link></li> {/* Utilisation de Link */}
+              <li><Link to="./terms">Conditions d'utilisation</Link></li> {/* Utilisation de Link */}
+              <li><Link to="./privacy">Politique de confidentialité</Link></li> {/* Utilisation de Link */}
             </ul>
           </div>
           <div className="footer-socials">
