@@ -51,7 +51,9 @@ function Home() {
   // Gestion de la sélection d'un jeu
   const handleGameSelect = (game) => {
     setSelectedGame(game);
+    window.scrollTo(0, 0); // Remonter en haut de la page
   };
+  
 
   // Retourne à la recherche ou à la page d'accueil
   const handleBack = () => {
@@ -143,7 +145,7 @@ function Home() {
               <div key={index} className="genre-section">
                 <h3 className="genre-title">{genre}</h3>
                 {topGames.length > 0 ? (
-                  <Carousel images={topGames} />
+                  <Carousel images={topGames} onGameSelect={handleGameSelect} />
                 ) : (
                   <p className="no-games">Aucun jeu trouvé pour ce genre.</p>
                 )}

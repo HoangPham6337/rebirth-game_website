@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./SearchBar.css";
 
 function SearchBar({ images, onGameSelect }) {
-  const [searchQuery, setSearchQuery] = useState(""); // Initialise avec une chaîne vide pour la recherche
-  const [filteredImages, setFilteredImages] = useState([]); // Images filtrées, commence vide
+  const [searchQuery, setSearchQuery] = useState(""); // Recherche par titre
+  const [filteredImages, setFilteredImages] = useState([]); // Images filtrées
   const [activeFilters, setActiveFilters] = useState({
     genres: [],
     platforms: [],
@@ -13,11 +13,13 @@ function SearchBar({ images, onGameSelect }) {
     themes: [],
     dlcs: false,
   });
-  const [showFilters, setShowFilters] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [showFilters, setShowFilters] = useState(false); // Afficher/masquer les filtres
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768); // Détecter les écrans mobiles
 
-  const [currentPage, setCurrentPage] = useState(1); // Page actuelle, commence à 1
+  const filterRef = useRef(null); // Référence pour détecter les clics en dehors du filtre
+
   const imagesPerPage = 9; // Nombre d'images par page
+  const [currentPage, setCurrentPage] = useState(1); // Page actuelle
   const [showMoreGenres, setShowMoreGenres] = useState(false);
   const [showMorePlatforms, setShowMorePlatforms] = useState(false);
   const [showMoreGameModes, setShowMoreGameModes] = useState(false);
@@ -94,25 +96,25 @@ function SearchBar({ images, onGameSelect }) {
     loadGames();
   }, [searchQuery, currentPage, activeFilters]);
 
-  // Fonction de pagination : obtient les images pour la page actuelle
   const getCurrentPageImages = () => {
     const indexOfLastImage = currentPage * imagesPerPage;
     const indexOfFirstImage = indexOfLastImage - imagesPerPage;
     return filteredImages.slice(indexOfFirstImage, indexOfLastImage);
   };
 
-  // Gérer le changement de page
   const handlePageChange = (direction) => {
     if (direction === "next" && currentPage * imagesPerPage < filteredImages.length) {
-      setCurrentPage(currentPage + 1); // Incrémenter la page
+      setCurrentPage(currentPage + 1);
     }
     if (direction === "prev" && currentPage > 1) {
-      setCurrentPage(currentPage - 1); // Décrémenter la page
+      setCurrentPage(currentPage - 1);
     }
+    window.scrollTo(0, 0); // Remonter en haut de la page
   };
 
   const handleSearch = (e) => {
-    setSearchQuery(e.target.value); // Met à jour la recherche
+    setSearchQuery(e.target.value);
+    setCurrentPage(1); // Revenir à la page 1
   };
 
   const handleFilterChange = (key, value) => {
@@ -122,6 +124,7 @@ function SearchBar({ images, onGameSelect }) {
         : [...prev[key], value];
       return { ...prev, [key]: updatedFilter };
     });
+    setCurrentPage(1); // Revenir à la page 1
   };
 
   const handleClearFilters = () => {
@@ -152,165 +155,177 @@ function SearchBar({ images, onGameSelect }) {
     });
   };
 
-  // Vérifier s'il y a des résultats à afficher
   const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
 
-  // Calculer si on peut afficher la pagination (les résultats doivent être supérieurs à 9)
-  const showPagination = filteredImages.length > 9;
+  const showPagination = filteredImages.length >= imagesPerPage;
+
+  const handleCloseFilter = () => {
+    setShowFilters(false); // Fermer le filtre
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (filterRef.current && !filterRef.current.contains(event.target)) {
+        setShowFilters(false); // Ferme le filtre si un clic est effectué en dehors
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className="search-page">
+      
+      {/* Afficher le filtre uniquement sur mobile */}
       {isMobile && (
-        <button
-          className="filter-toggle"
-          onClick={() => setShowFilters((prev) => !prev)}
-        >
+        <button className="filter-toggle" onClick={() => setShowFilters(true)}>
           <i className="icon-">
             <img src="/images/filter.svg" alt="filter" />
           </i>
         </button>
       )}
 
-      <div className={`filter-block ${isMobile && !showFilters ? "hidden" : ""}`}>
+      {/* Bloc filtre qui s'affiche toujours en version PC */}
+      <div className={`filter-block ${isMobile && (showFilters ? "show" : "hidden")}`} ref={filterRef}>
+        <button className="close-filter" onClick={handleCloseFilter}>
+          &times;
+        </button>
         <h3>Filtres</h3>
         <div className="filter-section">
-  <h4>Genres</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.genres || [])))
-      .slice(0, showMoreGenres ? Infinity : 10) // Afficher plus si "Voir plus" est cliqué
-      .map((genre) => (
-        <label key={genre}>
-          <input
-            type="checkbox"
-            checked={activeFilters.genres.includes(genre)}
-            onChange={() => handleFilterChange("genres", genre)}
-          />
-          {genre}
-        </label>
-      ))}
-  </div>
-  {images.flatMap((img) => img.genres || []).length > 10 && (
-    <button className="see-more" onClick={() => setShowMoreGenres((prev) => !prev)}>
-      {showMoreGenres ? "Voir moins" : "Voir plus"}
-    </button>
-  )}
-</div>
+          <h4>Genres</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.genres || [])))
+              .slice(0, showMoreGenres ? Infinity : 4)
+              .map((genre) => (
+                <label key={genre}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.genres.includes(genre)}
+                    onChange={() => handleFilterChange("genres", genre)}
+                  />
+                  {genre}
+                </label>
+              ))}
+          </div>
+          {images.flatMap((img) => img.genres || []).length > 10 && (
+            <button className="see-more" onClick={() => setShowMoreGenres((prev) => !prev)}>
+              {showMoreGenres ? "Voir moins" : "Voir plus"}
+            </button>
+          )}
+        </div>
 
-<div className="filter-section">
-  <h4>Plateformes</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.platforms || [])))
-      .slice(0, showMorePlatforms ? Infinity : 10)
-      .map((platform) => (
-        <label key={platform}>
-          <input
-            type="checkbox"
-            checked={activeFilters.platforms.includes(platform)}
-            onChange={() => handleFilterChange("platforms", platform)}
-          />
-          {platform}
-        </label>
-      ))}
-  </div>
-  {images.flatMap((img) => img.platforms || []).length > 10 && (
-    <button className="see-more" onClick={() => setShowMorePlatforms((prev) => !prev)}>
-      {showMorePlatforms ? "Voir moins" : "Voir plus"}
-    </button>
-  )}
-</div>
+        <div className="filter-section">
+          <h4>Plateformes</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.platforms || [])))
+              .slice(0, showMorePlatforms ? Infinity : 4)
+              .map((platform) => (
+                <label key={platform}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.platforms.includes(platform)}
+                    onChange={() => handleFilterChange("platforms", platform)}
+                  />
+                  {platform}
+                </label>
+              ))}
+          </div>
+          {images.flatMap((img) => img.platforms || []).length > 10 && (
+            <button className="see-more" onClick={() => setShowMorePlatforms((prev) => !prev)}>
+              {showMorePlatforms ? "Voir moins" : "Voir plus"}
+            </button>
+          )}
+        </div>
 
-<div className="filter-section">
-  <h4>Modes de jeu</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.game_modes || [])))
-      .slice(0, showMoreGameModes ? Infinity : 10)
-      .map((mode) => (
-        <label key={mode}>
-          <input
-            type="checkbox"
-            checked={activeFilters.game_modes.includes(mode)}
-            onChange={() => handleFilterChange("game_modes", mode)}
-          />
-          {mode}
-        </label>
-      ))}
-  </div>
-  
-  
-</div>
+        <div className="filter-section">
+          <h4>Modes de jeu</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.game_modes || [])))
+              .slice(0, showMoreGameModes ? Infinity : 4)
+              .map((mode) => (
+                <label key={mode}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.game_modes.includes(mode)}
+                    onChange={() => handleFilterChange("game_modes", mode)}
+                  />
+                  {mode}
+                </label>
+              ))}
+          </div>
+        </div>
 
-<div className="filter-section">
-  <h4>Perspectives du joueur</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.player_perspectives || [])))
-      .slice(0, showMorePlayerPerspectives ? Infinity : 10)
-      .map((perspective) => (
-        <label key={perspective}>
-          <input
-            type="checkbox"
-            checked={activeFilters.player_perspectives.includes(perspective)}
-            onChange={() => handleFilterChange("player_perspectives", perspective)}
-          />
-          {perspective}
-        </label>
-      ))}
-  </div>
-  
-</div>
+        <div className="filter-section">
+          <h4>Perspectives du joueur</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.player_perspectives || [])))
+              .slice(0, showMorePlayerPerspectives ? Infinity : 4)
+              .map((perspective) => (
+                <label key={perspective}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.player_perspectives.includes(perspective)}
+                    onChange={() => handleFilterChange("player_perspectives", perspective)}
+                  />
+                  {perspective}
+                </label>
+              ))}
+          </div>
+        </div>
 
-<div className="filter-section">
-  <h4>Moteurs de jeu</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.game_engines || [])))
-      .slice(0, showMoreGameEngines ? Infinity : 10)
-      .map((engine) => (
-        <label key={engine}>
-          <input
-            type="checkbox"
-            checked={activeFilters.game_engines.includes(engine)}
-            onChange={() => handleFilterChange("game_engines", engine)}
-          />
-          {engine}
-        </label>
-      ))}
-  </div>
-  
-</div>
+        <div className="filter-section">
+          <h4>Moteurs de jeu</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.game_engines || [])))
+              .slice(0, showMoreGameEngines ? Infinity : 4)
+              .map((engine) => (
+                <label key={engine}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.game_engines.includes(engine)}
+                    onChange={() => handleFilterChange("game_engines", engine)}
+                  />
+                  {engine}
+                </label>
+              ))}
+          </div>
+        </div>
 
-<div className="filter-section">
-  <h4>Thèmes</h4>
-  <div className="filter-options">
-    {Array.from(new Set(images.flatMap((img) => img.themes || [])))
-      .slice(0, showMoreThemes ? Infinity : 10)
-      .map((theme) => (
-        <label key={theme}>
-          <input
-            type="checkbox"
-            checked={activeFilters.themes.includes(theme)}
-            onChange={() => handleFilterChange("themes", theme)}
-          />
-          {theme}
-        </label>
-      ))}
-  </div>
-  {images.flatMap((img) => img.themes || []).length > 10 && (
-    <button className="see-more" onClick={() => setShowMoreThemes((prev) => !prev)}>
-      {showMoreThemes ? "Voir moins" : "Voir plus"}
-    </button>
-  )}
-</div>
+        <div className="filter-section">
+          <h4>Thèmes</h4>
+          <div className="filter-options">
+            {Array.from(new Set(images.flatMap((img) => img.themes || [])))
+              .slice(0, showMoreThemes ? Infinity : 4)
+              .map((theme) => (
+                <label key={theme}>
+                  <input
+                    type="checkbox"
+                    checked={activeFilters.themes.includes(theme)}
+                    onChange={() => handleFilterChange("themes", theme)}
+                  />
+                  {theme}
+                </label>
+              ))}
+          </div>
+          {images.flatMap((img) => img.themes || []).length > 10 && (
+            <button className="see-more" onClick={() => setShowMoreThemes((prev) => !prev)}>
+              {showMoreThemes ? "Voir moins" : "Voir plus"}
+            </button>
+          )}
+        </div>
 
-<div className="filter-section">
-  <h4>DLCs</h4>
-  <label>
-    <input
-      type="checkbox"
-      checked={activeFilters.dlcs}
-      onChange={() => handleFilterChange("dlcs", !activeFilters.dlcs)}
-    />
-    Inclure les DLCs
-  </label>
-</div>
+        <div className="filter-section">
+          <h4>DLCs</h4>
+          <label>
+            <input
+              type="checkbox"
+              checked={activeFilters.dlcs}
+              onChange={() => handleFilterChange("dlcs", !activeFilters.dlcs)}
+            />
+            Inclure les DLCs
+          </label>
+        </div>
         <button className="apply-filters-button" onClick={handleClearFilters}>
           Réinitialiser les filtres
         </button>
@@ -345,7 +360,7 @@ function SearchBar({ images, onGameSelect }) {
           <div className="no-results">Aucun résultat trouvé.</div>
         )}
 
-        {/* Pagination (affichée uniquement si plus de 9 résultats) */}
+        {/* Pagination */}
         {showPagination && (
           <div className="pagination">
             <button

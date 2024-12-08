@@ -27,9 +27,9 @@
   }
   
   /* Cartes de carrousel */
-  .carousel_card{
+  .carousel_card {
     min-width: 100%;
-  transition: all 0.5s ease;
+    transition: all 0.5s ease;
     border-radius: 15px;
     display: flex;
     position: absolute;
@@ -39,12 +39,18 @@
     transform: scale(0.8);
     pointer-events: none;
     transition: opacity 0.5s ease, transform 0.5s ease;
+    cursor: pointer; /* Change le curseur en pointeur */
   }
   
   .carousel_card-active {
     opacity: 1;
     transform: scale(1);
     pointer-events: visible;
+  }
+
+  .carousel_card-active:hover {
+    transform: scale(1.05); /* Agrandissement léger au survol */
+    transition: transform 0.3s ease; /* Animation fluide */
   }
   
   /* Image dans chaque carte */
@@ -211,6 +217,13 @@
     .pagination_dot {
       width: 6px;
       height: 6px;
+    }
+  }
+  
+  @media (max-width:1000px){
+    .pagination_dot {
+      width: 8px;
+      height: 8px;
     }
   }
   
