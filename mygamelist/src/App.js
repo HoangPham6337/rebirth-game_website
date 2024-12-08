@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Home from './components/Home.js';
+import Login from './components/Login.js';
 
 function App() {
   useEffect(() => {
@@ -26,7 +27,7 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<Home />} /> {/* Suppression de la prop images */}
-          {/* Ajoutez d'autres routes ici si nécessaire */}
+          <Route path="/login" element={<Login />} />
         </Routes>
       </div>
     </Router>

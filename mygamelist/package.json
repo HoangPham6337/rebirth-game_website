@@ -20,13 +20,17 @@
 
     "bcrypt": "^5.1.1",
 
+    "cookie-parser": "^1.4.7",
+
     "cors": "^2.8.5",
 
     "crypto-js": "^4.2.0",
 
-    "dotenv": "^16.4.7",
-
     "express-session": "^1.18.1",
+
+    "jsonwebtoken": "^9.0.2",
+
+    "nodemailer": "^6.9.16",
 
     "react": "^18.3.1",
 
@@ -99,6 +103,8 @@
     "@babel/preset-env": "^7.26.0",
 
     "babel-jest": "^29.7.0",
+
+    "dotenv": "^16.4.7",
 
     "jest": "^27.5.1",
 

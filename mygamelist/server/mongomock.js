@@ -343,20 +343,13 @@ const findTitleAbbreviation = (str)=>{
   changePassword: (user_id,new_password) =>{
     return new Promise((resolve,reject) => {
       try{
-        if(inUsers(user_id)){
+        if(!user_id || !new_password) return reject(ReferenceError(`Un ou plusieurs paramètres ne sont pas définis.`));
+        if(typeof user_id !== "number" || typeof new_password !== "string") return reject(TypeError(`Un ou plusieurs paramètres ne sont pas du bon type.`));
+        
           const user = mockData["users"].find(user => user.user_id === user_id);
-
-          if(user.pass !== new_password){
-            user.pass=new_password;
-            return resolve(`Le mot de pass de l'user ${user_id} a bien été changé.`);
-
-          } else {
-            return reject(new Error(`Le nouveau mot de passe doit être différent de l'ancien !!!`));
-          }
-
-        } else {
-          return reject(new Error(`L'utilisateur ${user_id} n'est pas connu.`));
-        }
+          user.pass=new_password;
+          return resolve(`Le mot de pass de l'user ${user_id} a bien été changé.`);
+        
       } catch (e) {
           return reject(new Error(`Une erreur n'a pas permis le changement de mot de passe. Erreur: ${e.message}`));
       }
