@@ -608,5 +608,3 @@ describe('Authorization dependent routes tests', () => {
     });
 
 })
-
-

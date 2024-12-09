@@ -14,13 +14,16 @@ const app = express();
 // Charger le fichier d'environnement, contenant les clés secrètes.
 dotenv.config({ path: '/home/rds/Desktop/rebirth/mygamelist/server/secret_keys.env' });
 
-// Configuration Express
 app.use(express.json()); // pour analyser le JSON des requêtes.
 
-app.use(cors({ // Autoriser les requêtes depuis le domaine React.
-    origin: 'http://localhost:3000',
-    credentials: true
-})); 
+// Configuration Cors
+const corsOptions = {
+    origin: 'http://localhost:3000', // L'origine exacte à autoriser
+    credentials: true // Autorise l'envoi des cookies et des credentials
+  };
+
+  app.use(cors(corsOptions));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(process.env.COOKIE_SECRET)); // Facilite l'accès aux cookies.
 
@@ -66,12 +69,12 @@ const hashPassword = async (password) => {
 }
 
 const authenticateJWT = (req, res, next) =>{
-    const authRequiredRoutes =['/mygamelist', '/profile', '/settings']; // Liste des routes de pages avec restriction d'accès.
+    const authRequiredRoutes = ['/mygamelist', '/profile', '/settings']; // Liste des routes de pages avec restriction d'accès.
 
     const token = req.signedCookies.jwt;
     if (!token) {
-        // Vérifier que l'origine de la requête ne  soit pas une page avec restriction d'accès.
-        if(authRequiredRoutes.includes(req.originalUrl)) res.redirect('/');
+        // Redirige si l'origine de la requête est une page avec restriction d'accès.
+        if(authRequiredRoutes.includes(req.originalUrl)) res.status(200).json({redirectUrl:'http://localhost:3000/'});
         return res.status(401).json({ message: `Unauthorized: L'action effectué nécessite d'être connecté.` }); // Pas de token, accès refusé.
     }
 
@@ -83,16 +86,16 @@ const authenticateJWT = (req, res, next) =>{
         
     })
 
-    // if(req.originalUrl !== "/logout"){
-    //      // Rafraîchir le cookie
-    //     res.cookie('jwt', token, {
-    //         httpOnly: true,
-    //         secure: true, 
-    //         sameSite: 'Strict',
-    //         maxAge: 60 * 15 * 1000,  // Rafraîchit le cookie à chaque requête
-    //         signed:true
-    //     });
-    // }
+    if(req.originalUrl !== "/logout"){
+         // Rafraîchir le cookie
+        res.cookie('jwt', token, {
+            httpOnly: true,
+            secure: true, 
+            sameSite: 'Strict',
+            maxAge: 60 * 15 * 1000,  // Rafraîchit le cookie à chaque requête
+            signed:true
+        });
+    }
     
 
     next();  // On passe à la route suivante.
@@ -245,7 +248,13 @@ app.post('/add_user', async (req,res)=>{
 
 app.get('/login', authenticateJWT, (req, res) => {
     // Si l'utilisateur est déjà connecté, redirige-le ailleurs
-    res.render('login', { error: null }); // Affiche la page de login
+    console.log(req.user)
+    if (req.user) {
+        return res.status(200).json({ redirectUrl: 'http://localhost:3000/'});
+    }
+    
+    res.status(200);
+    
   });
 
 app.post('/login_process', (req,res)=>{
@@ -276,9 +285,10 @@ app.post('/login_process', (req,res)=>{
                         sameSite:'Lax',      // On accepte que les cookies venant du même domaine (comprend sous-domaines).  
                         maxAge: 15 * 60 *1000,   // Expiration 15mn.
                         signed: true,
+                        credentials:true,
                     })
                     
-                   return res.redirect('/');
+                   return res.redirect('http://localhost:3000');
                 } else {
                     return res.status(401).json({message: `Les données saisies n'ont pas permis de vous authentifier.`})
                 }
