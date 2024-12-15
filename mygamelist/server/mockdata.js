@@ -45,8 +45,8 @@ export const mockData={
             ],
             "artworks": [
                 {
-                    "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/wbqiacfvz9tybz2xkvq6.jpg",
-                    "original": "//images.igdb.com/igdb/image/upload/t_original/wbqiacfvz9tybz2xkvq6.jpg"
+                    "thumb": "https://cdn.mobygames.com/screenshots/11901808-journey-playstation-3-lets-start-a-new-journey.jpg",
+                    "original": "https://cdn.mobygames.com/screenshots/11901808-journey-playstation-3-lets-start-a-new-journey.jpg"
                 },
                 {
                     "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/gvdadnl6c3wv1vfjoclx.jpg",
@@ -1796,7 +1796,7 @@ export const mockData={
             "artworks": [
                 {
                     "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/u7kfitmuzimmfn3ccqo1.jpg",
-                    "original": "//images.igdb.com/igdb/image/upload/t_original/u7kfitmuzimmfn3ccqo1.jpg"
+                    "original": "https://cdn.mobygames.com/screenshots/977625-deus-ex-human-revolution-windows-loading-screen.jpg"
                 },
                 {
                     "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/e19kahyg8kf20nbatt4c.jpg",

@@ -20,8 +20,14 @@ function LoginPage() {
       <div className="login-section">
         <h2>Connexion</h2>
         <form>
-          <input type="email" placeholder="Adresse email" />
-          <input type="password" placeholder="Mot de passe" />
+        <div class="input-group">
+        <input type="email" id="email" class="input" required />
+        <label for="email" class="user-label">Email</label>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" class="input" required />
+        <label for="password" class="user-label">Mot de passe</label>
+      </div>
           <button type="submit">Se connecter</button>
         </form>
         <p>
