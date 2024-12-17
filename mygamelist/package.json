@@ -30,6 +30,8 @@
 
     "jsonwebtoken": "^9.0.2",
 
+    "mongoose": "^8.9.1",
+
     "nodemailer": "^6.9.16",
 
     "react": "^18.3.1",
@@ -41,6 +43,8 @@
     "react-scripts": "5.0.1",
 
     "supertest": "^7.0.0",
+
+    "useragent": "^2.3.0",
 
     "web-vitals": "^2.1.4"
 
@@ -56,7 +60,9 @@
 
     "eject": "react-scripts eject",
 
-    "jest": "jest"
+    "jest": "jest",
+
+    "start-all": "concurrently \"npm run start\" \"node server/app.js\""
 
   },
 
@@ -103,6 +109,8 @@
     "@babel/preset-env": "^7.26.0",
 
     "babel-jest": "^29.7.0",
+
+    "concurrently": "^9.1.0",
 
     "dotenv": "^16.4.7",
 

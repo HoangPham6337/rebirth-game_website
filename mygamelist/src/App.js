@@ -7,6 +7,8 @@ import ChangePasswordPage from './components/ChangePasswordPage.js';
 import AboutPage from './components/about.js';
 import TermsPage from './components/terms.js';
 import PrivacyPage from './components/privacy.js';
+import MyList from './components/MyList.js';
+import Logout from './components/Logout.js';
 
  
 function App() {
@@ -39,6 +41,8 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/mygamelist" element={<MyList/>}></Route>
+          <Route path="/logout" element={<Logout/>}></Route>
         </Routes>
       </div>
     </Router>
