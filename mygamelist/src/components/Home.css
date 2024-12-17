@@ -1,7 +1,7 @@
 body {
   font-family: 'Rudik', Arial, sans-serif;
   margin: 0;
-  background-color: #121212;
+  background-color: #0e0f10;
   color: white;
   overflow-x: hidden;
 }
@@ -60,17 +60,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* Conteneur principal pour le bouton et l'affiche */
-.back-button {
-  margin-top: 5%;
-  margin-left: 86.5%;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  border-radius: 4px;
-}
 
 
 
@@ -136,13 +125,13 @@ body {
 
 /* Espacement du carrousel et des éléments tendances */
 .trending {
+  
   margin-top: 60px; /* Plus d'espacement par rapport à la section au-dessus */
 
 
 }
 
 .trending h2 {
-
   margin-bottom: 30px; /* Augmenter l'espacement sous le titre */
   margin-left: 40px; /* Espacer encore plus le titre de la gauche */
 }
@@ -290,7 +279,7 @@ body {
   .sub-title {
     font-size: 1rem;
   }
-
+  
 }
 
 /* Pour les petits écrans (mobiles) */

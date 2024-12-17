@@ -11,15 +11,70 @@
 
 /* Style commun pour tous les blocs (filtre, résultats, classement) */
 .filter-block, .ranking-block {
-  margin-top: 5%;
+  margin-top: 8%;
   flex: 1 1 20%; /* Les blocs s'ajustent pour occuper environ 30% chacun */
  
-  background: #2a2a2a;
+  background: #22262a;
   padding: 20px;
   border-radius: 10px;
   color: white;
   box-sizing: border-box;
 }
+/* Amélioration de la barre de défilement */
+.filter-options {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 10px; /* Ajoute un peu d'espace à droite pour la barre de défilement */
+}
+
+.filter-options::-webkit-scrollbar {
+  width: 8px; /* Largeur de la barre de défilement */
+}
+
+.filter-options::-webkit-scrollbar-thumb {
+  background-color: #007bff; /* Couleur du pouce (partie de la barre qui bouge) */
+  border-radius: 10px; /* Coins arrondis du pouce */
+  transition: background-color 0.3s ease; /* Transition douce au survol */
+}
+
+.filter-options::-webkit-scrollbar-thumb:hover {
+  background-color: #0056b3; /* Couleur au survol */
+}
+
+.filter-options::-webkit-scrollbar-track {
+  background: #1a1a1a; /* Couleur de la piste (fond de la barre de défilement) */
+  border-radius: 10px; /* Coins arrondis de la piste */
+
+}
+
+/* Style du bouton "Voir plus" */
+.see-more {
+  margin-top: 15px;
+  background-color: #007bff; /* Vert vif */
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase; /* Met le texte en majuscules */
+  border-radius: 10px; /* Coins arrondis pour un look plus moderne */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre douce */
+}
+
+.see-more:hover {
+  background-color: #0056b3; /* Couleur verte plus foncée au survol */
+  transform: translateY(-2px); /* Légère élévation au survol */
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); /* Ombre plus marquée au survol */
+}
+
+.see-more:focus {
+  outline: none; /* Supprime le contour bleu par défaut */
+  box-shadow: 0 0 0 3px rgba(31, 57, 173, 0.5); /* Ombre verte au focus */
+}
+
+
 /* Bloc des filtres */
 .filter-block {
   height: 50%; /* La hauteur du bloc s'ajuste automatiquement */
@@ -76,9 +131,10 @@
 
 /* Bloc des résultats */
 .results-container {
+  margin-top: 0.8%;
   height: 50%;
   flex: 3 1 50%; /* Bloc principal qui occupe plus d'espace */
-  background: #363636;
+  background: #22262a;
   padding: 20px;
   border-radius: 10px;
 }
@@ -93,13 +149,15 @@
 .search-bar input {
   width: 80%;
   padding: 10px;
-  border: 1px solid #2a2a2a;
+  border: 1px solid #22262a;
   border-radius: 35px;
   outline: none;
   font-size: 16px;
-  background-color: #2a2a2a;
+  background-color: #0e0f10;
   color: white;
 }
+
+
 
 /* Résultats de recherche */
 .search-results {
@@ -109,7 +167,8 @@
 }
 
 .search-result-item {
-  background: #6b6b6b;
+  cursor: pointer;
+  background: #323941;
   padding: 10px;
   border-radius: 10px;
   text-align: center;
@@ -128,9 +187,7 @@
   transform: scale(1.05);
 }
 
-.game-title {
-  display: none;
-}
+
 
 .no-results {
   text-align: center;
@@ -147,7 +204,7 @@
 .pagination-button {
   padding: 8px 12px;
   border: none;
-  background-color: #444;
+  background-color: #323941;
   color: white;
   border-radius: 5px;
   cursor: pointer;
@@ -183,7 +240,7 @@
   cursor: pointer;
   padding: 10px;
   border-radius: 5px;
-  background-color: #444;
+  background-color: #323941;
   margin-bottom: 10px;
   transition: background-color 0.3s ease;
 }
@@ -201,7 +258,7 @@
   cursor: pointer;
   padding: 10px;
   border-radius: 5px;
-  background-color: #444;
+  background-color: #323941;
   margin-bottom: 10px;
   transition: background-color 0.3s ease;
   color: white;
@@ -211,38 +268,154 @@
   background-color: #3F7FC8;
 }
 /* Style pour le bouton du filtre */
+/* Positionner le bouton filtre en bas au centre */
+/* Bouton toggle fixe en bas à droite */
+/* Bloc filtre affiché */
+.filter-block.show {
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  max-height: 70%;
+  background: #22262a;
+  z-index: 1001;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  overflow-y: auto; /* Défilement interne */
+  padding: 20px;
+  animation: slideUp 0.4s ease forwards; /* Animation d'apparition */
+}
+/* Bouton croix pour fermer le filtre */
+.close-filter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+/* Désactiver le défilement de la page principale lorsque le filtre est affiché */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Bouton toggle pour afficher le filtre */
 .filter-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
   background-color: #007bff;
   color: white;
   border: none;
-  padding: 10px;
-  font-size: 20px;
+  border-radius: 50%;
+  font-size: 24px;
   cursor: pointer;
-  display: inline-block;
-  border-radius: 5px;
-  margin: 10px;
+  z-index: 1002;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+/* Effet de survol pour le bouton toggle */
 .filter-toggle:hover {
   background-color: #0056b3;
+  transform: scale(1.1);
 }
 
-/* Masquer les filtres par défaut sur mobile */
+
+
+/* Animation pour faire apparaître le filtre */
+/* Animation pour faire apparaître le filtre */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
 .filter-block.hidden {
+  animation: slideDown 0.4s ease forwards; /* Animation de disparition */
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  max-height: 70%;
+  background: #22262a;
+  z-index: 1001;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  overflow-y: auto; /* Défilement interne */
+  padding: 20px;
   display: none;
 }
 
+/* Cacher la barre de défilement (scrollbar) */
+.filter-block::-webkit-scrollbar {
+  display: none; /* Ne pas afficher la barre de défilement */
+}
 
+.filter-block {
+  overflow-y: scroll; /* Permet au contenu de défiler sans barre de défilement */
+}
 
-@media (max-width: 768px) {
-  .filter-block {
-    display: none;
-    position: fixed;
-    top: 10%;
-    left: 10%;
-    width: 80%;
+@media(max-width:900px){
+  .search-bar{
+    margin-top: 10%;
+  }
+}
+@media (max-width:1220px){
+  .filter-options{
+    grid-template-columns: repeat(1,1fr);
   }
   
+}
+@media (max-width: 768px) {
+  /* Cacher le bloc filtre en mode responsive (mobile) */
+@media (max-width: 768px) {
+  .filter-block {
+    display: none; /* Caché par défaut */
+  }
+  
+  .filter-block.show {
+    display: block; /* Affiche le filtre quand le bouton est cliqué */
+    animation: slideUp 0.4s ease forwards;
+    position: fixed;
+    bottom: 0;
+    left: 5%; /* Ajustement de la position */
+    width: 90%; /* Largeur réduite */
+    max-height: 70%; /* Hauteur maximale */
+    background: #22262a; /* Même couleur que le reste du filtre */
+    z-index: 1001; /* Sous le bouton toggle */
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto; /* Défilement vertical */
+    padding: 20px;
+  }
+}
+
   .results-container {
     flex: 1 1 100%;
   }
@@ -254,11 +427,14 @@
   .filter-toggle {
     display: flex; /* Active le bouton rond */
   }
+  .filter-section h4{
+    margin-bottom: 4%;
+  }
 }
 
 /* Bouton rond pour afficher les filtres sur mobile */
 .filter-toggle {
-  width: 14%;
+  width: 10%;
   height: 7%;
   background-color: #007bff;
   color: white;
@@ -304,21 +480,7 @@
     display: block;
   }
 
-  .filter-block.hidden {
-    display: block; /* Afficher le filtre lorsque le bouton est cliqué */
-  }
-
-  .search-results {
-    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
-  }
-  .filter-toggle {
-    display: block;
-  }
-
-  .filter-block.hidden {
-    display: block; /* Afficher le filtre lorsque le bouton est cliqué */
-  }
-
+  
   .search-results {
     grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
   }
@@ -327,8 +489,8 @@
 /* Lorsque le filtre est activé */
 .filter-block.hidden {
   
-  border:5px solid #3F7FC8;
-  background-color: #363636;
+  display: block; /* Afficher le filtre lorsque le bouton est cliqué */
+  background-color: #22262a;
   padding: 20px;
   z-index: 999;
 }
@@ -347,5 +509,16 @@
 
   .search-results {
     grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile en mode paysage */
+  }
+}
+@media screen and (max-width: 500px) {
+  .filter-toggle {
+    width:14%;
+    height: 7%;
+  }
+}
+@media (min-width: 769px) {
+  .close-filter {
+    display: none; /* Masquer la croix sur PC */
   }
 }
