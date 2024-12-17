@@ -38,7 +38,7 @@
 }
 
 .welcome-section p {
-  font-size: 1.1rem; /* Réduit la taille de la phrase sous le titre */
+  font-size: 16px; /* Réduit la taille de la phrase sous le titre */
   line-height: 1.6;
   margin-top: 1rem; /* Un peu d'espace entre le titre et le texte */
 }
@@ -80,7 +80,7 @@
   border-radius: 5px;
   background: #222;
   color: #fff;
-  font-size: 1rem;
+  font-size: 16px;
 }
 
 .login-section input:focus {
@@ -92,7 +92,7 @@
 /* Bouton de connexion */
 /* Bouton de connexion */
 .login-section button {
-  font-size: 1rem;
+  font-size: 16px;
   width: 60%; /* Largeur du bouton */
   padding: 0.8rem;
   background-color: #007bff;

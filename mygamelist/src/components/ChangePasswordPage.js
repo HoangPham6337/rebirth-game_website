@@ -8,7 +8,7 @@ function ChangePasswordPage() {
       {/* Section gauche : texte d'accueil */}
       <div className="welcome-section">
       <h1>Bienvenue sur <Link to="/" className="gameverse-link"> GameVerse</Link></h1>
-        <p>Vous avez oublié votre mot de passe ? Réinitialisez-le ci-dessous.</p>
+        <p>Vous avez oublié votre mot de passe ? Réinitialisez-le.</p>
       </div>
 
       {/* Section droite : formulaire de changement de mot de passe */}

@@ -21,7 +21,7 @@ function LoginPage() {
         <h2>Connexion</h2>
         <form>
         <div class="input-group">
-        <input type="email" id="email" class="input" required />
+        <input type="email" id="email" class="input"  required />
         <label for="email" class="user-label">Email</label>
       </div>
       <div class="input-group">
