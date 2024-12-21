@@ -4,6 +4,7 @@ import json
 INPUT_FILE = "GamesDATA.json"
 OUTPUT_FILE = "LastGamesDATA.json"
 
+# Traductions pour d'autres champs (inchangées dans cette version)
 # Traductions en français fournies
 game_modes_fr = {
     'Battle Royale': 'Battle Royale',
@@ -71,50 +72,68 @@ genres_fr = {
     'Sport': 'Sport',
     'Strategy': 'Stratégie',
     'Tactical': 'Tactique',
-    'Turn-based strategy (TBS)': 'Stratégie au tour par tour (TBS)',
+    'Turn-based strategy (TBS)': 'tour par tour (TBS)',
     'Visual Novel': 'Roman visuel'
 }
 
-# Fonction pour restructurer les données avec "en" et "fr" sous une seule clé
+# Fonction pour restructurer les données sans écraser les descriptions
 def restructure_with_translations(file_path, output_file):
     try:
-        # Chargement du fichier JSON
+        # Chargement des données JSON
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
-        # Parcours des jeux pour restructurer les champs
+        # Parcours des jeux pour les mettre à jour
         for game in data:
+            # Conservation des descriptions existantes
+            if "description" in game:
+                if isinstance(game["description"], dict):  # Si description déjà structurée
+                    game["description"] = {
+                        "en": game["description"].get("en", ""),  # Copier la description anglaise
+                        "fr": game["description"].get("fr", "")   # Copier la description française
+                    }
+                elif isinstance(game["description"], str):  # Si description est une simple chaîne
+                    game["description"] = {"en": game["description"], "fr": ""}
+
+            # Traduction des game_modes
             if "game_modes" in game:
                 game["game_modes"] = {
                     "en": game["game_modes"],
                     "fr": [game_modes_fr.get(mode, mode) for mode in game["game_modes"]]
                 }
+
+            # Traduction des player_perspectives
             if "player_perspectives" in game:
                 game["player_perspectives"] = {
                     "en": game["player_perspectives"],
-                    "fr": [player_perspectives_fr.get(perspective, perspective) for perspective in game["player_perspectives"]]
+                    "fr": [player_perspectives_fr.get(perspective, perspective)
+                           for perspective in game["player_perspectives"]]
                 }
+
+            # Traduction des themes
             if "themes" in game:
                 game["themes"] = {
                     "en": game["themes"],
                     "fr": [themes_fr.get(theme, theme) for theme in game["themes"]]
                 }
+
+            # Traduction des genres
             if "genres" in game:
                 game["genres"] = {
                     "en": game["genres"],
                     "fr": [genres_fr.get(genre, genre) for genre in game["genres"]]
                 }
 
-        # Écriture des données mises à jour dans un nouveau fichier
+        # Sauvegarde des données mises à jour
         with open(output_file, "w", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
 
-        print(f"Les données ont été restructurées avec succès dans '{output_file}'.")
+        print(f"Les données ont été restructurées et sauvegardées dans '{output_file}'.")
 
     except FileNotFoundError:
         print(f"Le fichier '{file_path}' n'a pas été trouvé.")
     except json.JSONDecodeError:
-        print(f"Erreur lors de la lecture du fichier JSON '{file_path}'.")
+        print(f"Erreur de lecture du fichier JSON '{file_path}'.")
 
 # Fonction principale
 def main():

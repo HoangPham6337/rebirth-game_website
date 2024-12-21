@@ -6,8 +6,9 @@ import time
 from deep_translator import GoogleTranslator  # Importation pour la traduction
 
 # Vos identifiants API IGDB
-CLIENT_ID = 'REMOVED'
-ACCESS_TOKEN = 'REMOVED'
+CLIENT_ID = '0000000000000000000000' #INFORMATION PRIVE
+ACCESS_TOKEN = '00000000000000000000'#INFORMATION PRIVE
+
 
 # URL de base pour l'API IGDB
 BASE_URL = "https://api.igdb.com/v4/games"
