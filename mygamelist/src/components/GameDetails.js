@@ -114,9 +114,9 @@ function GameDetails({ game, onBack }) {
         {renderDataArray("Perspectives du joueur", game.player_perspectives || [])}
         {renderDataArray("Thèmes", game.themes || [])}
         {renderDataBlock("Date de sortie", game.release_date || "Pas d'information")}
-        {renderDataArray("Franchise", game.franchises || [])}
+        {renderDataArray("Franchise", game.franchises || ["Pas d'information"])}
         {renderDataArray("DLC", game.dlcs?.length > 0 ? game.dlcs : ["Pas de DLC"])}
-        {renderDataBlock("Moteur de jeu", game.game_engines || "Pas d'information")}
+        {renderDataArray("Moteur de jeu", game.game_engines || ["Pas d'information"])}
 
         {video ? (
           <div className="data-block">

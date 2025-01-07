@@ -154,7 +154,6 @@
 @media (min-width: 769px) {
     .carousel-container {
       grid-template-columns: repeat(3, 1fr); /* Trois carrousels par ligne */
-      gap: 30px; /* Espacement entre les carrousels */
       justify-items: center; /* Centre les carrousels dans leur conteneur */
     }
   
@@ -163,6 +162,7 @@
       max-height: 600px; /* Limite fixe pour éviter un carrousel trop grand */
       max-width: 70%; /* Réduit la largeur à 60% de l'écran */
       margin: 20px auto; /* Centre le carrousel horizontalement */
+  
     }
   
   }

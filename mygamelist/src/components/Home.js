@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom"; // Importation de Link
+import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 import SearchBar from "./SearchBar";
 import Carousel from "./Carousel";
 import GameDetails from "./GameDetails";
+import { useNavigate } from "react-router-dom";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
@@ -25,6 +26,30 @@ function Home() {
     Adventure: [],
     "Role-playing (RPG)": [],
   });
+  const [showPopup, setShowPopup] = useState(false); // État pour contrôler l'affichage du pop-up
+  const [showAllRankings, setShowAllRankings] = useState(false); // Contrôle l'affichage "Voir plus"
+  const logoRef = useRef(null); // Référence au logo pour positionner le pop-up
+  const navigate = useNavigate();
+  const timeoutId = useRef(null); // Pour garder la référence du timeout
+
+  // Fonction pour afficher ou cacher le pop-up
+  const handleMouseEnter = () => {
+    setShowPopup(true);
+    if (timeoutId.current) {
+      clearTimeout(timeoutId.current); // Annule le timeout si la souris revient sur le logo
+    }
+  };
+
+  const handleMouseLeave = () => {
+    // Délai de 1 seconde avant de cacher le pop-up
+    timeoutId.current = setTimeout(() => {
+      setShowPopup(false);
+    }, 1000); // 1000 ms = 1 seconde
+  };
+
+  const handleGenreClick = (genre) => {
+    navigate(`/classement/${genre}`);
+  };
 
   // Charger les jeux par genre lors du montage du composant
   useEffect(() => {
@@ -63,6 +88,32 @@ function Home() {
       setIsSearching(false);
     }
   };
+  const toggleShowAll = () => {
+    setShowAllRankings((prev) => !prev);
+  };
+  const genresList = [
+    "Platform",
+    "Adventure",
+    "Indie",
+    "Hack and slash/Beat 'em up",
+    "Arcade",
+    "Puzzle",
+    "Shooter",
+    "Racing",
+    "Strategy",
+    "Fighting",
+    "Music",
+    "Role-playing (RPG)",
+    "Turn-based strategy (TBS)",
+    "Card & Board Game",
+    "Point-and-click",
+    "Visual Novel",
+    "Tactical",
+    "Real Time Strategy (RTS)",
+    "Simulator",
+  ];
+
+  const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3); // Affiche les 3 premiers genres ou tous selon l'état
 
   // Vue : Affichage des détails du jeu sélectionné
   if (selectedGame) {
@@ -87,36 +138,60 @@ function Home() {
   return (
     <div className="home">
       <header className="header">
-        <div className="logo">
-          <span className="logo-text">GameVerse</span>
-          <img src="/images/logo.png" alt="Logo" className="logo-img" />
-        </div>
+        <span className="logo-text">GameVerse</span>
         <nav className="nav-icons">
-          <button onClick={handleSearchClick} className="search-logo-button">
-            <img src="/images/search.svg" alt="Logo de recherche" className="search-logo" />
-          </button>
-          <Link to="/favorites"> {/* Utilisation de Link */}
-            <i className="icon-favorite">
-              <img src="/images/favorite.svg" alt="favorite" />
-            </i>
-          </Link>
-          <Link to="/login"> {/* Utilisation de Link */}
-            <i className="icon-login">
-              <img src="/images/profile.svg" alt="login" />
-            </i>
-          </Link>
+        <button onClick={handleSearchClick} className="nav-item search-logo-button">
+      <span className="nav-text">Recherche</span>
+      <img src="/images/search.svg" alt="Logo de recherche" className="icon responsive-only" />
+    </button>
+
+    <div
+  className="logo"
+  ref={logoRef}
+  onMouseEnter={handleMouseEnter}
+  onMouseLeave={handleMouseLeave}
+>
+  <Link to="/classement" className="nav-item">
+    <span className="nav-text">Classement</span>
+    <img src="/images/crown.svg" alt="Classement" className="icon responsive-only" />
+      </Link>
+
+            {/* Le pop-up qui apparaît sous le logo */}
+          {showPopup && (
+            <div className={`popup ${showPopup ? "visible" : ""}`}>
+              <ul className="ranking-list">
+                {genresToShow.map((genre, index) => (
+                  <li key={index} onClick={() => handleGenreClick(genre)}>
+                    Les meilleurs jeux de {genre}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Bouton Voir plus/moins */}
+              <button className="voir-plus-btn" onClick={toggleShowAll}>
+                {showAllRankings ? "Voir moins" : "Voir plus"}
+              </button>
+            </div>
+          )}
+          </div>
+
+          <Link to="/favorites" className="nav-item">
+      <span className="nav-text">Favoris</span>
+      <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
+    </Link>
+          <Link to="/login" className="nav-item">
+      <span className="nav-text">Compte</span>
+      <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
+    </Link>
         </nav>
       </header>
 
       <div className="cover-section">
-        <img
-          src="/images/affiche3.jpg"
-          alt="Découvrez les jeux"
-          className="cover-image"
-        />
+        <img src="/images/affiche3.jpg" alt="Découvrez les jeux" className="cover-image" />
         <div className="cover-text">
           <h1 className="main-title">
-            Découvrez les Meilleurs Jeux Vidéo<br />
+            Découvrez les Meilleurs Jeux Vidéo
+            <br />
             <span className="secondary-title">
               Trouvez. Explorez et Favorisez vos Nouveautés !
             </span>
@@ -158,9 +233,9 @@ function Home() {
           </div>
           <div className="footer-links">
             <ul>
-              <li><Link to="./about">À propos</Link></li> {/* Utilisation de Link */}
-              <li><Link to="./terms">Conditions d'utilisation</Link></li> {/* Utilisation de Link */}
-              <li><Link to="./privacy">Politique de confidentialité</Link></li> {/* Utilisation de Link */}
+              <li><Link to="./about">À propos</Link></li>
+              <li><Link to="./terms">Conditions d'utilisation</Link></li>
+              <li><Link to="./privacy">Politique de confidentialité</Link></li>
             </ul>
           </div>
           <div className="footer-socials">
