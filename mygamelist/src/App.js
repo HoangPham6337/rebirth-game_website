@@ -7,8 +7,8 @@ import ChangePasswordPage from './components/ChangePasswordPage';
 import AboutPage from './components/about';
 import TermsPage from './components/terms';
 import PrivacyPage from './components/privacy';
+import HomeEN from './components/en/HomeEN';
 
- 
 function App() {
   useEffect(() => {
     // Empêche la fenêtre d'être redimensionnée sous 375px
@@ -39,6 +39,8 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/en" element={<HomeEN />} /> {}
+          {/* Ajoutez d'autres routes ici si nécessaire */}
         </Routes>
       </div>
     </Router>

@@ -92,6 +92,11 @@ function Home() {
           <img src="/images/logo.png" alt="Logo" className="logo-img" />
         </div>
         <nav className="nav-icons">
+          <a href="/en">
+            <i >
+              <img src="/images/internet.svg" alt="language" className="icon-language"/>
+            </i>
+          </a>
           <button onClick={handleSearchClick} className="search-logo-button">
             <img src="/images/search.svg" alt="Logo de recherche" className="search-logo" />
           </button>
