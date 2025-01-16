@@ -2,12 +2,17 @@ import React, { useState } from "react";
 import { Link, redirect } from "react-router-dom";
 import "./auth.css";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import {fetchWrapper} from "../fetchWrapper.js"
+
 
 function LoginPage() {
 
   const [userEmail, setUserEmail] = useState("");
   const [userPass, setUserPass] = useState("");
   const [errorMessage, setErrorMessage] = useState(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const accessToken = localStorage.getItem("accessToken")
@@ -26,6 +31,7 @@ function LoginPage() {
       });
   
       const data = await response.json();
+      console.log(data)
 
       if (data.newAccessToken) {
         localStorage.setItem('accessToken',data.newAccessToken);
@@ -37,7 +43,7 @@ function LoginPage() {
 
       if (data.redirectUrl) {
         // Rediriger immédiatement si l'utilisateur est connecté
-        window.location.href = data.redirectUrl;
+        navigate(data.redirectUrl);
       }
     };
   
