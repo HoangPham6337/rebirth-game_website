@@ -1,14 +1,13 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Home from './components/Home';
-import LoginPage from './components/LoginPage';
-import RegisterPage from './components/RegisterPage';
-import ChangePasswordPage from './components/ChangePasswordPage';
-import AboutPage from './components/about';
-import TermsPage from './components/terms';
-import PrivacyPage from './components/privacy';
+import Home from './components/Home.js';
+import LoginPage from './components/LoginPage.js';
+import RegisterPage from './components/RegisterPage.js';
+import ChangePasswordPage from './components/ChangePasswordPage.js';
+import AboutPage from './components/about.js';
+import TermsPage from './components/terms.js';
+import PrivacyPage from './components/privacy.js';
 
- 
 function App() {
   useEffect(() => {
     // Empêche la fenêtre d'être redimensionnée sous 375px
