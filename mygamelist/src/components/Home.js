@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom"; // Importation de Link
+import { Link } from "react-router-dom";
 import "./Home.css";
 import SearchBar from "./SearchBar.js";
 import Carousel from "./Carousel.js";
@@ -21,23 +21,27 @@ function Home() {
   const [isSearching, setIsSearching] = useState(false); // Indique si la recherche est active
   const [selectedGame, setSelectedGame] = useState(null); // Contient le jeu sélectionné
   const [gamesByGenre, setGamesByGenre] = useState({
-    Platform: [],
-    Adventure: [],
-    "Role-playing (RPG)": [],
+    Plateforme: [],
+    Aventure: [],
+    Indépendant: [],
   });
 
   // Charger les jeux par genre lors du montage du composant
   useEffect(() => {
     const loadGamesByGenre = async () => {
-      const platformGames = await fetchTopRatedGamesByGenre("Platform");
-      const adventureGames = await fetchTopRatedGamesByGenre("Adventure");
-      const rpgGames = await fetchTopRatedGamesByGenre("Role-playing (RPG)");
+      try {
+        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme"); // Français
+        const aventureGames = await fetchTopRatedGamesByGenre("Aventure"); // Français
+        const independantGames = await fetchTopRatedGamesByGenre("Indépendant"); // Français
 
-      setGamesByGenre({
-        Platform: platformGames,
-        Adventure: adventureGames,
-        "Role-playing (RPG)": rpgGames,
-      });
+        setGamesByGenre({
+          Plateforme: plateformeGames || [],
+          Aventure: aventureGames || [],
+          Indépendant: independantGames || [],
+        });
+      } catch (error) {
+        console.error("Erreur lors du chargement des jeux :", error);
+      }
     };
 
     loadGamesByGenre();
@@ -77,7 +81,10 @@ function Home() {
           <button className="back-button" onClick={handleBack}>
             Retour
           </button>
-          <SearchBar images={Object.values(gamesByGenre).flat()} onGameSelect={handleGameSelect} />
+          <SearchBar
+            images={Object.values(gamesByGenre).flat()} // Toutes les images combinées
+            onGameSelect={handleGameSelect}
+          />
         </div>
       </div>
     );
@@ -95,12 +102,12 @@ function Home() {
           <button onClick={handleSearchClick} className="search-logo-button">
             <img src="/images/search.svg" alt="Logo de recherche" className="search-logo" />
           </button>
-          <Link to="/favorites"> {/* Utilisation de Link */}
+          <Link to="/favorites">
             <i className="icon-favorite">
               <img src="/images/favorite.svg" alt="favorite" />
             </i>
           </Link>
-          <Link to="/login"> {/* Utilisation de Link */}
+          <Link to="/login">
             <i className="icon-login">
               <img src="/images/profile.svg" alt="login" />
             </i>
@@ -109,11 +116,7 @@ function Home() {
       </header>
 
       <div className="cover-section">
-        <img
-          src="/images/affiche3.jpg"
-          alt="Découvrez les jeux"
-          className="cover-image"
-        />
+        <img src="/images/affiche3.jpg" alt="Découvrez les jeux" className="cover-image" />
         <div className="cover-text">
           <h1 className="main-title">
             Découvrez les Meilleurs Jeux Vidéo<br />
@@ -134,9 +137,8 @@ function Home() {
       <section className="trending">
         <h2>Les jeux les plus appréciés</h2>
         <div className="carousel-container">
-          {["Platform", "Adventure", "Role-playing (RPG)"].map((genre, index) => {
-            const topGames = gamesByGenre[genre];
-
+          {["Plateforme", "Aventure", "Indépendant"].map((genre, index) => {
+            const topGames = gamesByGenre[genre] || []; // Par défaut, tableau vide
             return (
               <div key={index} className="genre-section">
                 <h3 className="genre-title">{genre}</h3>
@@ -158,9 +160,9 @@ function Home() {
           </div>
           <div className="footer-links">
             <ul>
-              <li><Link to="./about">À propos</Link></li> {/* Utilisation de Link */}
-              <li><Link to="./terms">Conditions d'utilisation</Link></li> {/* Utilisation de Link */}
-              <li><Link to="./privacy">Politique de confidentialité</Link></li> {/* Utilisation de Link */}
+              <li><Link to="./about">À propos</Link></li>
+              <li><Link to="./terms">Conditions d'utilisation</Link></li>
+              <li><Link to="./privacy">Politique de confidentialité</Link></li>
             </ul>
           </div>
           <div className="footer-socials">
