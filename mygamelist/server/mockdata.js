@@ -1,4 +1,4 @@
-export const mockData={
+const mockData={
     "games": [
         {
             "game_id": 1,
@@ -7614,7 +7614,7 @@ export const mockData={
             "username": "Jesuistropfort95",
             "pass": "pass_3316",
             "email": "Thomaslebouc@gmail.com",
-            "game_list": [1],
+            "game_list": [2],
             "profile_picture": "https://example.com/default-profile.png",
             "created_at":"2024-11-29T12:00:00Z",
         },
@@ -7629,6 +7629,17 @@ export const mockData={
         "parent_id":0,
         "likes":[],
         "created_at":"2024-11-29T12:00:00Z"
-    }]
+    },
+    {
+        "comment_id":1,
+        "user_id":3316,
+        "game_id":2,
+        "content":"Trop cool",
+        "parent_id":0,
+        "likes":[],
+        "created_at":"2024-11-29T12:00:00Z"
+    }
+]
 }
 
+export default mockData;
