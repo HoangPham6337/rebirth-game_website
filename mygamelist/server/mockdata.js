@@ -2,10 +2,7 @@ export const mockData={
     "games": [
         {
             "title": "Grand Theft Auto V",
-            "description": {
-                "en": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
-                "fr": "Grand Theft Auto V est un vaste jeu en monde ouvert qui se déroule à Los Santos, une métropole tentaculaire baignée de soleil qui lutte pour rester à flot dans une ère d'incertitude économique et de téléréalité bon marché. Le jeu mélange narration et gameplay de manière inédite, les joueurs entrant et sortant à plusieurs reprises de la vie des trois personnages principaux du jeu, jouant tous les aspects de l'histoire entrelacée du jeu."
-            },
+            "description": "Grand Theft Auto V est un vaste jeu en monde ouvert qui se déroule à Los Santos, une métropole tentaculaire baignée de soleil qui lutte pour rester à flot dans une ère d'incertitude économique et de téléréalité bon marché. Le jeu mélange narration et gameplay de manière inédite, les joueurs entrant et sortant à plusieurs reprises de la vie des trois personnages principaux du jeu, jouant tous les aspects de l'histoire entrelacée du jeu.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -35,18 +32,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Racing",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Course",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Course",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lbd.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lbd.jpg"
@@ -108,42 +98,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4ih.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Comedy",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Comédie",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Comédie",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Grand Theft Auto"
             ],
@@ -164,10 +133,7 @@ export const mockData={
         },
         {
             "title": "The Witcher 3: Wild Hunt",
-            "description": {
-                "en": "RPG and sequel to The Witcher 2 (2011), The Witcher 3 follows witcher Geralt of Rivia as he seeks out his former lover and his young subject while intermingling with the political workings of the wartorn Northern Kingdoms. Geralt has to fight monsters and deal with people of all sorts in order to solve complex problems and settle contentious disputes, each ranging from the personal to the world-changing.",
-                "fr": "RPG et suite de The Witcher 2 (2011), The Witcher 3 suit le sorceleur Geralt de Riv alors qu'il recherche son ancien amant et son jeune sujet tout en se mêlant aux rouages ​​politiques des Royaumes du Nord déchirés par la guerre. Geralt doit combattre des monstres et traiter avec des gens de toutes sortes afin de résoudre des problèmes complexes et de régler des conflits litigieux, allant du personnel au changement mondial."
-            },
+            "description": "RPG et suite de The Witcher 2 (2011), The Witcher 3 suit le sorceleur Geralt de Riv alors qu'il recherche son ancien amant et son jeune sujet tout en se mêlant aux rouages ​​politiques des Royaumes du Nord déchirés par la guerre. Geralt doit combattre des monstres et traiter avec des gens de toutes sortes afin de résoudre des problèmes complexes et de régler des conflits litigieux, allant du personnel au changement mondial.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -202,16 +168,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plfl.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1wyy.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1wyy.jpg"
@@ -279,34 +239,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/rwznddfodf1x5mmj8zva.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Witcher"
             ],
@@ -342,10 +285,7 @@ export const mockData={
         },
         {
             "title": "Portal 2",
-            "description": {
-                "en": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles conceived by GLaDOS, an A.I. with the sole purpose of testing the Portal Gun's mechanics and taking revenge on Chell for the events of Portal. As a result of several interactions and revelations, Chell once again pushes to escape Aperture Science Labs.",
-                "fr": "Suite du jeu acclamé Portal (2007), Portal 2 met en scène la protagoniste du jeu original, Chell, et son nouvel ami robot, Wheatley, face à de nouveaux puzzles conçus par GLaDOS, une IA dont le seul but est de tester les mécanismes du Portal Gun et de se venger de Chell pour les événements de Portal. À la suite de plusieurs interactions et révélations, Chell tente à nouveau de s'échapper d'Aperture Science Labs."
-            },
+            "description": "Suite du jeu acclamé Portal (2007), Portal 2 met en scène la protagoniste du jeu original, Chell, et son nouvel ami robot, Wheatley, face à de nouveaux puzzles conçus par GLaDOS, une IA dont le seul but est de tester les mécanismes du Portal Gun et de se venger de Chell pour les événements de Portal. À la suite de plusieurs interactions et révélations, Chell tente à nouveau de s'échapper d'Aperture Science Labs.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -380,20 +320,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Platform",
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Plateforme",
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Plateforme",
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1rs4.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1rs4.jpg"
@@ -411,40 +343,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arsj0.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative",
-                    "Split screen"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif",
-                    "Écran partagé"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Comedy"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Comédie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif",
+                "Écran partagé"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Comédie"
+            ],
             "franchises": [
                 "Portal"
             ],
@@ -469,10 +381,7 @@ export const mockData={
         },
         {
             "title": "The Elder Scrolls V: Skyrim",
-            "description": {
-                "en": "Skyrim reimagines and revolutionizes the open-world fantasy epic, bringing to life a complete virtual world open for you to explore any way you choose. Play any type of character you can imagine, and do whatever you want; the legendary freedom of choice, storytelling, and adventure of The Elder Scrolls is realized like never before.",
-                "fr": "Skyrim réinvente et révolutionne l'épopée fantastique en monde ouvert, en donnant vie à un monde virtuel complet que vous pouvez explorer comme vous le souhaitez. Incarnez n'importe quel type de personnage que vous pouvez imaginer et faites ce que vous voulez ; la liberté de choix, de narration et d'aventure légendaire de The Elder Scrolls est réalisée comme jamais auparavant."
-            },
+            "description": "Skyrim réinvente et révolutionne l'épopée fantastique en monde ouvert, en donnant vie à un monde virtuel complet que vous pouvez explorer comme vous le souhaitez. Incarnez n'importe quel type de personnage que vous pouvez imaginer et faites ce que vous voulez ; la liberté de choix, de narration et d'aventure légendaire de The Elder Scrolls est réalisée comme jamais auparavant.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -492,16 +401,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1tnw.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1tnw.jpg"
@@ -562,40 +465,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ksgt1c400zmgamznhh9h.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Elder Scrolls"
             ],
@@ -625,10 +508,7 @@ export const mockData={
         },
         {
             "title": "Portal",
-            "description": {
-                "en": "Waking up in a seemingly empty laboratory, the player is made to complete various physics-based puzzle challenges through numerous test chambers in order to test out the new Aperture Science Handheld Portal Device, without an explanation as to how, why or by whom.",
-                "fr": "En se réveillant dans un laboratoire apparemment vide, le joueur est amené à relever divers défis de puzzle basés sur la physique à travers de nombreuses chambres de test afin de tester le nouveau dispositif de portail portable Aperture Science, sans explication quant à comment, pourquoi ou par qui."
-            },
+            "description": "En se réveillant dans un laboratoire apparemment vide, le joueur est amené à relever divers défis de puzzle basés sur la physique à travers de nombreuses chambres de test afin de tester le nouveau dispositif de portail portable Aperture Science, sans explication quant à comment, pourquoi ou par qui.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -668,18 +548,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Platform",
-                    "Puzzle"
-                ],
-                "fr": [
-                    "Tir",
-                    "Plateforme",
-                    "Puzzle"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Plateforme",
+                "Puzzle"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1x7d.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1x7d.jpg"
@@ -697,34 +570,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar21g0.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Comedy"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Comédie"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Comédie"
+            ],
             "franchises": [
                 "Portal"
             ],
@@ -744,10 +600,7 @@ export const mockData={
         },
         {
             "title": "Grand Theft Auto: San Andreas",
-            "description": {
-                "en": "Returning after his mother's murder to the semi-fictional city of Los Santos (based on Los Angeles), Carl Johnson, a former gang banger, must take back the streets for his family and friends by gaining respect and once again gaining control over the streets. However, a story filled with crime, lies and corruption will lead him to trudge the entire state of San Andreas (based on California and Nevada) to rebuild his life.",
-                "fr": "De retour dans la ville semi-fictive de Los Santos (inspirée de Los Angeles) après le meurtre de sa mère, Carl Johnson, un ancien membre de gang, doit reprendre le contrôle de la rue pour sa famille et ses amis en gagnant le respect et en reprenant le contrôle de la rue. Cependant, une histoire remplie de crimes, de mensonges et de corruption le conduira à parcourir tout l'État de San Andreas (inspiré de la Californie et du Nevada) pour reconstruire sa vie."
-            },
+            "description": "De retour dans la ville semi-fictive de Los Santos (inspirée de Los Angeles) après le meurtre de sa mère, Carl Johnson, un ancien membre de gang, doit reprendre le contrôle de la rue pour sa famille et ses amis en gagnant le respect et en reprenant le contrôle de la rue. Cependant, une histoire remplie de crimes, de mensonges et de corruption le conduira à parcourir tout l'État de San Andreas (inspiré de la Californie et du Nevada) pour reconstruire sa vie.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 2",
@@ -797,18 +650,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Racing",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Course",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Course",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lb9.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lb9.jpg"
@@ -827,38 +673,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arqzf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Grand Theft Auto"
             ],
@@ -878,10 +705,7 @@ export const mockData={
         },
         {
             "title": "Half-Life 2",
-            "description": {
-                "en": "1998. HALF-LIFE sends a shock through the game industry with its combination of pounding action and continuous, immersive storytelling.\n\nNOW. By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects everything around them, from the physical environment to the behaviors even the emotions of both friends and enemies.",
-                "fr": "1998. HALF-LIFE envoie un choc dans l'industrie du jeu vidéo avec sa combinaison d'action percutante et de narration continue et immersive.\n\nMAINTENANT. En reprenant le suspense, le défi et la charge viscérale de l'original, et en y ajoutant un réalisme et une réactivité surprenants, Half-Life 2 ouvre la porte à un monde où la présence du joueur affecte tout ce qui l'entoure, de l'environnement physique aux comportements, voire aux émotions des amis et des ennemis."
-            },
+            "description": "1998. HALF-LIFE envoie un choc dans l'industrie du jeu vidéo avec sa combinaison d'action percutante et de narration continue et immersive.\n\nMAINTENANT. En reprenant le suspense, le défi et la charge viscérale de l'original, et en y ajoutant un réalisme et une réactivité surprenants, Half-Life 2 ouvre la porte à un monde où la présence du joueur affecte tout ce qui l'entoure, de l'environnement physique aux comportements, voire aux émotions des amis et des ennemis.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -921,14 +745,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pln3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter"
-                ],
-                "fr": [
-                    "Tir"
-                ]
-            },
+            "genres": [
+                "Tir"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1nmw.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1nmw.jpg"
@@ -947,34 +766,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arkbf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Horror"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Horreur"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Horreur"
+            ],
             "franchises": [
                 "Half-Life"
             ],
@@ -994,10 +796,7 @@ export const mockData={
         },
         {
             "title": "The Last of Us",
-            "description": {
-                "en": "A third person shooter/stealth/survival hybrid, in which twenty years after the outbreak of a parasitic fungus which takes over the neural functions of humans, Joel, a Texan with a tragic familial past, finds himself responsible with smuggling a fourteen year old girl named Ellie to a militia group called the Fireflies, while avoiding strict and deadly authorities, infected fungal hosts and other violent survivors.",
-                "fr": "Un hybride de tir à la troisième personne/furtivité/survie, dans lequel vingt ans après l'apparition d'un champignon parasite qui prend le contrôle des fonctions neuronales des humains, Joel, un Texan au passé familial tragique, se retrouve responsable de la contrebande d'une fille de quatorze ans nommée Ellie à un groupe de milice appelé les Fireflies, tout en évitant les autorités strictes et mortelles, les hôtes fongiques infectés et d'autres survivants violents."
-            },
+            "description": "Un hybride de tir à la troisième personne/furtivité/survie, dans lequel vingt ans après l'apparition d'un champignon parasite qui prend le contrôle des fonctions neuronales des humains, Joel, un Texan au passé familial tragique, se retrouve responsable de la contrebande d'une fille de quatorze ans nommée Ellie à un groupe de milice appelé les Fireflies, tout en évitant les autorités strictes et mortelles, les hôtes fongiques infectés et d'autres survivants violents.",
             "platforms": [
                 "PlayStation 3"
             ],
@@ -1007,16 +806,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/tuyy1nrqodtmbqajp4jg.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1r7f.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1r7f.jpg"
@@ -1077,38 +870,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/rr8oaw8f0dvghtwkpm9q.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Horror",
-                    "Survival",
-                    "Stealth"
-                ],
-                "fr": [
-                    "Action",
-                    "Horreur",
-                    "Survie",
-                    "Infiltration"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Horreur",
+                "Survie",
+                "Infiltration"
+            ],
             "franchises": [
                 "The Last of Us"
             ],
@@ -1135,10 +909,7 @@ export const mockData={
         },
         {
             "title": "BioShock",
-            "description": {
-                "en": "BioShock is a horror-themed first-person shooter set in a steampunk underwater dystopia. The player is urged to turn everything into a weapon: biologically modifying their own body with Plasmids, hacking devices and systems, upgrading their weapons, crafting new ammo variants, and experimenting with different battle techniques are all possible. The game is described by the developers as a spiritual successor to their previous PC title System Shock 2. BioShock received high praise in critical reviews for its atmospheric audio and visual quality, absorbing and original plot and its unique gaming experience.",
-                "fr": "BioShock est un jeu de tir à la première personne sur le thème de l'horreur qui se déroule dans une dystopie sous-marine steampunk. Le joueur est invité à transformer tout ce qui est en lui en une arme : modifier biologiquement son propre corps avec des plasmides, pirater des appareils et des systèmes, améliorer ses armes, fabriquer de nouvelles variantes de munitions et expérimenter différentes techniques de combat sont autant de possibilités. Le jeu est décrit par les développeurs comme le successeur spirituel de leur précédent titre sur PC System Shock 2. BioShock a reçu de nombreux éloges de la part des critiques pour sa qualité audio et visuelle atmosphérique, son intrigue captivante et originale et son expérience de jeu unique."
-            },
+            "description": "BioShock est un jeu de tir à la première personne sur le thème de l'horreur qui se déroule dans une dystopie sous-marine steampunk. Le joueur est invité à transformer tout ce qui est en lui en une arme : modifier biologiquement son propre corps avec des plasmides, pirater des appareils et des systèmes, améliorer ses armes, fabriquer de nouvelles variantes de munitions et expérimenter différentes techniques de combat sont autant de possibilités. Le jeu est décrit par les développeurs comme le successeur spirituel de leur précédent titre sur PC System Shock 2. BioShock a reçu de nombreux éloges de la part des critiques pour sa qualité audio et visuelle atmosphérique, son intrigue captivante et originale et son expérience de jeu unique.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Xbox 360",
@@ -1158,20 +929,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Puzzle",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Puzzle",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Puzzle",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2mli.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2mli.jpg"
@@ -1233,38 +996,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/aru0a.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Horror",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Horreur",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Horreur",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Bioshock"
             ],
@@ -1283,10 +1027,7 @@ export const mockData={
         },
         {
             "title": "Assassin's Creed II",
-            "description": {
-                "en": "Discover an intriguing and epic story of power, revenge and conspiracy set during a pivotal moment in history: the Italian Renaissance.\nExperience the freedom and immersion of an all new open world and mission structure with settings such as the rooftops and canals of beautiful Venice. Your options in combat, assassination and escape are vast, with many new weapons, settings and gameplay elements.",
-                "fr": "Découvrez une histoire fascinante et épique de pouvoir, de vengeance et de conspiration se déroulant à un moment crucial de l'histoire : la Renaissance italienne.\nDécouvrez la liberté et l'immersion d'un tout nouveau monde ouvert et d'une structure de mission avec des décors tels que les toits et les canaux de la belle Venise. Vos options de combat, d'assassinat et d'évasion sont vastes, avec de nombreuses nouvelles armes, décors et éléments de gameplay."
-            },
+            "description": "Découvrez une histoire fascinante et épique de pouvoir, de vengeance et de conspiration se déroulant à un moment crucial de l'histoire : la Renaissance italienne.\nDécouvrez la liberté et l'immersion d'un tout nouveau monde ouvert et d'une structure de mission avec des décors tels que les toits et les canaux de la belle Venise. Vos options de combat, d'assassinat et d'évasion sont vastes, avec de nombreuses nouvelles armes, décors et éléments de gameplay.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -1316,16 +1057,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6w.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1rcf.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1rcf.jpg"
@@ -1386,42 +1121,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar810.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Historical",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Historique",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Historique",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Assassin's Creed"
             ],
@@ -1444,10 +1158,7 @@ export const mockData={
         },
         {
             "title": "God of War",
-            "description": {
-                "en": "God of War is the sequel to God of War III as well as a continuation of the canon God of War chronology. Unlike previous installments, this game focuses on Norse mythology and follows an older and more seasoned Kratos and his son Atreus in the years since the third game. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same.",
-                "fr": "God of War est la suite de God of War III ainsi qu'une continuation de la chronologie canon de God of War. Contrairement aux précédents volets, ce jeu se concentre sur la mythologie nordique et suit un Kratos plus âgé et plus aguerri et son fils Atreus dans les années qui ont suivi le troisième jeu. C'est dans ce monde dur et impitoyable qu'il doit se battre pour survivre... et apprendre à son fils à faire de même."
-            },
+            "description": "God of War est la suite de God of War III ainsi qu'une continuation de la chronologie canon de God of War. Contrairement aux précédents volets, ce jeu se concentre sur la mythologie nordique et suit un Kratos plus âgé et plus aguerri et son fils Atreus dans les années qui ont suivi le troisième jeu. C'est dans ce monde dur et impitoyable qu'il doit se battre pour survivre... et apprendre à son fils à faire de même.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4"
@@ -1462,18 +1173,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1tmu.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1tmu.jpg"
@@ -1530,34 +1234,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/thhohfsqjs1x77gyjg7b.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Historical"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Historique"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Historique"
+            ],
             "franchises": [
                 "God of War"
             ],
@@ -1578,10 +1265,7 @@ export const mockData={
         },
         {
             "title": "Red Dead Redemption 2",
-            "description": {
-                "en": "Red Dead Redemption 2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age.",
-                "fr": "Red Dead Redemption 2 est l'histoire épique du hors-la-loi Arthur Morgan et du tristement célèbre gang Van der Linde, en fuite à travers l'Amérique à l'aube de l'ère moderne."
-            },
+            "description": "Red Dead Redemption 2 est l'histoire épique du hors-la-loi Arthur Morgan et du tristement célèbre gang Van der Linde, en fuite à travers l'Amérique à l'aube de l'ère moderne.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -1606,18 +1290,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl94.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1q1f.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1q1f.jpg"
@@ -1679,40 +1356,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4ct.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Drama",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Drame",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Drame",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -1734,10 +1391,7 @@ export const mockData={
         },
         {
             "title": "Grand Theft Auto: Vice City",
-            "description": {
-                "en": "In the year 1986, Tommy Vercetti is heavily indebted to his mafia superiors after a drug deal gone awry, but his dreams of taking over Vice City (based on Miami) push him down a different path. Featuring a wide variety of vehicles and weapons, radio stations playing hit songs from the era and an intense atmosphere, GTA: Vice City is an open-world sandbox satire of '80's Miami.",
-                "fr": "En 1986, Tommy Vercetti est lourdement endetté auprès de ses supérieurs mafieux après une affaire de drogue qui a mal tourné, mais son rêve de prendre le contrôle de Vice City (basé sur Miami) le pousse sur une voie différente. Avec une grande variété de véhicules et d'armes, des stations de radio diffusant des tubes de l'époque et une atmosphère intense, GTA: Vice City est une satire sandbox en monde ouvert du Miami des années 80."
-            },
+            "description": "En 1986, Tommy Vercetti est lourdement endetté auprès de ses supérieurs mafieux après une affaire de drogue qui a mal tourné, mais son rêve de prendre le contrôle de Vice City (basé sur Miami) le pousse sur une voie différente. Avec une grande variété de véhicules et d'armes, des stations de radio diffusant des tubes de l'époque et une atmosphère intense, GTA: Vice City est une satire sandbox en monde ouvert du Miami des années 80.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 2",
@@ -1762,20 +1416,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Racing",
-                    "Adventure",
-                    "Arcade"
-                ],
-                "fr": [
-                    "Tir",
-                    "Course",
-                    "Aventure",
-                    "Arcade"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Course",
+                "Aventure",
+                "Arcade"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lbb.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lbb.jpg"
@@ -1793,36 +1439,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arrb4.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Comedy",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Comédie",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Comédie",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Grand Theft Auto"
             ],
@@ -1845,10 +1473,7 @@ export const mockData={
         },
         {
             "title": "Half-Life",
-            "description": {
-                "en": "Dr. Gordon Freeman doesn't speak, but he's got a helluva story to tell. This first-person roller-coaster initiated a new era in the history of action games by combining engrossing gameplay, upgraded graphics, ingenious level design and a revolutionary story that may not be all that it seems, told not through cutscenes, but through the visual environment.",
-                "fr": "Le Dr Gordon Freeman ne parle pas, mais il a une sacrée histoire à raconter. Ce jeu de montagnes russes à la première personne a inauguré une nouvelle ère dans l'histoire des jeux d'action en combinant un gameplay captivant, des graphismes améliorés, une conception de niveau ingénieuse et une histoire révolutionnaire qui n'est peut-être pas tout ce qu'elle semble être, racontée non pas à travers des cinématiques, mais à travers l'environnement visuel."
-            },
+            "description": "Le Dr Gordon Freeman ne parle pas, mais il a une sacrée histoire à raconter. Ce jeu de montagnes russes à la première personne a inauguré une nouvelle ère dans l'histoire des jeux d'action en combinant un gameplay captivant, des graphismes améliorés, une conception de niveau ingénieuse et une histoire révolutionnaire qui n'est peut-être pas tout ce qu'elle semble être, racontée non pas à travers des cinématiques, mais à travers l'environnement visuel.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -1873,18 +1498,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co7q89.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co7q89.jpg"
@@ -1902,40 +1520,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arpo4.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Horror",
-                    "Thriller",
-                    "Warfare"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Horreur",
-                    "Thriller",
-                    "Guerre"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Horreur",
+                "Thriller",
+                "Guerre"
+            ],
             "franchises": [
                 "Half-Life"
             ],
@@ -1953,10 +1551,7 @@ export const mockData={
         },
         {
             "title": "Mass Effect 2",
-            "description": {
-                "en": "Are you prepared to lose everything to save the galaxy? You'll need to be, Commander Shephard. It's time to bring together your greatest allies and recruit the galaxy's fighting elite to continue the resistance against the invading Reapers. So steel yourself, because this is an astronomical mission where sacrifices must be made. You'll face tougher choices and new, deadlier enemies. Arm yourself and prepare for an unforgettable intergalactic adventure.\n\nGame Features:\n\nShift the fight in your favour. Equip yourself with powerful new weapons almost instantly thanks to a new inventory system. Plus, an improved health regeneration system means you'll spend less time hunting for restorative items.\n\nMake every decision matter. Divisive crew members are just the tip of the iceberg, Commander, because you'll also be tasked with issues of intergalactic diplomacy. And time's a wastin' so don't be afraid to use new prompt-based actions that let you interrupt conversations, even if they could alter the fate of your crew...and the galaxy.\n\nForge new alliances, carefully. You'll fight alongside some of your most trustworthy crew members, but you'll also get the opportunity to recruit new talent. Just choose your new partners with care because the fate of the galaxy rests on your shoulders, Commander.",
-                "fr": "Êtes-vous prêt à tout perdre pour sauver la galaxie ? Vous devrez l'être, Commandant Shephard. Il est temps de rassembler vos meilleurs alliés et de recruter l'élite combattante de la galaxie pour continuer la résistance contre les envahisseurs Reapers. Alors préparez-vous, car il s'agit d'une mission astronomique où des sacrifices doivent être faits. Vous devrez faire des choix plus difficiles et affronter de nouveaux ennemis plus mortels. Armez-vous et préparez-vous pour une aventure intergalactique inoubliable.\n\nCaractéristiques du jeu :\n\nFaites pencher la balance en votre faveur. Équipez-vous de nouvelles armes puissantes presque instantanément grâce à un nouveau système d'inventaire. De plus, un système de régénération de santé amélioré signifie que vous passerez moins de temps à rechercher des objets réparateurs.\n\nFaites en sorte que chaque décision compte. Les membres d'équipage qui divisent ne sont que la pointe de l'iceberg, Commandant, car vous serez également chargé de questions de diplomatie intergalactique. Et le temps est une perte de temps, alors n'ayez pas peur d'utiliser de nouvelles actions basées sur des invites qui vous permettent d'interrompre les conversations, même si elles peuvent changer le destin de votre équipage... et de la galaxie.\n\nForgez de nouvelles alliances avec soin. Vous combattrez aux côtés de certains des membres les plus fidèles de votre équipage, mais vous aurez également l'occasion de recruter de nouveaux talents. Choisissez simplement vos nouveaux partenaires avec soin, car le destin de la galaxie repose sur vos épaules, Commandant."
-            },
+            "description": "Êtes-vous prêt à tout perdre pour sauver la galaxie ? Vous devrez l'être, Commandant Shephard. Il est temps de rassembler vos meilleurs alliés et de recruter l'élite combattante de la galaxie pour continuer la résistance contre les envahisseurs Reapers. Alors préparez-vous, car il s'agit d'une mission astronomique où des sacrifices doivent être faits. Vous devrez faire des choix plus difficiles et affronter de nouveaux ennemis plus mortels. Armez-vous et préparez-vous pour une aventure intergalactique inoubliable.\n\nCaractéristiques du jeu :\n\nFaites pencher la balance en votre faveur. Équipez-vous de nouvelles armes puissantes presque instantanément grâce à un nouveau système d'inventaire. De plus, un système de régénération de santé amélioré signifie que vous passerez moins de temps à rechercher des objets réparateurs.\n\nFaites en sorte que chaque décision compte. Les membres d'équipage qui divisent ne sont que la pointe de l'iceberg, Commandant, car vous serez également chargé de questions de diplomatie intergalactique. Et le temps est une perte de temps, alors n'ayez pas peur d'utiliser de nouvelles actions basées sur des invites qui vous permettent d'interrompre les conversations, même si elles peuvent changer le destin de votre équipage... et de la galaxie.\n\nForgez de nouvelles alliances avec soin. Vous combattrez aux côtés de certains des membres les plus fidèles de votre équipage, mais vous aurez également l'occasion de recruter de nouveaux talents. Choisissez simplement vos nouveaux partenaires avec soin, car le destin de la galaxie repose sur vos épaules, Commandant.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -1976,18 +1571,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co20ac.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co20ac.jpg"
@@ -2049,32 +1637,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar50s.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction"
+            ],
             "franchises": [
                 "Mass Effect"
             ],
@@ -2102,10 +1674,7 @@ export const mockData={
         },
         {
             "title": "BioShock Infinite",
-            "description": {
-                "en": "BioShock Infinite is the third game in the BioShock series. It is not a direct sequel/prequel to any of the previous BioShock games but takes place in an entirely different setting, although it shares similar features, gameplay and concepts with the previous games. BioShock Infinite features a range of environments that force the player to adapt, with different weapons and strategies for each situation. Interior spaces feature close combat with enemies, but unlike previous games set in Rapture, the setting of Infinite contains open spaces with emphasis on sniping and ranged combat against as many as fifteen enemies at once.",
-                "fr": "BioShock Infinite est le troisième jeu de la série BioShock. Il ne s'agit pas d'une suite ou d'une préquelle directe des précédents jeux BioShock, mais se déroule dans un cadre entièrement différent, bien qu'il partage des caractéristiques, un gameplay et des concepts similaires avec les jeux précédents. BioShock Infinite propose une gamme d'environnements qui obligent le joueur à s'adapter, avec des armes et des stratégies différentes pour chaque situation. Les espaces intérieurs proposent des combats rapprochés avec les ennemis, mais contrairement aux jeux précédents se déroulant à Rapture, le cadre d'Infinite contient des espaces ouverts mettant l'accent sur le tir et le combat à distance contre jusqu'à quinze ennemis à la fois."
-            },
+            "description": "BioShock Infinite est le troisième jeu de la série BioShock. Il ne s'agit pas d'une suite ou d'une préquelle directe des précédents jeux BioShock, mais se déroule dans un cadre entièrement différent, bien qu'il partage des caractéristiques, un gameplay et des concepts similaires avec les jeux précédents. BioShock Infinite propose une gamme d'environnements qui obligent le joueur à s'adapter, avec des armes et des stratégies différentes pour chaque situation. Les espaces intérieurs proposent des combats rapprochés avec les ennemis, mais contrairement aux jeux précédents se déroulant à Rapture, le cadre d'Infinite contient des espaces ouverts mettant l'accent sur le tir et le combat à distance contre jusqu'à quinze ennemis à la fois.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -2135,16 +1704,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2n12.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2n12.jpg"
@@ -2189,40 +1752,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4gm.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Horror",
-                    "Historical",
-                    "Drama"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Horreur",
-                    "Historique",
-                    "Drame"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Horreur",
+                "Historique",
+                "Drame"
+            ],
             "franchises": [
                 "Bioshock"
             ],
@@ -2243,10 +1786,7 @@ export const mockData={
         },
         {
             "title": "The Legend of Zelda: Breath of the Wild",
-            "description": {
-                "en": "The Legend of Zelda: Breath of the Wild is the first 3D open-world game in the Zelda series. Link can travel anywhere and be equipped with weapons and armor found throughout the world to grant him various bonuses. Unlike many games in the series, Breath of the Wild does not impose a specific order in which quests or dungeons must be completed. While the game still has environmental obstacles such as weather effects, inhospitable lands, or powerful enemies, many of them can be overcome using the right method. A lot of critics ranked Breath of the Wild as one of the best video games of all time.",
-                "fr": "The Legend of Zelda: Breath of the Wild est le premier jeu en monde ouvert en 3D de la série Zelda. Link peut voyager n'importe où et s'équiper d'armes et d'armures trouvées dans le monde entier pour lui accorder divers bonus. Contrairement à de nombreux jeux de la série, Breath of the Wild n'impose pas d'ordre spécifique dans lequel les quêtes ou les donjons doivent être accomplis. Bien que le jeu comporte toujours des obstacles environnementaux tels que des effets météorologiques, des terres inhospitalières ou des ennemis puissants, beaucoup d'entre eux peuvent être surmontés en utilisant la bonne méthode. De nombreux critiques ont classé Breath of the Wild comme l'un des meilleurs jeux vidéo de tous les temps."
-            },
+            "description": "The Legend of Zelda: Breath of the Wild est le premier jeu en monde ouvert en 3D de la série Zelda. Link peut voyager n'importe où et s'équiper d'armes et d'armures trouvées dans le monde entier pour lui accorder divers bonus. Contrairement à de nombreux jeux de la série, Breath of the Wild n'impose pas d'ordre spécifique dans lequel les quêtes ou les donjons doivent être accomplis. Bien que le jeu comporte toujours des obstacles environnementaux tels que des effets météorologiques, des terres inhospitalières ou des ennemis puissants, beaucoup d'entre eux peuvent être surmontés en utilisant la bonne méthode. De nombreux critiques ont classé Breath of the Wild comme l'un des meilleurs jeux vidéo de tous les temps.",
             "platforms": [
                 "Wii U",
                 "Nintendo Switch"
@@ -2261,18 +1801,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3p2d.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3p2d.jpg"
@@ -2333,42 +1866,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4t1.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Survival",
-                    "Drama",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Survie",
-                    "Drame",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Survie",
+                "Drame",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Legend of Zelda"
             ],
@@ -2395,10 +1907,7 @@ export const mockData={
         },
         {
             "title": "Batman: Arkham Asylum",
-            "description": {
-                "en": "Using a great variety of gadgets you must make your way around the island, and the asylums halls to find and stop the joker. The game uses a 3-button combat system, but with a great number of gadget abilites which Batman can unlock. This makes for a very cinematic combat experience when fighting the Joker's goons.",
-                "fr": "À l'aide d'une grande variété de gadgets, vous devez vous frayer un chemin à travers l'île et les couloirs de l'asile pour trouver et arrêter le Joker. Le jeu utilise un système de combat à 3 boutons, mais avec un grand nombre de gadgets que Batman peut débloquer. Cela crée une expérience de combat très cinématographique lorsque vous combattez les hommes de main du Joker."
-            },
+            "description": "À l'aide d'une grande variété de gadgets, vous devez vous frayer un chemin à travers l'île et les couloirs de l'asile pour trouver et arrêter le Joker. Le jeu utilise un système de combat à 3 boutons, mais avec un grand nombre de gadgets que Batman peut débloquer. Cela crée une expérience de combat très cinématographique lorsque vous combattez les hommes de main du Joker.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -2433,16 +1942,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1voj.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1voj.jpg"
@@ -2485,34 +1988,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ojnuszpauqngw88tuzwt.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Batman"
             ],
@@ -2531,10 +2017,7 @@ export const mockData={
         },
         {
             "title": "Batman: Arkham City",
-            "description": {
-                "en": "Batman: Arkham City builds upon the intense, atmospheric foundation of Batman: Arkham Asylum, sending players soaring into Arkham City, the new maximum security \"home\" for all of Gotham City's thugs, gangsters and insane criminal masterminds.\n\nSet inside the heavily fortified walls of a sprawling district in the heart of Gotham City, this highly anticipated sequel introduces a brand-new story that draws together a new all-star cast of classic characters and murderous villains from the Batman universe, as well as a vast range of new and enhanced gameplay features to deliver the ultimate experience as the Dark Knight.",
-                "fr": "Batman: Arkham City s'appuie sur les fondations intenses et atmosphériques de Batman: Arkham Asylum, en envoyant les joueurs dans Arkham City, la nouvelle « maison » à sécurité maximale de tous les voyous, gangsters et cerveaux criminels fous de Gotham City.\n\nSituée à l'intérieur des murs lourdement fortifiés d'un quartier tentaculaire au cœur de Gotham City, cette suite très attendue présente une toute nouvelle histoire qui rassemble un nouveau casting de stars de personnages classiques et de méchants meurtriers de l'univers de Batman, ainsi qu'une vaste gamme de fonctionnalités de jeu nouvelles et améliorées pour offrir l'expérience ultime en tant que Chevalier noir."
-            },
+            "description": "Batman: Arkham City s'appuie sur les fondations intenses et atmosphériques de Batman: Arkham Asylum, en envoyant les joueurs dans Arkham City, la nouvelle « maison » à sécurité maximale de tous les voyous, gangsters et cerveaux criminels fous de Gotham City.\n\nSituée à l'intérieur des murs lourdement fortifiés d'un quartier tentaculaire au cœur de Gotham City, cette suite très attendue présente une toute nouvelle histoire qui rassemble un nouveau casting de stars de personnages classiques et de méchants meurtriers de l'univers de Batman, ainsi qu'une vaste gamme de fonctionnalités de jeu nouvelles et améliorées pour offrir l'expérience ultime en tant que Chevalier noir.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -2564,16 +2047,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1voh.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1voh.jpg"
@@ -2635,34 +2112,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/dj3hfcubcuvrvmshcqkb.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Batman"
             ],
@@ -2682,10 +2142,7 @@ export const mockData={
         },
         {
             "title": "Mass Effect",
-            "description": {
-                "en": "What starts as a routine mission to an agrarian outpost quickly becomes the opening salvo in an epic war. As the newly appointed Executive Officer of the SSV Normandy, you'll assemble and lead an elite squad of heroes into battle after heart-pounding battle. Each decision you make will impact not only your fate, but the destiny of the entire galaxy in the Mass Effect trilogy.\n\nKey Features:\n\nIncredible, interactive storytelling. Create and customize your own character, from Commander Shepard's appearance and skills to a personalized arsenal. Unleash devastating abilities as you command and train. Your decisions will control the outcome of each mission, your relationships with your crew and ultimately the entire war.\n\nAn amazing universe to explore. From the massive Citadel to the harsh, radioactive landscape of the Krogan home world – the incredible breadth of the Mass Effect universe will blow you away. Travel to the farthest outposts aboard the SSV Normandy, the most technologically advanced ship in the galaxy. You'll follow the clues left by ancient civilizations, discover hidden bases with fantastic new tech and lead your hand-picked crew into explosive alien battles.\n\nEdge-of-your-seat excitement meets strategic combat. Find the perfect combination of squad-mates and weapons for each battle if you want to lead them to victory. Sun-Tzu's advice remains as pertinent in 2183 as it is today – know your enemy. You'll need different tactics for a squad of enemies with devastating biotic attacks than a heavily armored Geth Colossus so choose your teams wisely.",
-                "fr": "Ce qui commence comme une mission de routine dans un avant-poste agraire devient rapidement la première salve d'une guerre épique. En tant que nouveau commandant en chef du SSV Normandy, vous rassemblerez et dirigerez une escouade d'élite de héros dans des batailles palpitantes. Chaque décision que vous prendrez aura un impact non seulement sur votre destin, mais aussi sur celui de la galaxie entière dans la trilogie Mass Effect.\n\nCaractéristiques principales :\n\nUne narration incroyable et interactive. Créez et personnalisez votre propre personnage, de l'apparence et des compétences du commandant Shepard à un arsenal personnalisé. Libérez des capacités dévastatrices pendant que vous commandez et entraînez. Vos décisions détermineront l'issue de chaque mission, vos relations avec votre équipage et, en fin de compte, toute la guerre.\n\nUn univers incroyable à explorer. De l'immense citadelle au paysage rude et radioactif du monde natal des Krogans, l'étendue incroyable de l'univers de Mass Effect vous époustouflera. Voyagez vers les avant-postes les plus éloignés à bord du SSV Normandy, le vaisseau le plus avancé technologiquement de la galaxie. Vous suivrez les indices laissés par les civilisations anciennes, découvrirez des bases cachées dotées de nouvelles technologies fantastiques et dirigerez votre équipage trié sur le volet dans des batailles extraterrestres explosives.\n\nL'excitation à couper le souffle rencontre le combat stratégique. Trouvez la combinaison parfaite de coéquipiers et d'armes pour chaque bataille si vous voulez les mener à la victoire. Le conseil de Sun-Tzu reste aussi pertinent en 2183 qu'aujourd'hui : connaissez votre ennemi. Vous aurez besoin de tactiques différentes pour une escouade d'ennemis avec des attaques biotiques dévastatrices que pour un colosse Geth lourdement blindé, alors choisissez judicieusement vos équipes."
-            },
+            "description": "Ce qui commence comme une mission de routine dans un avant-poste agraire devient rapidement la première salve d'une guerre épique. En tant que nouveau commandant en chef du SSV Normandy, vous rassemblerez et dirigerez une escouade d'élite de héros dans des batailles palpitantes. Chaque décision que vous prendrez aura un impact non seulement sur votre destin, mais aussi sur celui de la galaxie entière dans la trilogie Mass Effect.\n\nCaractéristiques principales :\n\nUne narration incroyable et interactive. Créez et personnalisez votre propre personnage, de l'apparence et des compétences du commandant Shepard à un arsenal personnalisé. Libérez des capacités dévastatrices pendant que vous commandez et entraînez. Vos décisions détermineront l'issue de chaque mission, vos relations avec votre équipage et, en fin de compte, toute la guerre.\n\nUn univers incroyable à explorer. De l'immense citadelle au paysage rude et radioactif du monde natal des Krogans, l'étendue incroyable de l'univers de Mass Effect vous époustouflera. Voyagez vers les avant-postes les plus éloignés à bord du SSV Normandy, le vaisseau le plus avancé technologiquement de la galaxie. Vous suivrez les indices laissés par les civilisations anciennes, découvrirez des bases cachées dotées de nouvelles technologies fantastiques et dirigerez votre équipage trié sur le volet dans des batailles extraterrestres explosives.\n\nL'excitation à couper le souffle rencontre le combat stratégique. Trouvez la combinaison parfaite de coéquipiers et d'armes pour chaque bataille si vous voulez les mener à la victoire. Le conseil de Sun-Tzu reste aussi pertinent en 2183 qu'aujourd'hui : connaissez votre ennemi. Vous aurez besoin de tactiques différentes pour une escouade d'ennemis avec des attaques biotiques dévastatrices que pour un colosse Geth lourdement blindé, alors choisissez judicieusement vos équipes.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -2705,16 +2162,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1x7o.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1x7o.jpg"
@@ -2753,34 +2204,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar861.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Romance"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Romance"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Romance"
+            ],
             "franchises": [
                 "Mass Effect"
             ],
@@ -2802,10 +2236,7 @@ export const mockData={
         },
         {
             "title": "Uncharted 4: A Thief's End",
-            "description": {
-                "en": "Several years after his last adventure, retired fortune hunter, Nathan Drake, is forced back into the world of thieves. With the stakes much more personal, Drake embarks on a globe-trotting journey in pursuit of a historical conspiracy behind a fabled pirate treasure. His greatest adventure will test his physical limits, his resolve, and ultimately what he's willing to sacrifice to save the ones he loves.",
-                "fr": "Plusieurs années après sa dernière aventure, Nathan Drake, un chasseur de fortune à la retraite, est contraint de retourner dans le monde des voleurs. Les enjeux étant beaucoup plus personnels, Drake se lance dans un voyage autour du monde à la poursuite d'une conspiration historique derrière un trésor de pirate légendaire. Sa plus grande aventure mettra à l'épreuve ses limites physiques, sa détermination et, en fin de compte, ce qu'il est prêt à sacrifier pour sauver ceux qu'il aime."
-            },
+            "description": "Plusieurs années après sa dernière aventure, Nathan Drake, un chasseur de fortune à la retraite, est contraint de retourner dans le monde des voleurs. Les enjeux étant beaucoup plus personnels, Drake se lance dans un voyage autour du monde à la poursuite d'une conspiration historique derrière un trésor de pirate légendaire. Sa plus grande aventure mettra à l'épreuve ses limites physiques, sa détermination et, en fin de compte, ce qu'il est prêt à sacrifier pour sauver ceux qu'il aime.",
             "platforms": [
                 "PlayStation 4"
             ],
@@ -2815,16 +2246,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1r7h.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1r7h.jpg"
@@ -2857,38 +2282,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4v7.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Historical",
-                    "Stealth"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Historique",
-                    "Infiltration"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Historique",
+                "Infiltration"
+            ],
             "franchises": [
                 "Uncharted"
             ],
@@ -2916,10 +2322,7 @@ export const mockData={
         },
         {
             "title": "Tomb Raider",
-            "description": {
-                "en": "Tomb Raider explores the intense and gritty origin story of Lara Croft and her ascent from a young woman to a hardened survivor. Armed only with raw instincts and the ability to push beyond the limits of human endurance, Lara must fight to unravel the dark history of a forgotten island to escape its relentless hold.",
-                "fr": "Tomb Raider explore l'histoire intense et crue des origines de Lara Croft et son ascension de jeune femme à survivante endurcie. Armée uniquement de son instinct brut et de la capacité de repousser les limites de l'endurance humaine, Lara doit se battre pour démêler l'histoire sombre d'une île oubliée afin d'échapper à son emprise implacable."
-            },
+            "description": "Tomb Raider explore l'histoire intense et crue des origines de Lara Croft et son ascension de jeune femme à survivante endurcie. Armée uniquement de son instinct brut et de la capacité de repousser les limites de l'endurance humaine, Lara doit se battre pour démêler l'histoire sombre d'une île oubliée afin d'échapper à son emprise implacable.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -2949,20 +2352,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Platform",
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Plateforme",
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Plateforme",
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1rbu.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1rbu.jpg"
@@ -3021,36 +2416,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5n9.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Survival",
-                    "Sandbox"
-                ],
-                "fr": [
-                    "Action",
-                    "Survie",
-                    "Bac à sable"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Survie",
+                "Bac à sable"
+            ],
             "franchises": [
                 "Tomb Raider"
             ],
@@ -3073,10 +2450,7 @@ export const mockData={
         },
         {
             "title": "Red Dead Redemption",
-            "description": {
-                "en": "A modern-day Western epic, Red Dead Redemption takes John Marston, a relic from the fast-closing time of the gunslinger, through an open world filled with wildlife, mini-games, and shootouts. Marston sets out to hunt down his old gang mates for the government, who have taken away his family. Along his journey, he meets many characters emblematic of the Wild West, heroism, and the new civilization.",
-                "fr": "Red Dead Redemption, une épopée western contemporaine, emmène John Marston, une relique de l'époque où le pistolero se terminait à toute vitesse, à travers un monde ouvert rempli d'animaux sauvages, de mini-jeux et de fusillades. Marston se lance à la recherche de ses anciens compagnons de gang pour le compte du gouvernement, qui lui a enlevé sa famille. Au cours de son voyage, il rencontre de nombreux personnages emblématiques du Far West, de l'héroïsme et de la nouvelle civilisation."
-            },
+            "description": "Red Dead Redemption, une épopée western contemporaine, emmène John Marston, une relique de l'époque où le pistolero se terminait à toute vitesse, à travers un monde ouvert rempli d'animaux sauvages, de mini-jeux et de fusillades. Marston se lance à la recherche de ses anciens compagnons de gang pour le compte du gouvernement, qui lui a enlevé sa famille. Au cours de son voyage, il rencontre de nombreux personnages emblématiques du Far West, de l'héroïsme et de la nouvelle civilisation.",
             "platforms": [
                 "PlayStation 3",
                 "Xbox 360"
@@ -3091,18 +2465,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lcv.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lcv.jpg"
@@ -3121,36 +2488,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arz9r.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [
                 "Red Dead Redemption: Legends and Killers",
@@ -3175,10 +2524,7 @@ export const mockData={
         },
         {
             "title": "Horizon Zero Dawn",
-            "description": {
-                "en": "Welcome to a vibrant world rich with the beauty of nature – but inhabited by awe-inspiring, highly advanced machines. As a young machine hunter named Aloy, you must unravel the mysteries of this world and find your own destiny.",
-                "fr": "Bienvenue dans un monde dynamique, riche de la beauté de la nature, mais habité par des machines impressionnantes et hautement avancées. En tant que jeune chasseur de machines nommé Aloy, vous devez percer les mystères de ce monde et trouver votre propre destin."
-            },
+            "description": "Bienvenue dans un monde dynamique, riche de la beauté de la nature, mais habité par des machines impressionnantes et hautement avancées. En tant que jeune chasseur de machines nommé Aloy, vous devez percer les mystères de ce monde et trouver votre propre destin.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4"
@@ -3193,18 +2539,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2una.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2una.jpg"
@@ -3265,38 +2604,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/x58txvifedxj1so2xi1h.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Stealth",
-                    "Drama",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Infiltration",
-                    "Drame",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Infiltration",
+                "Drame",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Horizon"
             ],
@@ -3322,10 +2642,7 @@ export const mockData={
         },
         {
             "title": "Fallout: New Vegas",
-            "description": {
-                "en": "In this first-person Western RPG, the player takes on the role of Courier 6, barely surviving after being robbed of their cargo, shot and put into a shallow grave by a New Vegas mob boss. The Courier sets out to track down their robbers and retrieve their cargo, and winds up getting tangled in the complex ideological and socioeconomic web of the many factions and settlements of post-nuclear Nevada.",
-                "fr": "Dans ce RPG occidental à la première personne, le joueur incarne le Courrier 6, qui survit de justesse après avoir été dépouillé de sa cargaison, abattu et enterré dans une tombe peu profonde par un chef de la mafia de New Vegas. Le Courrier se lance à la poursuite de ses voleurs et récupère sa cargaison, et finit par se retrouver empêtré dans le réseau idéologique et socio-économique complexe des nombreuses factions et colonies du Nevada post-nucléaire."
-            },
+            "description": "Dans ce RPG occidental à la première personne, le joueur incarne le Courrier 6, qui survit de justesse après avoir été dépouillé de sa cargaison, abattu et enterré dans une tombe peu profonde par un chef de la mafia de New Vegas. Le Courrier se lance à la poursuite de ses voleurs et récupère sa cargaison, et finit par se retrouver empêtré dans le réseau idéologique et socio-économique complexe des nombreuses factions et colonies du Nevada post-nucléaire.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -3345,16 +2662,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1u60.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1u60.jpg"
@@ -3381,42 +2692,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar7yf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Survival",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Survie",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Survie",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Fallout"
             ],
@@ -3440,10 +2730,7 @@ export const mockData={
         },
         {
             "title": "Uncharted 2: Among Thieves",
-            "description": {
-                "en": "In the sequel to Drake's Fortune, Nathan Drake comes across a map that showcases the location of Marco Polo's missing ships. It takes him on a journey to find the infamous Cintamani Stone, and uncover the truth behind it.",
-                "fr": "Dans la suite de Drake's Fortune, Nathan Drake tombe sur une carte qui montre l'emplacement des navires disparus de Marco Polo. Elle l'emmène dans un voyage pour trouver la tristement célèbre pierre de Cintamani et découvrir la vérité qui se cache derrière."
-            },
+            "description": "Dans la suite de Drake's Fortune, Nathan Drake tombe sur une carte qui montre l'emplacement des navires disparus de Marco Polo. Elle l'emmène dans un voyage pour trouver la tristement célèbre pierre de Cintamani et découvrir la vérité qui se cache derrière.",
             "platforms": [
                 "PlayStation 3"
             ],
@@ -3453,18 +2740,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/tuyy1nrqodtmbqajp4jg.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1tnb.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1tnb.jpg"
@@ -3525,38 +2805,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/f6053osgkp3ueiwumfwi.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Historical"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Historique"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Historique"
+            ],
             "franchises": [
                 "Uncharted"
             ],
@@ -3575,10 +2836,7 @@ export const mockData={
         },
         {
             "title": "Far Cry 3",
-            "description": {
-                "en": "Beyond the reach of civilization lies a lawless island ruled by violence. This is where you find yourself stranded, caught in a bloody conflict between the island’s psychotic warlords and indigenous rebels. Struggling to survive, your only hope of escape is through the muzzle of a gun. Discover the island’s dark secrets and take the fight to the enemy; improvise and use your environment to your advantage; and outwit its cast of ruthless, deranged inhabitants. Beware the beauty and mystery of this island of insanity… Where nothing is what is seems, you’ll need more than luck to escape alive.",
-                "fr": "Au-delà de la portée de la civilisation se trouve une île sans loi, gouvernée par la violence. C'est là que vous vous retrouvez coincé, pris dans un conflit sanglant entre les seigneurs de guerre psychotiques de l'île et les rebelles indigènes. Luttant pour survivre, votre seul espoir de vous échapper est de vous servir d'une arme à feu. Découvrez les sombres secrets de l'île et affrontez l'ennemi ; improvisez et utilisez votre environnement à votre avantage ; et déjouez ses habitants impitoyables et dérangés. Méfiez-vous de la beauté et du mystère de cette île de folie... Là où rien n'est ce qu'il semble être, vous aurez besoin de plus que de chance pour vous en sortir vivant."
-            },
+            "description": "Au-delà de la portée de la civilisation se trouve une île sans loi, gouvernée par la violence. C'est là que vous vous retrouvez coincé, pris dans un conflit sanglant entre les seigneurs de guerre psychotiques de l'île et les rebelles indigènes. Luttant pour survivre, votre seul espoir de vous échapper est de vous servir d'une arme à feu. Découvrez les sombres secrets de l'île et affrontez l'ennemi ; improvisez et utilisez votre environnement à votre avantage ; et déjouez ses habitants impitoyables et dérangés. Méfiez-vous de la beauté et du mystère de cette île de folie... Là où rien n'est ce qu'il semble être, vous aurez besoin de plus que de chance pour vous en sortir vivant.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -3598,16 +2856,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1vpd.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1vpd.jpg"
@@ -3668,42 +2920,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/qnkmo9muutf4hpbcp62l.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Survival",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Survie",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Survie",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [
                 "Far Cry 3: Monkey Business",
@@ -3727,10 +2958,7 @@ export const mockData={
         },
         {
             "title": "The Legend of Zelda: Ocarina of Time",
-            "description": {
-                "en": "The Legend of Zelda: Ocarina of Time is the fifth main installment of The Legend of Zelda series and the first to be released for the Nintendo 64. It was one of the most highly anticipated games of its age, and is listed among the greatest video games ever created by numerous websites and magazines. The gameplay of Ocarina of Time was revolutionary for its time, it has arguably made more of an impact on later games in the series than any of its predecessors even though they had the same cores of exploration, dungeons, puzzles and item usage. Among the gameplay mechanics, one of the most noteworthy is the time-traveling system. The game begins with the player controlling the child Link, but later on an adult Link becomes a playable character as well and each of them has certain unique abilities. Ocarina of Time also introduces the use of music to solve puzzles: as new songs are learned, they can be used to solve puzzles, gain access to new areas and warp to different locations. Dungeon exploration is somewhat more puzzle-oriented than in earlier games but they are not too complex.",
-                "fr": "The Legend of Zelda: Ocarina of Time est le cinquième volet principal de la série The Legend of Zelda et le premier à être sorti sur Nintendo 64. C'était l'un des jeux les plus attendus de son époque et il est classé parmi les meilleurs jeux vidéo jamais créés par de nombreux sites Web et magazines. Le gameplay d'Ocarina of Time était révolutionnaire pour l'époque, il a sans doute eu plus d'impact sur les jeux ultérieurs de la série que n'importe lequel de ses prédécesseurs, même s'ils avaient les mêmes bases d'exploration, de donjons, d'énigmes et d'utilisation d'objets. Parmi les mécanismes de jeu, l'un des plus remarquables est le système de voyage dans le temps. Le jeu commence avec le joueur contrôlant l'enfant Link, mais plus tard, un Link adulte devient également un personnage jouable et chacun d'eux a certaines capacités uniques. Ocarina of Time introduit également l'utilisation de la musique pour résoudre des énigmes : à mesure que de nouvelles chansons sont apprises, elles peuvent être utilisées pour résoudre des énigmes, accéder à de nouvelles zones et se téléporter vers différents endroits. L'exploration des donjons est un peu plus orientée vers les énigmes que dans les jeux précédents, mais ils ne sont pas trop complexes."
-            },
+            "description": "The Legend of Zelda: Ocarina of Time est le cinquième volet principal de la série The Legend of Zelda et le premier à être sorti sur Nintendo 64. C'était l'un des jeux les plus attendus de son époque et il est classé parmi les meilleurs jeux vidéo jamais créés par de nombreux sites Web et magazines. Le gameplay d'Ocarina of Time était révolutionnaire pour l'époque, il a sans doute eu plus d'impact sur les jeux ultérieurs de la série que n'importe lequel de ses prédécesseurs, même s'ils avaient les mêmes bases d'exploration, de donjons, d'énigmes et d'utilisation d'objets. Parmi les mécanismes de jeu, l'un des plus remarquables est le système de voyage dans le temps. Le jeu commence avec le joueur contrôlant l'enfant Link, mais plus tard, un Link adulte devient également un personnage jouable et chacun d'eux a certaines capacités uniques. Ocarina of Time introduit également l'utilisation de la musique pour résoudre des énigmes : à mesure que de nouvelles chansons sont apprises, elles peuvent être utilisées pour résoudre des énigmes, accéder à de nouvelles zones et se téléporter vers différents endroits. L'exploration des donjons est un peu plus orientée vers les énigmes que dans les jeux précédents, mais ils ne sont pas trop complexes.",
             "platforms": [
                 "Nintendo 64",
                 "Wii",
@@ -3755,16 +2983,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plj8.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3nnx.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3nnx.jpg"
@@ -3827,36 +3049,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar1t83.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Legend of Zelda"
             ],
@@ -3874,10 +3078,7 @@ export const mockData={
         },
         {
             "title": "Minecraft: Java Edition",
-            "description": {
-                "en": "Minecraft focuses on allowing the player to explore, interact with, and modify a dynamically-generated map made of one-cubic-meter-sized blocks. In addition to blocks, the environment features plants, mobs, and items. Some activities in the game include mining for ore, fighting hostile mobs, and crafting new blocks and tools by gathering various resources found in the game. The game's open-ended model allows players to create structures, creations, and artwork on various multiplayer servers or their single-player maps. Other features include redstone circuits for logic computations and remote actions, minecarts and tracks, and a mysterious underworld called the Nether. A designated but completely optional goal of the game is to travel to a dimension called the End, and defeat the ender dragon.",
-                "fr": "Minecraft se concentre sur le fait de permettre au joueur d'explorer, d'interagir et de modifier une carte générée dynamiquement et composée de blocs de la taille d'un mètre cube. En plus des blocs, l'environnement comprend des plantes, des créatures et des objets. Certaines activités du jeu incluent l'extraction de minerai, la lutte contre des créatures hostiles et la fabrication de nouveaux blocs et outils en rassemblant diverses ressources trouvées dans le jeu. Le modèle ouvert du jeu permet aux joueurs de créer des structures, des créations et des œuvres d'art sur divers serveurs multijoueurs ou sur leurs cartes solo. D'autres fonctionnalités incluent des circuits de redstone pour les calculs logiques et les actions à distance, des wagonnets et des pistes, ainsi qu'un monde souterrain mystérieux appelé le Nether. Un objectif désigné mais complètement facultatif du jeu est de voyager vers une dimension appelée l'End et de vaincre le dragon de l'Ender."
-            },
+            "description": "Minecraft se concentre sur le fait de permettre au joueur d'explorer, d'interagir et de modifier une carte générée dynamiquement et composée de blocs de la taille d'un mètre cube. En plus des blocs, l'environnement comprend des plantes, des créatures et des objets. Certaines activités du jeu incluent l'extraction de minerai, la lutte contre des créatures hostiles et la fabrication de nouveaux blocs et outils en rassemblant diverses ressources trouvées dans le jeu. Le modèle ouvert du jeu permet aux joueurs de créer des structures, des créations et des œuvres d'art sur divers serveurs multijoueurs ou sur leurs cartes solo. D'autres fonctionnalités incluent des circuits de redstone pour les calculs logiques et les actions à distance, des wagonnets et des pistes, ainsi qu'un monde souterrain mystérieux appelé le Nether. Un objectif désigné mais complètement facultatif du jeu est de voyager vers une dimension appelée l'End et de vaincre le dragon de l'Ender.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -3897,16 +3098,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Simulator",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Simulation",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Simulation",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co8fu6.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co8fu6.jpg"
@@ -3927,50 +3122,25 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar30cw.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative",
-                    "Split screen",
-                    "Massively Multiplayer Online (MMO)"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif",
-                    "Écran partagé",
-                    "Multijoueur en ligne massivement (MMO)"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person",
-                    "Virtual Reality"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne",
-                    "Réalité virtuelle"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Fantasy",
-                    "Survival",
-                    "Sandbox",
-                    "Kids",
-                    "Open world"
-                ],
-                "fr": [
-                    "Fantaisie",
-                    "Survie",
-                    "Bac à sable",
-                    "Enfants",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif",
+                "Écran partagé",
+                "Multijoueur en ligne massivement (MMO)"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne",
+                "Réalité virtuelle"
+            ],
+            "themes": [
+                "Fantaisie",
+                "Survie",
+                "Bac à sable",
+                "Enfants",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Minecraft"
             ],
@@ -3988,10 +3158,7 @@ export const mockData={
         },
         {
             "title": "Mass Effect 3",
-            "description": {
-                "en": "Earth is burning. The Reapers have taken over and other civilizations are falling like dominoes. Lead the final fight to save humanity and take back Earth from these terrifying machines, Commander Shepard. You'll need backup for these battles. Fortunately, the galaxy has a habit of sending unexpected species your way. Recruit team members and forge new alliances, but be prepared to say goodbye at any time as partners make the ultimate sacrifice. It's time for Commander Shepard to fight for the fate of the human race and save the galaxy. No pressure, Commander.\n\nFight smarter. Take advantage of new powers and combat moves. Shepard can now blind fire at enemies and build tougher melee attacks. Plus, when you fight as a team you can combine new biotic and tech powers to unleash devastating Power Combos.\n\nBuild the final force. Build a team from a variety of races and classes and combine their skills to overcome impossible odds. You'll be joined by newcomers like James Vega, a tough-as-nails soldier, as well as EDI, a trusted AI in a newly acquired physical form. Keep an eye out for beloved characters from your past, but beware. Some may not survive the final battle...\n\nFace off against friends. Enjoy an integrated co-op multiplayer mode and team up with friends online to liberate key conflict zones from increasingly tough opponents. Customize your warrior and earn new weapons, armor, and abilities to build war preparedness stats in your single player campaign.",
-                "fr": "La Terre brûle. Les Faucheurs ont pris le dessus et d'autres civilisations tombent comme des dominos. Menez le combat final pour sauver l'humanité et reprendre la Terre des mains de ces machines terrifiantes, Commandant Shepard. Vous aurez besoin de renforts pour ces batailles. Heureusement, la galaxie a l'habitude d'envoyer des espèces inattendues dans votre direction. Recrutez des membres de l'équipe et forgez de nouvelles alliances, mais soyez prêt à dire au revoir à tout moment lorsque des partenaires font le sacrifice ultime. Il est temps pour le commandant Shepard de se battre pour le destin de la race humaine et de sauver la galaxie. Pas de pression, Commandant.\n\nCombattez plus intelligemment. Profitez de nouveaux pouvoirs et mouvements de combat. Shepard peut désormais tirer à l'aveugle sur les ennemis et créer des attaques de mêlée plus puissantes. De plus, lorsque vous combattez en équipe, vous pouvez combiner de nouveaux pouvoirs biotiques et technologiques pour déclencher des combos de puissance dévastateurs.\n\nConstruisez la force finale. Constituez une équipe à partir d'une variété de races et de classes et combinez leurs compétences pour surmonter des obstacles impossibles. Vous serez rejoint par des nouveaux venus comme James Vega, un soldat coriace, ainsi que par EDI, une IA de confiance sous une forme physique nouvellement acquise. Gardez un œil sur les personnages préférés de votre passé, mais méfiez-vous. Certains pourraient ne pas survivre à la bataille finale...\n\nAffrontez vos amis. Profitez d'un mode multijoueur coopératif intégré et faites équipe avec vos amis en ligne pour libérer des zones de conflit clés d'adversaires de plus en plus coriaces. Personnalisez votre guerrier et gagnez de nouvelles armes, armures et capacités pour améliorer vos statistiques de préparation à la guerre dans votre campagne solo."
-            },
+            "description": "La Terre brûle. Les Faucheurs ont pris le dessus et d'autres civilisations tombent comme des dominos. Menez le combat final pour sauver l'humanité et reprendre la Terre des mains de ces machines terrifiantes, Commandant Shepard. Vous aurez besoin de renforts pour ces batailles. Heureusement, la galaxie a l'habitude d'envoyer des espèces inattendues dans votre direction. Recrutez des membres de l'équipe et forgez de nouvelles alliances, mais soyez prêt à dire au revoir à tout moment lorsque des partenaires font le sacrifice ultime. Il est temps pour le commandant Shepard de se battre pour le destin de la race humaine et de sauver la galaxie. Pas de pression, Commandant.\n\nCombattez plus intelligemment. Profitez de nouveaux pouvoirs et mouvements de combat. Shepard peut désormais tirer à l'aveugle sur les ennemis et créer des attaques de mêlée plus puissantes. De plus, lorsque vous combattez en équipe, vous pouvez combiner de nouveaux pouvoirs biotiques et technologiques pour déclencher des combos de puissance dévastateurs.\n\nConstruisez la force finale. Constituez une équipe à partir d'une variété de races et de classes et combinez leurs compétences pour surmonter des obstacles impossibles. Vous serez rejoint par des nouveaux venus comme James Vega, un soldat coriace, ainsi que par EDI, une IA de confiance sous une forme physique nouvellement acquise. Gardez un œil sur les personnages préférés de votre passé, mais méfiez-vous. Certains pourraient ne pas survivre à la bataille finale...\n\nAffrontez vos amis. Profitez d'un mode multijoueur coopératif intégré et faites équipe avec vos amis en ligne pour libérer des zones de conflit clés d'adversaires de plus en plus coriaces. Personnalisez votre guerrier et gagnez de nouvelles armes, armures et capacités pour améliorer vos statistiques de préparation à la guerre dans votre campagne solo.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -4011,18 +3178,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1x7q.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1x7q.jpg"
@@ -4080,34 +3240,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4kf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction"
+            ],
             "franchises": [
                 "Mass Effect"
             ],
@@ -4145,10 +3288,7 @@ export const mockData={
         },
         {
             "title": "Super Mario 64",
-            "description": {
-                "en": "The first three-dimensional entry in the Mario franchise, Super Mario 64 follows Mario as he puts his broadened 3D movement arsenal to use in order to rescue Princess Peach from the clutches of his archrival Bowser. Mario has to jump into worlds within paintings ornamenting the walls of Peach's castle, uncover secrets and hidden challenges, and collect golden Power Stars as reward for platforming trials.",
-                "fr": "Premier opus en trois dimensions de la franchise Mario, Super Mario 64 suit Mario alors qu'il met à profit son arsenal de mouvements 3D élargi pour sauver la princesse Peach des griffes de son rival Bowser. Mario doit plonger dans des mondes au sein de peintures ornant les murs du château de Peach, découvrir des secrets et des défis cachés et collecter des étoiles de puissance dorées en guise de récompense pour les épreuves de plateforme."
-            },
+            "description": "Premier opus en trois dimensions de la franchise Mario, Super Mario 64 suit Mario alors qu'il met à profit son arsenal de mouvements 3D élargi pour sauver la princesse Peach des griffes de son rival Bowser. Mario doit plonger dans des mondes au sein de peintures ornant les murs du château de Peach, découvrir des secrets et des défis cachés et collecter des étoiles de puissance dorées en guise de récompense pour les épreuves de plateforme.",
             "platforms": [
                 "Nintendo 64",
                 "Wii",
@@ -4168,16 +3308,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6n.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co721v.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co721v.jpg"
@@ -4260,34 +3394,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar2e7b.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Mario Bros.",
                 "Mario"
@@ -4308,10 +3425,7 @@ export const mockData={
         },
         {
             "title": "Borderlands 2",
-            "description": {
-                "en": "A new era of shoot and loot is about to begin. Play as one of four new vault hunters facing off against a massive new world of creatures, psychos and the evil mastermind, Handsome Jack. Make new friends, arm them with a bazillion weapons and fight alongside them in 4 player co-op on a relentless quest for revenge and redemption across the undiscovered and unpredictable living planet.",
-                "fr": "Une nouvelle ère de tir et de pillage est sur le point de commencer. Incarnez l'un des quatre nouveaux chasseurs de coffres-forts qui affrontent un nouveau monde immense de créatures, de psychopathes et du cerveau maléfique, Beau Jack. Faites-vous de nouveaux amis, équipez-les d'un milliard d'armes et combattez à leurs côtés dans un mode coopératif à 4 joueurs dans une quête incessante de vengeance et de rédemption à travers une planète vivante inconnue et imprévisible."
-            },
+            "description": "Une nouvelle ère de tir et de pillage est sur le point de commencer. Incarnez l'un des quatre nouveaux chasseurs de coffres-forts qui affrontent un nouveau monde immense de créatures, de psychopathes et du cerveau maléfique, Beau Jack. Faites-vous de nouveaux amis, équipez-les d'un milliard d'armes et combattez à leurs côtés dans un mode coopératif à 4 joueurs dans une quête incessante de vengeance et de rédemption à travers une planète vivante inconnue et imprévisible.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -4366,16 +3480,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co20tn.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co20tn.jpg"
@@ -4422,44 +3530,22 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar7mf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative",
-                    "Split screen"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif",
-                    "Écran partagé"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Comedy",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Comédie",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif",
+                "Écran partagé"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Comédie",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Borderlands"
             ],
@@ -4492,10 +3578,7 @@ export const mockData={
         },
         {
             "title": "Super Mario World",
-            "description": {
-                "en": "A 2D platformer and first entry on the SNES in the Super Mario franchise, Super Mario World follows Mario as he attempts to defeat Bowser's underlings and rescue Princess Peach from his clutches. The game features a save system, a less linear world map, an expanded movement arsenal and numerous new items for Mario, alongside new approaches to level design and art direction.",
-                "fr": "Super Mario World, premier jeu de plateforme 2D de la franchise Super Mario sur SNES, suit Mario dans sa tentative de vaincre les subordonnés de Bowser et de sauver la princesse Peach de ses griffes. Le jeu propose un système de sauvegarde, une carte du monde moins linéaire, un arsenal de mouvements étendu et de nombreux nouveaux objets pour Mario, ainsi que de nouvelles approches en matière de conception de niveaux et de direction artistique."
-            },
+            "description": "Super Mario World, premier jeu de plateforme 2D de la franchise Super Mario sur SNES, suit Mario dans sa tentative de vaincre les subordonnés de Bowser et de sauver la princesse Peach de ses griffes. Le jeu propose un système de sauvegarde, une carte du monde moins linéaire, un arsenal de mouvements étendu et de nombreux nouveaux objets pour Mario, ainsi que de nouvelles approches en matière de conception de niveaux et de direction artistique.",
             "platforms": [
                 "Wii",
                 "Super Nintendo Entertainment System",
@@ -4530,16 +3613,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6j.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co8lo8.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co8lo8.jpg"
@@ -4603,36 +3680,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar1gec.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "Mario Bros.",
                 "Mario"
@@ -4649,10 +3708,7 @@ export const mockData={
         },
         {
             "title": "Doom",
-            "description": {
-                "en": "Developed by id software, the studio that pioneered the first-person shooter genre and created multiplayer Deathmatch, Doom returns as a brutally fun and challenging modern-day shooter experience. Relentless demons, impossibly destructive guns, and fast, fluid movement provide the foundation for intense, first-person combat – whether you’re obliterating demon hordes through the depths of Hell in the single-player campaign, or competing against your friends in numerous multiplayer modes. Expand your gameplay experience using Doom SnapMap game editor to easily create, play, and share your content with the world.",
-                "fr": "Développé par id software, le studio pionnier du genre FPS et créateur du mode multijoueur Deathmatch, Doom revient avec une expérience de jeu de tir moderne, brutalement amusante et stimulante. Des démons implacables, des armes incroyablement destructrices et des mouvements rapides et fluides constituent la base d'un combat intense à la première personne, que vous éliminiez des hordes de démons dans les profondeurs de l'Enfer dans la campagne solo ou que vous affrontiez vos amis dans de nombreux modes multijoueurs. Élargissez votre expérience de jeu en utilisant l'éditeur de jeu Doom SnapMap pour créer, jouer et partager facilement votre contenu avec le monde entier."
-            },
+            "description": "Développé par id software, le studio pionnier du genre FPS et créateur du mode multijoueur Deathmatch, Doom revient avec une expérience de jeu de tir moderne, brutalement amusante et stimulante. Des démons implacables, des armes incroyablement destructrices et des mouvements rapides et fluides constituent la base d'un combat intense à la première personne, que vous éliminiez des hordes de démons dans les profondeurs de l'Enfer dans la campagne solo ou que vous affrontiez vos amis dans de nombreux modes multijoueurs. Élargissez votre expérience de jeu en utilisant l'éditeur de jeu Doom SnapMap pour créer, jouer et partager facilement votre contenu avec le monde entier.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -4672,16 +3728,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Puzzle"
-                ],
-                "fr": [
-                    "Tir",
-                    "Puzzle"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Puzzle"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1nc7.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1nc7.jpg"
@@ -4738,38 +3788,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5n6.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Horror"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Horreur"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Horreur"
+            ],
             "franchises": [
                 "Doom"
             ],
@@ -4799,10 +3830,7 @@ export const mockData={
         },
         {
             "title": "Life is Strange",
-            "description": {
-                "en": "Life is Strange is a five part episodic game that sets out to revolutionize story based choice and consequence games by allowing the player to rewind time and affect the past, present and future.",
-                "fr": "Life is Strange est un jeu épisodique en cinq parties qui vise à révolutionner les jeux de choix et de conséquences basés sur l'histoire en permettant au joueur de remonter le temps et d'influencer le passé, le présent et le futur."
-            },
+            "description": "Life is Strange est un jeu épisodique en cinq parties qui vise à révolutionner les jeux de choix et de conséquences basés sur l'histoire en permettant au joueur de remonter le temps et d'influencer le passé, le présent et le futur.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -4852,20 +3880,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Role-playing (RPG)",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Jeu de rôle (RPG)",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Jeu de rôle (RPG)",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1r8e.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1r8e.jpg"
@@ -4927,38 +3947,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/bt8k0rwmxbluyyshy23b.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Drama",
-                    "Mystery"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Drame",
-                    "Mystère"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Drame",
+                "Mystère"
+            ],
             "franchises": [
                 "Life is Strange"
             ],
@@ -4979,10 +3980,7 @@ export const mockData={
         },
         {
             "title": "Dishonored",
-            "description": {
-                "en": "Dishonored is an immersive first-person action game that casts you as a supernatural assassin driven by revenge. With Dishonored’s flexible combat system, creatively eliminate your targets as you combine the supernatural abilities, weapons and unusual gadgets at your disposal. Pursue your enemies under the cover of darkness or ruthlessly attack them head on with weapons drawn. The outcome of each mission plays out based on the choices you make.",
-                "fr": "Dishonored est un jeu d'action immersif à la première personne dans lequel vous incarnez un assassin surnaturel animé par la vengeance. Grâce au système de combat flexible de Dishonored, éliminez vos cibles de manière créative en combinant les capacités surnaturelles, les armes et les gadgets inhabituels à votre disposition. Poursuivez vos ennemis sous le couvert de l'obscurité ou attaquez-les impitoyablement de front, les armes dégainées. L'issue de chaque mission dépend des choix que vous faites."
-            },
+            "description": "Dishonored est un jeu d'action immersif à la première personne dans lequel vous incarnez un assassin surnaturel animé par la vengeance. Grâce au système de combat flexible de Dishonored, éliminez vos cibles de manière créative en combinant les capacités surnaturelles, les armes et les gadgets inhabituels à votre disposition. Poursuivez vos ennemis sous le couvert de l'obscurité ou attaquez-les impitoyablement de front, les armes dégainées. L'issue de chaque mission dépend des choix que vous faites.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -5002,18 +4000,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co5pcs.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co5pcs.jpg"
@@ -5050,32 +4041,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5jq.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration"
+            ],
             "franchises": [],
             "dlcs": [
                 "Dishonored: The Knife of Dunwall",
@@ -5097,10 +4072,7 @@ export const mockData={
         },
         {
             "title": "Call of Duty 4: Modern Warfare",
-            "description": {
-                "en": "Call of Duty 4: Modern Warfare differs from previous installments of the Call of Duty series. Previous Call of Duty games have a distinct three country-specific campaign style, while Call of Duty 4 has a more film-like plot with interlaced story lines from the perspectives of Sgt. Paul Jackson of the Marines 1st Force Recon and Sgt. 'Soap' MacTavish of the British 22nd SAS Regiment.",
-                "fr": "Call of Duty 4: Modern Warfare diffère des précédents volets de la série Call of Duty. Les précédents jeux Call of Duty ont un style de campagne distinctif propre à trois pays, tandis que Call of Duty 4 a une intrigue plus cinématographique avec des intrigues entrelacées du point de vue du sergent Paul Jackson des Marines 1st Force Recon et du sergent « Soap » MacTavish du 22e régiment SAS britannique."
-            },
+            "description": "Call of Duty 4: Modern Warfare diffère des précédents volets de la série Call of Duty. Les précédents jeux Call of Duty ont un style de campagne distinctif propre à trois pays, tandis que Call of Duty 4 a une intrigue plus cinématographique avec des intrigues entrelacées du point de vue du sergent Paul Jackson des Marines 1st Force Recon et du sergent « Soap » MacTavish du 22e régiment SAS britannique.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -5125,16 +4097,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Simulator"
-                ],
-                "fr": [
-                    "Tir",
-                    "Simulation"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Simulation"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1wko.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1wko.jpg"
@@ -5151,40 +4117,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar79g.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative",
-                    "Split screen"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif",
-                    "Écran partagé"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Warfare"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Guerre"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif",
+                "Écran partagé"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Guerre"
+            ],
             "franchises": [
                 "Call of Duty"
             ],
@@ -5205,10 +4151,7 @@ export const mockData={
         },
         {
             "title": "Assassin's Creed",
-            "description": {
-                "en": "Assassin's Creed is a non-linear action-adventure video game, during which the player controls a 12th-century Levantine Assassin named Altaïr Ibn-La'Ahad during the Third Crusade, whose life is experienced through the Animus by his 21st century descendant, Desmond Miles.",
-                "fr": "Assassin's Creed est un jeu vidéo d'action-aventure non linéaire, dans lequel le joueur contrôle un assassin levantin du XIIe siècle nommé Altaïr Ibn-La'Ahad pendant la troisième croisade, dont la vie est vécue à travers l'Animus par son descendant du XXIe siècle, Desmond Miles."
-            },
+            "description": "Assassin's Creed est un jeu vidéo d'action-aventure non linéaire, dans lequel le joueur contrôle un assassin levantin du XIIe siècle nommé Altaïr Ibn-La'Ahad pendant la troisième croisade, dont la vie est vécue à travers l'Animus par son descendant du XXIe siècle, Desmond Miles.",
             "platforms": [
                 "PlayStation 3",
                 "Xbox 360"
@@ -5223,16 +4166,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1rrw.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1rrw.jpg"
@@ -5293,42 +4230,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar7u2.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Historical",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Historique",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Historique",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Assassin's Creed"
             ],
@@ -5346,10 +4262,7 @@ export const mockData={
         },
         {
             "title": "Marvel's Spider-Man",
-            "description": {
-                "en": "Starring the world’s most iconic Super Hero, Spider-Man features the acrobatic abilities, improvisation and web-slinging that the wall-crawler is famous for, while also introducing elements never-before-seen in a Spider-Man game. From traversing with parkour and utilizing the environment, to new combat and blockbuster set pieces, it’s Spider-Man unlike any you’ve played before.",
-                "fr": "Avec le super-héros le plus emblématique du monde, Spider-Man présente les capacités acrobatiques, l'improvisation et le lancer de toile qui ont fait la renommée du rampant sur les murs, tout en introduisant des éléments jamais vus auparavant dans un jeu Spider-Man. Du déplacement avec parkour et l'utilisation de l'environnement aux nouveaux combats et aux scènes à succès, ce Spider-Man ne ressemble à aucun autre que vous ayez jamais joué auparavant."
-            },
+            "description": "Avec le super-héros le plus emblématique du monde, Spider-Man présente les capacités acrobatiques, l'improvisation et le lancer de toile qui ont fait la renommée du rampant sur les murs, tout en introduisant des éléments jamais vus auparavant dans un jeu Spider-Man. Du déplacement avec parkour et l'utilisation de l'environnement aux nouveaux combats et aux scènes à succès, ce Spider-Man ne ressemble à aucun autre que vous ayez jamais joué auparavant.",
             "platforms": [
                 "PlayStation 4"
             ],
@@ -5359,16 +4272,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1r77.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1r77.jpg"
@@ -5405,36 +4312,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ukvwz28yd7tvokds2btf.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Drama",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Drame",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Drame",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Marvel",
                 "Spider-Man"
@@ -5467,10 +4356,7 @@ export const mockData={
         },
         {
             "title": "Grand Theft Auto IV",
-            "description": {
-                "en": "Grand Theft Auto IV is an action-adventure video game developed by Rockstar North and published by Rockstar Games. It is the eleventh title in the Grand Theft Auto series, and the first main entry since 2004's Grand Theft Auto: San Andreas.\n\nThe game is played from a third-person perspective and its world is navigated on-foot or by vehicle. Throughout the single-player mode, players play as Niko Bellic. An online multiplayer mode is included with the game, allowing up to 32 players to engage in both co-operative and competitive gameplay in a recreation of the single-player setting.\n\nTwo expansion packs were later released for the game, The Lost and Damned and The Ballad of Gay Tony, which both feature new plots that are interconnected with the main Grand Theft Auto IV storyline, and follow new protagonists.",
-                "fr": "Grand Theft Auto IV est un jeu vidéo d'action-aventure développé par Rockstar North et édité par Rockstar Games. Il s'agit du onzième titre de la série Grand Theft Auto et du premier opus principal depuis Grand Theft Auto: San Andreas sorti en 2004.\n\nLe jeu se joue à la troisième personne et son monde se parcourt à pied ou en véhicule. Tout au long du mode solo, les joueurs incarnent Niko Bellic. Un mode multijoueur en ligne est inclus dans le jeu, permettant à 32 joueurs de s'engager dans un jeu coopératif et compétitif dans une recréation du mode solo.\n\nDeux packs d'extension ont été publiés plus tard pour le jeu, The Lost and Damned et The Ballad of Gay Tony, qui présentent tous deux de nouvelles intrigues interconnectées avec l'histoire principale de Grand Theft Auto IV et suivent de nouveaux protagonistes."
-            },
+            "description": "Grand Theft Auto IV est un jeu vidéo d'action-aventure développé par Rockstar North et édité par Rockstar Games. Il s'agit du onzième titre de la série Grand Theft Auto et du premier opus principal depuis Grand Theft Auto: San Andreas sorti en 2004.\n\nLe jeu se joue à la troisième personne et son monde se parcourt à pied ou en véhicule. Tout au long du mode solo, les joueurs incarnent Niko Bellic. Un mode multijoueur en ligne est inclus dans le jeu, permettant à 32 joueurs de s'engager dans un jeu coopératif et compétitif dans une recréation du mode solo.\n\nDeux packs d'extension ont été publiés plus tard pour le jeu, The Lost and Damned et The Ballad of Gay Tony, qui présentent tous deux de nouvelles intrigues interconnectées avec l'histoire principale de Grand Theft Auto IV et suivent de nouveaux protagonistes.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -5490,18 +4376,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Racing",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Course",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Course",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lbv.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lbv.jpg"
@@ -5560,34 +4439,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/o8kdifhm8nh0ikembmvm.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Grand Theft Auto"
             ],
@@ -5608,10 +4470,7 @@ export const mockData={
         },
         {
             "title": "Max Payne",
-            "description": {
-                "en": "Max Payne is a man with nothing to lose in the violent, cold urban night. A fugitive undercover cop framed for murder, hunted by cops and the mob, Max is a man with his back against the wall, fighting a battle he cannot hope to win. Max Payne is a relentless story-driven game about a man on the edge, fighting to clear his name while struggling to uncover the truth about his slain family amongst a myriad of plot-twists and twisted thugs in the gritty bowels of New York during the century's worst blizzard.\n\nThe groundbreaking original cinematic action-shooter, Max Payne introduced the concept of Bullet Time in videogames. Through its stylish slow-motion gunplay combined with a dark and twisted story, Max Payne redefined the action-shooter genre.",
-                "fr": "Max Payne est un homme qui n'a rien à perdre dans la nuit urbaine violente et froide. Un policier infiltré en fuite accusé de meurtre, traqué par les flics et la mafia, Max est un homme dos au mur, qui mène une bataille qu'il ne peut espérer gagner. Max Payne est un jeu d'histoire implacable sur un homme au bord du gouffre, qui se bat pour laver son nom tout en luttant pour découvrir la vérité sur sa famille assassinée parmi une myriade de rebondissements et de voyous tordus dans les entrailles sombres de New York pendant la pire tempête de neige du siècle.\n\nLe jeu de tir d'action cinématographique original et révolutionnaire, Max Payne, a introduit le concept de Bullet Time dans les jeux vidéo. Grâce à son gameplay au ralenti élégant combiné à une histoire sombre et tordue, Max Payne a redéfini le genre du jeu de tir d'action."
-            },
+            "description": "Max Payne est un homme qui n'a rien à perdre dans la nuit urbaine violente et froide. Un policier infiltré en fuite accusé de meurtre, traqué par les flics et la mafia, Max est un homme dos au mur, qui mène une bataille qu'il ne peut espérer gagner. Max Payne est un jeu d'histoire implacable sur un homme au bord du gouffre, qui se bat pour laver son nom tout en luttant pour découvrir la vérité sur sa famille assassinée parmi une myriade de rebondissements et de voyous tordus dans les entrailles sombres de New York pendant la pire tempête de neige du siècle.\n\nLe jeu de tir d'action cinématographique original et révolutionnaire, Max Payne, a introduit le concept de Bullet Time dans les jeux vidéo. Grâce à son gameplay au ralenti élégant combiné à une histoire sombre et tordue, Max Payne a redéfini le genre du jeu de tir d'action.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 2",
@@ -5661,14 +4520,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter"
-                ],
-                "fr": [
-                    "Tir"
-                ]
-            },
+            "genres": [
+                "Tir"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3wb2.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3wb2.jpg"
@@ -5691,32 +4545,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arh91.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Thriller"
-                ],
-                "fr": [
-                    "Action",
-                    "Thriller"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Thriller"
+            ],
             "franchises": [
                 "Max Payne"
             ],
@@ -5735,10 +4573,7 @@ export const mockData={
         },
         {
             "title": "Assassin's Creed Brotherhood",
-            "description": {
-                "en": "Live and breathe as Ezio, a legendary Master Assassin, in his enduring struggle against the powerful Templar Order. He must journey into Italy’s greatest city, Rome, center of power, greed and corruption to strike at the heart of the enemy.\nDefeating the corrupt tyrants entrenched there will require not only strength, but leadership, as Ezio commands an entire Brotherhood who will rally to his side. Only by working together can the Assassins defeat their mortal enemies.\nAnd for the first time, introducing a never-before-seen multiplayer layer that allows you to choose from a wide range of unique characters, each with their own signature weapons and assassination techniques, and match your skills against other players from around the world.\nIt’s time to join the Brotherhood.",
-                "fr": "Incarnez Ezio, un légendaire Maître Assassin, dans sa lutte acharnée contre le puissant Ordre des Templiers. Il doit se rendre dans la plus grande ville d'Italie, Rome, centre du pouvoir, de la cupidité et de la corruption, pour frapper au cœur de l'ennemi. \nVaincre les tyrans corrompus qui y sont retranchés nécessitera non seulement de la force, mais aussi du leadership, car Ezio commande toute une Confrérie qui se ralliera à lui. Ce n'est qu'en travaillant ensemble que les Assassins pourront vaincre leurs ennemis mortels. \nEt pour la première fois, nous introduisons un mode multijoueur inédit qui vous permet de choisir parmi une large gamme de personnages uniques, chacun avec ses propres armes et techniques d'assassinat, et de mesurer vos compétences à celles d'autres joueurs du monde entier. \nIl est temps de rejoindre la Confrérie."
-            },
+            "description": "Incarnez Ezio, un légendaire Maître Assassin, dans sa lutte acharnée contre le puissant Ordre des Templiers. Il doit se rendre dans la plus grande ville d'Italie, Rome, centre du pouvoir, de la cupidité et de la corruption, pour frapper au cœur de l'ennemi. \nVaincre les tyrans corrompus qui y sont retranchés nécessitera non seulement de la force, mais aussi du leadership, car Ezio commande toute une Confrérie qui se ralliera à lui. Ce n'est qu'en travaillant ensemble que les Assassins pourront vaincre leurs ennemis mortels. \nEt pour la première fois, nous introduisons un mode multijoueur inédit qui vous permet de choisir parmi une large gamme de personnages uniques, chacun avec ses propres armes et techniques d'assassinat, et de mesurer vos compétences à celles d'autres joueurs du monde entier. \nIl est temps de rejoindre la Confrérie.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -5763,16 +4598,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co6t4d.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co6t4d.jpg"
@@ -5833,44 +4662,22 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/z3fj8yzgjqseq14b0mua.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Historical",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Historique",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Historique",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Assassin's Creed"
             ],
@@ -5892,10 +4699,7 @@ export const mockData={
         },
         {
             "title": "Assassin's Creed IV Black Flag",
-            "description": {
-                "en": "Assassin’s Creed IV Black Flag begins in 1715, when pirates established a lawless republic in the Caribbean and ruled the land and seas. These outlaws paralyzed navies, halted international trade, and plundered vast fortunes. They threatened the power structures that ruled Europe, inspired the imaginations of millions, and left a legacy that still endures.",
-                "fr": "Assassin’s Creed IV Black Flag commence en 1715, lorsque des pirates ont établi une république sans loi dans les Caraïbes et ont régné sur la terre et les mers. Ces hors-la-loi ont paralysé les marines, interrompu le commerce international et pillé d’immenses fortunes. Ils ont menacé les structures de pouvoir qui régnaient sur l’Europe, inspiré l’imagination de millions de personnes et laissé un héritage qui perdure encore aujourd’hui."
-            },
+            "description": "Assassin’s Creed IV Black Flag commence en 1715, lorsque des pirates ont établi une république sans loi dans les Caraïbes et ont régné sur la terre et les mers. Ces hors-la-loi ont paralysé les marines, interrompu le commerce international et pillé d’immenses fortunes. Ils ont menacé les structures de pouvoir qui régnaient sur l’Europe, inspiré l’imagination de millions de personnes et laissé un héritage qui perdure encore aujourd’hui.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -5940,16 +4744,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl94.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co4qfn.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co4qfn.jpg"
@@ -6010,46 +4808,23 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar6ix.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Historical",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Historique",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Historique",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Assassin's Creed"
             ],
@@ -6084,10 +4859,7 @@ export const mockData={
         },
         {
             "title": "Hollow Knight",
-            "description": {
-                "en": "A 2D metroidvania with an emphasis on close combat and exploration in which the player enters the once-prosperous now-bleak insect kingdom of Hallownest, travels through its various districts, meets friendly inhabitants, fights hostile ones and uncovers the kingdom's history while improving their combat abilities and movement arsenal by fighting bosses and accessing out-of-the-way areas.",
-                "fr": "Un metroidvania 2D mettant l'accent sur le combat rapproché et l'exploration dans lequel le joueur pénètre dans le royaume des insectes autrefois prospère et désormais sombre d'Hallownest, voyage à travers ses différents districts, rencontre des habitants amicaux, combat des habitants hostiles et découvre l'histoire du royaume tout en améliorant ses capacités de combat et son arsenal de mouvement en combattant des boss et en accédant à des zones isolées."
-            },
+            "description": "Un metroidvania 2D mettant l'accent sur le combat rapproché et l'exploration dans lequel le joueur pénètre dans le royaume des insectes autrefois prospère et désormais sombre d'Hallownest, voyage à travers ses différents districts, rencontre des habitants amicaux, combat des habitants hostiles et découvre l'histoire du royaume tout en améliorant ses capacités de combat et son arsenal de mouvement en combattant des boss et en accédant à des zones isolées.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -6117,18 +4889,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co93cr.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co93cr.jpg"
@@ -6165,32 +4930,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/rdlcclxpscvrpkiq5kkv.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -6212,10 +4961,7 @@ export const mockData={
         },
         {
             "title": "Fallout 3",
-            "description": {
-                "en": "Fallout 3 from the creators of the award-winning Oblivion, featuring one of the most realized game worlds ever created. Create any kind of character you want and explore the open wastes of post-apocalyptic Washington D.C. Every minute is a fight for survival as you encounter Super Mutants, Ghouls, Raiders and other dangers of the Wasteland. Prepare for the future.\n\nThe third game in the Fallout series, Fallout 3 is a singleplayer action role-playing game (RPG) set in a post-apocalyptic Washington DC. Combining the horrific insanity of the Cold War era theory of mutually assured destruction gone terribly wrong, with the kitschy naivety of American 1950s nuclear propaganda, Fallout 3 will satisfy both players familiar with the popular first two games in its series as well as those coming to the franchise for the first time.",
-                "fr": "Fallout 3, créé par les créateurs du jeu primé Oblivion, propose l'un des mondes de jeu les plus aboutis jamais créés. Créez le type de personnage que vous souhaitez et explorez les étendues désertiques du Washington D.C. post-apocalyptique. Chaque minute est un combat pour la survie alors que vous rencontrez des super mutants, des goules, des pillards et d'autres dangers du Wasteland. Préparez-vous pour l'avenir.\n\nTroisième jeu de la série Fallout, Fallout 3 est un jeu de rôle d'action solo (RPG) se déroulant dans un Washington DC post-apocalyptique. Combinant la folie horrible de la théorie de la destruction mutuelle assurée de l'époque de la guerre froide qui a terriblement mal tourné, avec la naïveté kitsch de la propagande nucléaire américaine des années 1950, Fallout 3 satisfera à la fois les joueurs familiers des deux premiers jeux populaires de sa série ainsi que ceux qui découvrent la franchise pour la première fois."
-            },
+            "description": "Fallout 3, créé par les créateurs du jeu primé Oblivion, propose l'un des mondes de jeu les plus aboutis jamais créés. Créez le type de personnage que vous souhaitez et explorez les étendues désertiques du Washington D.C. post-apocalyptique. Chaque minute est un combat pour la survie alors que vous rencontrez des super mutants, des goules, des pillards et d'autres dangers du Wasteland. Préparez-vous pour l'avenir.\n\nTroisième jeu de la série Fallout, Fallout 3 est un jeu de rôle d'action solo (RPG) se déroulant dans un Washington DC post-apocalyptique. Combinant la folie horrible de la théorie de la destruction mutuelle assurée de l'époque de la guerre froide qui a terriblement mal tourné, avec la naïveté kitsch de la propagande nucléaire américaine des années 1950, Fallout 3 satisfera à la fois les joueurs familiers des deux premiers jeux populaires de sa série ainsi que ceux qui découvrent la franchise pour la première fois.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -6235,16 +4981,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1ycw.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1ycw.jpg"
@@ -6261,42 +5001,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar8pz.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Survival",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Survie",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Survie",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Fallout"
             ],
@@ -6320,10 +5039,7 @@ export const mockData={
         },
         {
             "title": "The Walking Dead",
-            "description": {
-                "en": "The Walking Dead: Season One (also known as The Walking Dead: The Game) is an episodic interactive drama graphic adventure video game developed and published by Telltale Games. Based on Robert Kirkman's The Walking Dead comic book series, the game consists of five episodes, released between April and November 2012. It is available for Android, iOS, Kindle Fire HDX, Microsoft Windows, Mac OS X, PlayStation 3, PlayStation Vita, Xbox 360, PlayStation 4 and Xbox One. The game is the first of The Walking Dead video game series published by Telltale.",
-                "fr": "The Walking Dead: Season One (également connu sous le nom de The Walking Dead: The Game) est un jeu vidéo d'aventure graphique interactif en épisodes développé et publié par Telltale Games. Basé sur la série de bandes dessinées The Walking Dead de Robert Kirkman, le jeu se compose de cinq épisodes, sortis entre avril et novembre 2012. Il est disponible pour Android, iOS, Kindle Fire HDX, Microsoft Windows, Mac OS X, PlayStation 3, PlayStation Vita, Xbox 360, PlayStation 4 et Xbox One. Le jeu est le premier de la série de jeux vidéo The Walking Dead publiée par Telltale."
-            },
+            "description": "The Walking Dead: Season One (également connu sous le nom de The Walking Dead: The Game) est un jeu vidéo d'aventure graphique interactif en épisodes développé et publié par Telltale Games. Basé sur la série de bandes dessinées The Walking Dead de Robert Kirkman, le jeu se compose de cinq épisodes, sortis entre avril et novembre 2012. Il est disponible pour Android, iOS, Kindle Fire HDX, Microsoft Windows, Mac OS X, PlayStation 3, PlayStation Vita, Xbox 360, PlayStation 4 et Xbox One. Le jeu est le premier de la série de jeux vidéo The Walking Dead publiée par Telltale.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -6383,16 +5099,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Point-and-click",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Point-and-click",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Point-and-click",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2j1g.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2j1g.jpg"
@@ -6410,38 +5120,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar6wb.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person",
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Troisième personne",
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Horror",
-                    "Survival",
-                    "Drama"
-                ],
-                "fr": [
-                    "Action",
-                    "Horreur",
-                    "Survie",
-                    "Drame"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne",
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Action",
+                "Horreur",
+                "Survie",
+                "Drame"
+            ],
             "franchises": [
                 "The Walking Dead"
             ],
@@ -6462,10 +5153,7 @@ export const mockData={
         },
         {
             "title": "The Last of Us Remastered",
-            "description": {
-                "en": "The Last of Us Remastered is an updated release of the PS3 game The Last of Us. It is identical to the PS3 version but runs at a 1080p resolution and incorporates character models with a higher resolution. There are also improved shadows and lighting, upgraded textures, 60 frames per second and other types of improvements. In addition to the base game, two map packs and the expansion The Last of Us: Left Behind are included.",
-                "fr": "The Last of Us Remastered est une version mise à jour du jeu PS3 The Last of Us. Il est identique à la version PS3 mais fonctionne à une résolution de 1080p et intègre des modèles de personnages avec une résolution plus élevée. Il y a également des ombres et un éclairage améliorés, des textures améliorées, 60 images par seconde et d'autres types d'améliorations. En plus du jeu de base, deux packs de cartes et l'extension The Last of Us: Left Behind sont inclus."
-            },
+            "description": "The Last of Us Remastered est une version mise à jour du jeu PS3 The Last of Us. Il est identique à la version PS3 mais fonctionne à une résolution de 1080p et intègre des modèles de personnages avec une résolution plus élevée. Il y a également des ombres et un éclairage améliorés, des textures améliorées, 60 images par seconde et d'autres types d'améliorations. En plus du jeu de base, deux packs de cartes et l'extension The Last of Us: Left Behind sont inclus.",
             "platforms": [
                 "PlayStation 4"
             ],
@@ -6475,16 +5163,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co5zks.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co5zks.jpg"
@@ -6509,38 +5191,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4s9.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Horror",
-                    "Survival",
-                    "Stealth"
-                ],
-                "fr": [
-                    "Action",
-                    "Horreur",
-                    "Survie",
-                    "Infiltration"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Horreur",
+                "Survie",
+                "Infiltration"
+            ],
             "franchises": [
                 "The Last of Us"
             ],
@@ -6559,10 +5222,7 @@ export const mockData={
         },
         {
             "title": "Dark Souls III",
-            "description": {
-                "en": "Dark Souls III is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in March 2016, it is the fourth entry in the Souls series and the final instalment in the Dark Souls trilogy. Set in the decaying kingdom of Lothric, players take on the role of the \"Ashen One,\" an undead warrior tasked with rekindling the First Flame to prevent the world from falling into darkness.\n\nThe game features challenging combat, intricate level design, and a deep, lore-rich narrative.",
-                "fr": "Dark Souls III est un jeu de rôle d'action développé par FromSoftware et édité par Bandai Namco Entertainment. Sorti en mars 2016, il s'agit du quatrième volet de la série Souls et du dernier volet de la trilogie Dark Souls. Dans le royaume en déclin de Lothric, les joueurs incarnent le « Ashen One », un guerrier mort-vivant chargé de rallumer la Première Flamme pour empêcher le monde de sombrer dans les ténèbres.\n\nLe jeu propose des combats difficiles, une conception de niveaux complexe et un récit profond et riche en traditions."
-            },
+            "description": "Dark Souls III est un jeu de rôle d'action développé par FromSoftware et édité par Bandai Namco Entertainment. Sorti en mars 2016, il s'agit du quatrième volet de la série Souls et du dernier volet de la trilogie Dark Souls. Dans le royaume en déclin de Lothric, les joueurs incarnent le « Ashen One », un guerrier mort-vivant chargé de rallumer la Première Flamme pour empêcher le monde de sombrer dans les ténèbres.\n\nLe jeu propose des combats difficiles, une conception de niveaux complexe et un récit profond et riche en traditions.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -6582,16 +5242,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1vcf.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1vcf.jpg"
@@ -6649,36 +5303,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/tucddygamveptspwvwbm.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "Dark Souls"
             ],
@@ -6701,10 +5337,7 @@ export const mockData={
         },
         {
             "title": "Super Mario Odyssey",
-            "description": {
-                "en": "Explore incredible places far from the Mushroom Kingdom as you join Mario and his new ally Cappy on a massive, globe-trotting 3D adventure. Use amazing new abilities, like the power to capture and control objects, animals, and enemies to collect Power Moons so you can power up the Odyssey airship and save Princess Peach from Bowser’s wedding plans!",
-                "fr": "Explorez des lieux incroyables loin du Royaume Champignon en rejoignant Mario et son nouvel allié Cappy dans une immense aventure en 3D à travers le monde. Utilisez de nouvelles capacités incroyables, comme le pouvoir de capturer et de contrôler des objets, des animaux et des ennemis pour collecter des Lunes de puissance afin de pouvoir alimenter le dirigeable Odyssey et sauver la princesse Peach des plans de mariage de Bowser !"
-            },
+            "description": "Explorez des lieux incroyables loin du Royaume Champignon en rejoignant Mario et son nouvel allié Cappy dans une immense aventure en 3D à travers le monde. Utilisez de nouvelles capacités incroyables, comme le pouvoir de capturer et de contrôler des objets, des animaux et des ennemis pour collecter des Lunes de puissance afin de pouvoir alimenter le dirigeable Odyssey et sauver la princesse Peach des plans de mariage de Bowser !",
             "platforms": [
                 "Nintendo Switch"
             ],
@@ -6714,16 +5347,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1mxf.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1mxf.jpg"
@@ -6788,38 +5415,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4s0.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Mario"
             ],
@@ -6838,10 +5446,7 @@ export const mockData={
         },
         {
             "title": "Undertale",
-            "description": {
-                "en": "A small child falls into the Underground, where monsters have long been banished by humans and are hunting every human that they find. The player controls the child as they try to make it back to the Surface through hostile environments, all the while engaging with a turn-based combat system with puzzle-solving and bullet hell elements, as well as other unconventional game mechanics.",
-                "fr": "Un petit enfant tombe dans le métro, où des monstres ont été bannis depuis longtemps par les humains et traquent tous les humains qu'ils rencontrent. Le joueur contrôle l'enfant alors qu'il tente de revenir à la surface à travers des environnements hostiles, tout en s'engageant dans un système de combat au tour par tour avec des éléments de résolution d'énigmes et d'enfer de balles, ainsi que d'autres mécanismes de jeu non conventionnels."
-            },
+            "description": "Un petit enfant tombe dans le métro, où des monstres ont été bannis depuis longtemps par les humains et traquent tous les humains qu'ils rencontrent. Le joueur contrôle l'enfant alors qu'il tente de revenir à la surface à travers des environnements hostiles, tout en s'engageant dans un système de combat au tour par tour avec des éléments de résolution d'énigmes et d'enfer de balles, ainsi que d'autres mécanismes de jeu non conventionnels.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -6881,22 +5486,13 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Role-playing (RPG)",
-                    "Turn-based strategy (TBS)",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Jeu de rôle (RPG)",
-                    "tour par tour (TBS)",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Jeu de rôle (RPG)",
+                "tour par tour (TBS)",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2855.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2855.jpg"
@@ -6914,36 +5510,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar4vc.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Fantasy",
-                    "Horror",
-                    "Comedy",
-                    "Drama"
-                ],
-                "fr": [
-                    "Fantaisie",
-                    "Horreur",
-                    "Comédie",
-                    "Drame"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Fantaisie",
+                "Horreur",
+                "Comédie",
+                "Drame"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -6978,10 +5556,7 @@ export const mockData={
         },
         {
             "title": "Bloodborne",
-            "description": {
-                "en": "An action RPG in which the player embodies a Hunter who, after being transfused with the mysterious blood local to the city of Yharnam, sets off into a \"night of the Hunt\", an extended night in which Hunters may phase in and out of dream and reality in order to thin the outbreak of abominable beasts that plague the land and, for the more resilient and insightful Hunters, uncover the answers to the Hunt's many mysteries.",
-                "fr": "Un RPG d'action dans lequel le joueur incarne un chasseur qui, après avoir été transfusé avec le sang mystérieux local de la ville de Yharnam, se lance dans une « nuit de chasse », une nuit prolongée au cours de laquelle les chasseurs peuvent entrer et sortir du rêve et de la réalité afin d'atténuer l'épidémie de bêtes abominables qui affligent le pays et, pour les chasseurs les plus résilients et les plus perspicaces, découvrir les réponses aux nombreux mystères de la chasse."
-            },
+            "description": "Un RPG d'action dans lequel le joueur incarne un chasseur qui, après avoir été transfusé avec le sang mystérieux local de la ville de Yharnam, se lance dans une « nuit de chasse », une nuit prolongée au cours de laquelle les chasseurs peuvent entrer et sortir du rêve et de la réalité afin d'atténuer l'épidémie de bêtes abominables qui affligent le pays et, pour les chasseurs les plus résilients et les plus perspicaces, découvrir les réponses aux nombreux mystères de la chasse.",
             "platforms": [
                 "PlayStation 4"
             ],
@@ -6991,16 +5566,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1rba.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1rba.jpg"
@@ -7049,40 +5618,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/aru0c.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Horror",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Horreur",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Horreur",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [],
@@ -7099,10 +5648,7 @@ export const mockData={
         },
         {
             "title": "Fallout 4",
-            "description": {
-                "en": "Bethesda Game Studios welcome you to the world of Fallout 4, their most ambitious game ever, and the next generation of open-world gaming. As the sole survivor of Vault 111, you enter a world destroyed by nuclear war. Every second is a fight for survival, and every choice is yours. Only you can rebuild and determine the fate of the Wasteland. Welcome home.",
-                "fr": "Bethesda Game Studios vous souhaite la bienvenue dans le monde de Fallout 4, leur jeu le plus ambitieux à ce jour et la nouvelle génération de jeux en monde ouvert. En tant que seul survivant de l'abri 111, vous entrez dans un monde détruit par une guerre nucléaire. Chaque seconde est un combat pour la survie, et chaque choix vous appartient. Vous seul pouvez reconstruire et déterminer le sort du Wasteland. Bienvenue chez vous."
-            },
+            "description": "Bethesda Game Studios vous souhaite la bienvenue dans le monde de Fallout 4, leur jeu le plus ambitieux à ce jour et la nouvelle génération de jeux en monde ouvert. En tant que seul survivant de l'abri 111, vous entrez dans un monde détruit par une guerre nucléaire. Chaque seconde est un combat pour la survie, et chaque choix vous appartient. Vous seul pouvez reconstruire et déterminer le sort du Wasteland. Bienvenue chez vous.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -7132,16 +5678,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plfl.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Tir",
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1yc6.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1yc6.jpg"
@@ -7186,42 +5726,21 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar74j.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Survival",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Survie",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Survie",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Fallout"
             ],
@@ -7251,10 +5770,7 @@ export const mockData={
         },
         {
             "title": "Dragon Age: Origins",
-            "description": {
-                "en": "Dragon Age: Origins is a third-person role-playing game described as a spiritual successor to Baldur's Gate and Neverwinter Nights franchises. Players create their own character by customizing gender and appearance as well as choosing a race and class. Combat is in real time with the ability to pause at any moment: tactical options include an editor which allows the player to give the AI detailed instructions on how to behave in every possible situation. Although the main storyline is the same for every character created, the game features six unique prologues, two for each race. Dragon Age: Origins received critical acclaim upon release, with praise mostly directed at its story, setting, characters, music and combat system.",
-                "fr": "Dragon Age: Origins est un jeu de rôle à la troisième personne décrit comme le successeur spirituel des franchises Baldur's Gate et Neverwinter Nights. Les joueurs créent leur propre personnage en personnalisant son sexe et son apparence ainsi qu'en choisissant une race et une classe. Les combats se déroulent en temps réel avec la possibilité de faire une pause à tout moment : les options tactiques incluent un éditeur qui permet au joueur de donner à l'IA des instructions détaillées sur la façon de se comporter dans toutes les situations possibles. Bien que le scénario principal soit le même pour chaque personnage créé, le jeu propose six prologues uniques, deux pour chaque race. Dragon Age: Origins a été salué par la critique dès sa sortie, les éloges étant principalement dirigés vers son histoire, son décor, ses personnages, sa musique et son système de combat."
-            },
+            "description": "Dragon Age: Origins est un jeu de rôle à la troisième personne décrit comme le successeur spirituel des franchises Baldur's Gate et Neverwinter Nights. Les joueurs créent leur propre personnage en personnalisant son sexe et son apparence ainsi qu'en choisissant une race et une classe. Les combats se déroulent en temps réel avec la possibilité de faire une pause à tout moment : les options tactiques incluent un éditeur qui permet au joueur de donner à l'IA des instructions détaillées sur la façon de se comporter dans toutes les situations possibles. Bien que le scénario principal soit le même pour chaque personnage créé, le jeu propose six prologues uniques, deux pour chaque race. Dragon Age: Origins a été salué par la critique dès sa sortie, les éloges étant principalement dirigés vers son histoire, son décor, ses personnages, sa musique et son système de combat.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -7279,14 +5795,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2mvs.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2mvs.jpg"
@@ -7335,36 +5846,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar7xv.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person",
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Troisième personne",
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne",
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Dragon Age"
             ],
@@ -7394,10 +5887,7 @@ export const mockData={
         },
         {
             "title": "Super Mario Bros. 3",
-            "description": {
-                "en": "Super Mario Bros. 3, the third entry in the Super Mario Bros. series and Super Mario franchise, sees Mario or Luigi navigate a nonlinear world map containing platforming levels and optional minigames and challenges. The game features more diverse movement options and new items alongside more complex level designs and boss battles.",
-                "fr": "Super Mario Bros. 3, le troisième volet de la série Super Mario Bros. et de la franchise Super Mario, voit Mario ou Luigi parcourir une carte du monde non linéaire contenant des niveaux de plateforme et des mini-jeux et défis optionnels. Le jeu propose des options de mouvement plus diversifiées et de nouveaux objets ainsi que des conceptions de niveaux et des combats de boss plus complexes."
-            },
+            "description": "Super Mario Bros. 3, le troisième volet de la série Super Mario Bros. et de la franchise Super Mario, voit Mario ou Luigi parcourir une carte du monde non linéaire contenant des niveaux de plateforme et des mini-jeux et défis optionnels. Le jeu propose des options de mouvement plus diversifiées et de nouveaux objets ainsi que des conceptions de niveaux et des combats de boss plus complexes.",
             "platforms": [
                 "Wii",
                 "Nintendo Entertainment System",
@@ -7432,14 +5922,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plnf.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform"
-                ],
-                "fr": [
-                    "Plateforme"
-                ]
-            },
+            "genres": [
+                "Plateforme"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co7ozx.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co7ozx.jpg"
@@ -7509,34 +5994,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar2a3m.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "Mario Bros.",
                 "Mario"
@@ -7554,10 +6022,7 @@ export const mockData={
         },
         {
             "title": "Inside",
-            "description": {
-                "en": "An atmospheric 2D side-scroller in which, hunted and alone, a boy finds himself drawn into the center of a dark project and struggles to preserve his identity.",
-                "fr": "Un jeu de rôle atmosphérique en 2D dans lequel, traqué et seul, un garçon se retrouve entraîné au centre d'un projet sombre et lutte pour préserver son identité."
-            },
+            "description": "Un jeu de rôle atmosphérique en 2D dans lequel, traqué et seul, un garçon se retrouve entraîné au centre d'un projet sombre et lutte pour préserver son identité.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Mac",
@@ -7592,20 +6057,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Puzzle",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Puzzle",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Puzzle",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2fca.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2fca.jpg"
@@ -7622,38 +6079,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ard8r.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Horror",
-                    "Stealth",
-                    "Drama"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Horreur",
-                    "Infiltration",
-                    "Drame"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Horreur",
+                "Infiltration",
+                "Drame"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -7671,10 +6109,7 @@ export const mockData={
         },
         {
             "title": "The Legend of Zelda: A Link to the Past",
-            "description": {
-                "en": "The Legend of Zelda: A Link to the Past is a top-down action game with puzzle-solving elements similar to the original The Legend of Zelda. After the side-scrolling and RPG-like gameplay of Zelda II: The Adventure of Link, the game is a return to the top-down view and gameplay style of the first installment. It introduces major new items to the series such as the Master Sword and the concept of two different worlds, which was revisited to some extent in Ocarina of Time with two distinct time periods rather than dark and light worlds.",
-                "fr": "The Legend of Zelda: A Link to the Past est un jeu d'action en vue de dessus avec des éléments de résolution d'énigmes similaires au The Legend of Zelda original. Après le gameplay à défilement latéral et de type RPG de Zelda II: The Adventure of Link, le jeu est un retour à la vue de dessus et au style de jeu du premier volet. Il introduit de nouveaux éléments majeurs dans la série tels que l'épée de maître et le concept de deux mondes différents, qui a été revisité dans une certaine mesure dans Ocarina of Time avec deux périodes temporelles distinctes plutôt que des mondes sombres et lumineux."
-            },
+            "description": "The Legend of Zelda: A Link to the Past est un jeu d'action en vue de dessus avec des éléments de résolution d'énigmes similaires au The Legend of Zelda original. Après le gameplay à défilement latéral et de type RPG de Zelda II: The Adventure of Link, le jeu est un retour à la vue de dessus et au style de jeu du premier volet. Il introduit de nouveaux éléments majeurs dans la série tels que l'épée de maître et le concept de deux mondes différents, qui a été revisité dans une certaine mesure dans Ocarina of Time avec deux périodes temporelles distinctes plutôt que des mondes sombres et lumineux.",
             "platforms": [
                 "Wii",
                 "Super Nintendo Entertainment System",
@@ -7709,16 +6144,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgj.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3vzn.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3vzn.jpg"
@@ -7787,32 +6216,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar1vj6.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "The Legend of Zelda"
             ],
@@ -7831,10 +6244,7 @@ export const mockData={
         },
         {
             "title": "Metal Gear Solid",
-            "description": {
-                "en": "Metal Gear Solid is a stealth game created by Hideo Kojima which follows the MSX2 video games Metal Gear and Metal Gear 2: Solid Snake. Despite a transition to 3D, Metal Gear Solid's gameplay remains similar to his predecessors. The game utilizes a traditional top-down view and the player must navigate the protagonist Solid Snake through the game's areas without being detected. Detection will set off an alarm which draws armed enemies to his location. Conversations with Snake's allies and cutscenes are used extensively to advance the plot and gain more insight into it. Metal Gear Solid is regarded as one of the greatest and most important video games of all time, and helped popularize the stealth genre and in-engine cinematic cutscenes.",
-                "fr": "Metal Gear Solid est un jeu d'infiltration créé par Hideo Kojima qui fait suite aux jeux vidéo MSX2 Metal Gear et Metal Gear 2: Solid Snake. Malgré une transition vers la 3D, le gameplay de Metal Gear Solid reste similaire à ses prédécesseurs. Le jeu utilise une vue de dessus traditionnelle et le joueur doit guider le protagoniste Solid Snake à travers les zones du jeu sans être détecté. La détection déclenchera une alarme qui attirera les ennemis armés vers son emplacement. Les conversations avec les alliés de Snake et les cinématiques sont largement utilisées pour faire avancer l'intrigue et en savoir plus. Metal Gear Solid est considéré comme l'un des jeux vidéo les plus grands et les plus importants de tous les temps, et a contribué à populariser le genre de la furtivité et les cinématiques intégrées au moteur."
-            },
+            "description": "Metal Gear Solid est un jeu d'infiltration créé par Hideo Kojima qui fait suite aux jeux vidéo MSX2 Metal Gear et Metal Gear 2: Solid Snake. Malgré une transition vers la 3D, le gameplay de Metal Gear Solid reste similaire à ses prédécesseurs. Le jeu utilise une vue de dessus traditionnelle et le joueur doit guider le protagoniste Solid Snake à travers les zones du jeu sans être détecté. La détection déclenchera une alarme qui attirera les ennemis armés vers son emplacement. Les conversations avec les alliés de Snake et les cinématiques sont largement utilisées pour faire avancer l'intrigue et en savoir plus. Metal Gear Solid est considéré comme l'un des jeux vidéo les plus grands et les plus importants de tous les temps, et a contribué à populariser le genre de la furtivité et les cinématiques intégrées au moteur.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation",
@@ -7859,16 +6269,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl5y.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Tactical",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tactique",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tactique",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co7k2q.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co7k2q.jpg"
@@ -7917,36 +6321,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/p5hoqozwsgjmhysxxgte.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Survival",
-                    "Stealth"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Survie",
-                    "Infiltration"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Survie",
+                "Infiltration"
+            ],
             "franchises": [
                 "Metal Gear",
                 "Metal Gear Solid"
@@ -7967,10 +6353,7 @@ export const mockData={
         },
         {
             "title": "Limbo",
-            "description": {
-                "en": "Limbo is a black and white puzzle-platforming adventure. Play the role of a young boy traveling through an eerie and treacherous world in an attempt to discover the fate of his sister.",
-                "fr": "Limbo est un jeu d'aventure et de plateforme en noir et blanc. Incarnez un jeune garçon voyageant dans un monde étrange et dangereux pour tenter de découvrir le sort de sa sœur."
-            },
+            "description": "Limbo est un jeu d'aventure et de plateforme en noir et blanc. Incarnez un jeune garçon voyageant dans un monde étrange et dangereux pour tenter de découvrir le sort de sa sœur.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -8030,20 +6413,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Puzzle",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Puzzle",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Puzzle",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1qrs.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1qrs.jpg"
@@ -8061,32 +6436,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar85v.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Horror"
-                ],
-                "fr": [
-                    "Action",
-                    "Horreur"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Horreur"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [],
@@ -8100,10 +6459,7 @@ export const mockData={
         },
         {
             "title": "The Elder Scrolls IV: Oblivion",
-            "description": {
-                "en": "The Elder Scrolls IV: Oblivion, the fourth game in the Elder Scrolls story, is set within the province of Cyrodiil, the heartland and Imperial capital of Tamriel. Emperor Uriel Septim VII is assassinated in flight from his own palace, but just before he dies he passes on to you the mystic Amulet of Kings. The adventure proper begins with the quest to find Uriel's lost and illegitimate son who is the only heir to the throne. In a world where the forces of darkness seek their ultimate dominion over the ranks of man and mer alike, you alone stand between the future of Tamriel and the gates of Oblivion.",
-                "fr": "The Elder Scrolls IV: Oblivion, le quatrième jeu de l'histoire des Elder Scrolls, se déroule dans la province de Cyrodiil, le cœur et la capitale impériale de Tamriel. L'empereur Uriel Septim VII est assassiné alors qu'il s'enfuit de son propre palais, mais juste avant de mourir, il vous transmet la mystique Amulette des Rois. L'aventure proprement dite commence par la quête pour retrouver le fils perdu et illégitime d'Uriel, qui est le seul héritier du trône. Dans un monde où les forces des ténèbres cherchent à dominer les rangs des hommes et des mers, vous seul vous dressez entre l'avenir de Tamriel et les portes d'Oblivion."
-            },
+            "description": "The Elder Scrolls IV: Oblivion, le quatrième jeu de l'histoire des Elder Scrolls, se déroule dans la province de Cyrodiil, le cœur et la capitale impériale de Tamriel. L'empereur Uriel Septim VII est assassiné alors qu'il s'enfuit de son propre palais, mais juste avant de mourir, il vous transmet la mystique Amulette des Rois. L'aventure proprement dite commence par la quête pour retrouver le fils perdu et illégitime d'Uriel, qui est le seul héritier du trône. Dans un monde où les forces des ténèbres cherchent à dominer les rangs des hommes et des mers, vous seul vous dressez entre l'avenir de Tamriel et les portes d'Oblivion.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -8123,16 +6479,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co8fpz.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co8fpz.jpg"
@@ -8151,40 +6501,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar89f.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person",
-                    "Third person"
-                ],
-                "fr": [
-                    "Première personne",
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Historical",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Historique",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne",
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Historique",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Elder Scrolls"
             ],
@@ -8210,10 +6540,7 @@ export const mockData={
         },
         {
             "title": "Final Fantasy VII",
-            "description": {
-                "en": "Final Fantasy VII is a role-playing game set in a post-modern, steampunk world where technology and fantasy elements coexist. Players control Cloud Strife, an ex-soldier who joins the eco-terrorist group AVALANCHE to oppose Shinra Inc., a corporation draining the planet's life energy. The game features turn-based combat with an active time element, a customizable Materia system for abilities, and unique Limit Break attacks for each character. Players explore 3D environments, engage in various mini-games, and uncover a complex plot involving Cloud's mysterious past and a powerful threat to the world. As the story progresses, players gain access to different vehicles, allowing them to explore new areas and uncover additional content.",
-                "fr": "Final Fantasy VII est un jeu de rôle se déroulant dans un monde post-moderne et steampunk où cohabitent technologie et éléments fantastiques. Les joueurs contrôlent Cloud Strife, un ancien soldat qui rejoint le groupe éco-terroriste AVALANCHE pour s'opposer à Shinra Inc., une société qui draine l'énergie vitale de la planète. Le jeu propose des combats au tour par tour avec un élément de temps actif, un système de Materia personnalisable pour les capacités et des attaques Limit Break uniques pour chaque personnage. Les joueurs explorent des environnements 3D, participent à divers mini-jeux et découvrent une intrigue complexe impliquant le passé mystérieux de Cloud et une puissante menace pour le monde. Au fur et à mesure que l'histoire progresse, les joueurs ont accès à différents véhicules, leur permettant d'explorer de nouvelles zones et de découvrir du contenu supplémentaire."
-            },
+            "description": "Final Fantasy VII est un jeu de rôle se déroulant dans un monde post-moderne et steampunk où cohabitent technologie et éléments fantastiques. Les joueurs contrôlent Cloud Strife, un ancien soldat qui rejoint le groupe éco-terroriste AVALANCHE pour s'opposer à Shinra Inc., une société qui draine l'énergie vitale de la planète. Le jeu propose des combats au tour par tour avec un élément de temps actif, un système de Materia personnalisable pour les capacités et des attaques Limit Break uniques pour chaque personnage. Les joueurs explorent des environnements 3D, participent à divers mini-jeux et découvrent une intrigue complexe impliquant le passé mystérieux de Cloud et une puissante menace pour le monde. Au fur et à mesure que l'histoire progresse, les joueurs ont accès à différents véhicules, leur permettant d'explorer de nouvelles zones et de découvrir du contenu supplémentaire.",
             "platforms": [
                 "PlayStation",
                 "PlayStation 3",
@@ -8238,18 +6565,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6g.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Turn-based strategy (TBS)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "tour par tour (TBS)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "tour par tour (TBS)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2kx2.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2kx2.jpg"
@@ -8280,34 +6600,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/nmo81hvssfppjxm0f3od.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person",
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Troisième personne",
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Fantasy",
-                    "Science fiction"
-                ],
-                "fr": [
-                    "Fantaisie",
-                    "Science-fiction"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne",
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Fantaisie",
+                "Science-fiction"
+            ],
             "franchises": [
                 "Final Fantasy"
             ],
@@ -8325,10 +6628,7 @@ export const mockData={
         },
         {
             "title": "Resident Evil 4",
-            "description": {
-                "en": "Resident Evil 4 is the sixth installment of the Resident Evil series praised as a revolution from the core games. It was the first title to implement a third-person view rather than the original fixed camera angles its predecessors had. Its mechanics have been completely revamped to incorporate fast-paced gunplay, quick controls and shoot-outs involving massive crowds of enemies in more open areas. The brand-new AI system and open environments allow enemies to work together to capture and corner Leon. Enemies are now humans, which allows them to climb up ladders, open doors, and use weapons throughout the game. Resident Evil 4 had one of the most tormented developments in any game, four proposed versions of the game were discarded by the developers before the finished product was released.",
-                "fr": "Resident Evil 4 est le sixième volet de la série Resident Evil, salué comme une révolution par rapport aux jeux de base. Il a été le premier titre à implémenter une vue à la troisième personne plutôt que les angles de caméra fixes d'origine de ses prédécesseurs. Ses mécanismes ont été entièrement repensés pour intégrer un gameplay rapide, des commandes rapides et des fusillades impliquant des foules massives d'ennemis dans des zones plus ouvertes. Le tout nouveau système d'IA et les environnements ouverts permettent aux ennemis de travailler ensemble pour capturer et coincer Leon. Les ennemis sont désormais des humains, ce qui leur permet de grimper aux échelles, d'ouvrir les portes et d'utiliser des armes tout au long du jeu. Resident Evil 4 a connu l'un des développements les plus tourmentés de tous les jeux, quatre versions proposées du jeu ont été rejetées par les développeurs avant la sortie du produit fini."
-            },
+            "description": "Resident Evil 4 est le sixième volet de la série Resident Evil, salué comme une révolution par rapport aux jeux de base. Il a été le premier titre à implémenter une vue à la troisième personne plutôt que les angles de caméra fixes d'origine de ses prédécesseurs. Ses mécanismes ont été entièrement repensés pour intégrer un gameplay rapide, des commandes rapides et des fusillades impliquant des foules massives d'ennemis dans des zones plus ouvertes. Le tout nouveau système d'IA et les environnements ouverts permettent aux ennemis de travailler ensemble pour capturer et coincer Leon. Les ennemis sont désormais des humains, ce qui leur permet de grimper aux échelles, d'ouvrir les portes et d'utiliser des armes tout au long du jeu. Resident Evil 4 a connu l'un des développements les plus tourmentés de tous les jeux, quatre versions proposées du jeu ont été rejetées par les développeurs avant la sortie du produit fini.",
             "platforms": [
                 "Nintendo GameCube"
             ],
@@ -8338,16 +6638,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl7a.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2wk8.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2wk8.jpg"
@@ -8408,34 +6702,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar21zx.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Horror",
-                    "Survival"
-                ],
-                "fr": [
-                    "Action",
-                    "Horreur",
-                    "Survie"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Horreur",
+                "Survie"
+            ],
             "franchises": [
                 "Resident Evil"
             ],
@@ -8452,10 +6729,7 @@ export const mockData={
         },
         {
             "title": "Grand Theft Auto III",
-            "description": {
-                "en": "Featuring a fully 3-D living city, a combination of narrative driven and non-linear gameplay and a completely open environment, Grand Theft Auto III represents a huge leap forward in interactive entertainment. For the first time, players are put at the heart of their very own gangster movie, and let loose in a fully-realised 3 dimensional city, in which anything can happen and probably will.\n\nWith a cast of hundreds, 50 plus vehicles, ranging from sports cars to ice cream trucks and from boats to buses, 3 hours of music, including opera, reggae, house, drum and bass, pop and disco, a huge array of street ready weapons and some of the seediest characters in video game history, Grand Theft Auto 3 is a sprawling epic which will show you that sometimes, crime can pay and sometimes it can pay you back. Available now for PlayStation2, Xbox, PC and Macintosh.",
-                "fr": "Avec une ville entièrement en 3D, une combinaison de gameplay narratif et non linéaire et un environnement complètement ouvert, Grand Theft Auto III représente un énorme bond en avant dans le divertissement interactif. Pour la première fois, les joueurs sont placés au cœur de leur propre film de gangsters et lâchés dans une ville entièrement en 3D, dans laquelle tout peut arriver et arrivera probablement.\n\nAvec un casting de centaines, plus de 50 véhicules, allant des voitures de sport aux camions de glaces et des bateaux aux bus, 3 heures de musique, dont de l'opéra, du reggae, de la house, du drum and bass, de la pop et du disco, un large éventail d'armes de rue et certains des personnages les plus sordides de l'histoire du jeu vidéo, Grand Theft Auto 3 est une épopée tentaculaire qui vous montrera que parfois, le crime peut payer et parfois il peut vous rendre la pareille. Disponible dès maintenant pour PlayStation2, Xbox, PC et Macintosh."
-            },
+            "description": "Avec une ville entièrement en 3D, une combinaison de gameplay narratif et non linéaire et un environnement complètement ouvert, Grand Theft Auto III représente un énorme bond en avant dans le divertissement interactif. Pour la première fois, les joueurs sont placés au cœur de leur propre film de gangsters et lâchés dans une ville entièrement en 3D, dans laquelle tout peut arriver et arrivera probablement.\n\nAvec un casting de centaines, plus de 50 véhicules, allant des voitures de sport aux camions de glaces et des bateaux aux bus, 3 heures de musique, dont de l'opéra, du reggae, de la house, du drum and bass, de la pop et du disco, un large éventail d'armes de rue et certains des personnages les plus sordides de l'histoire du jeu vidéo, Grand Theft Auto 3 est une épopée tentaculaire qui vous montrera que parfois, le crime peut payer et parfois il peut vous rendre la pareille. Disponible dès maintenant pour PlayStation2, Xbox, PC et Macintosh.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 2",
@@ -8485,20 +6759,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Racing",
-                    "Simulator",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Course",
-                    "Simulation",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Course",
+                "Simulation",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2lb8.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2lb8.jpg"
@@ -8517,36 +6783,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/arj2x.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person",
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Troisième personne",
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne",
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Action",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Grand Theft Auto"
             ],
@@ -8565,10 +6813,7 @@ export const mockData={
         },
         {
             "title": "Warcraft III: Reign of Chaos",
-            "description": {
-                "en": "Warcraft 3: Reign of Chaos is an RTS made by Blizzard Entertainment. Take control of either the Humans, the Orcs, the Night Elves or the Undead, all with different unit types and heroes with unique abilities.Play the story driven single player campaign, go online to play default- or custom maps against people around the world or create your own maps with the map creation tool.",
-                "fr": "Warcraft 3: Reign of Chaos est un RTS développé par Blizzard Entertainment. Incarnez les humains, les orcs, les elfes de la nuit ou les morts-vivants, tous dotés de différents types d'unités et de héros aux capacités uniques. Jouez à la campagne solo axée sur l'histoire, jouez en ligne sur des cartes par défaut ou personnalisées contre des joueurs du monde entier ou créez vos propres cartes avec l'outil de création de cartes."
-            },
+            "description": "Warcraft 3: Reign of Chaos est un RTS développé par Blizzard Entertainment. Incarnez les humains, les orcs, les elfes de la nuit ou les morts-vivants, tous dotés de différents types d'unités et de héros aux capacités uniques. Jouez à la campagne solo axée sur l'histoire, jouez en ligne sur des cartes par défaut ou personnalisées contre des joueurs du monde entier ou créez vos propres cartes avec l'outil de création de cartes.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Mac"
@@ -8583,16 +6828,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Real Time Strategy (RTS)",
-                    "Strategy"
-                ],
-                "fr": [
-                    "Stratégie en temps réel (RTS)",
-                    "Stratégie"
-                ]
-            },
+            "genres": [
+                "Stratégie en temps réel (RTS)",
+                "Stratégie"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1xuq.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1xuq.jpg"
@@ -8606,34 +6845,17 @@ export const mockData={
                 "Capcom"
             ],
             "artworks": [],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Fantasy",
-                    "Warfare"
-                ],
-                "fr": [
-                    "Fantaisie",
-                    "Guerre"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Fantaisie",
+                "Guerre"
+            ],
             "franchises": [
                 "Warcraft"
             ],
@@ -8649,10 +6871,7 @@ export const mockData={
         },
         {
             "title": "Half-Life 2: Episode Two",
-            "description": {
-                "en": "The second episodic sequel to one of the most influential first-person shooters of its time, Half-Life 2.",
-                "fr": "La deuxième suite épisodique de l'un des jeux de tir à la première personne les plus influents de son époque, Half-Life 2."
-            },
+            "description": "La deuxième suite épisodique de l'un des jeux de tir à la première personne les plus influents de son époque, Half-Life 2.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -8682,16 +6901,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Puzzle"
-                ],
-                "fr": [
-                    "Tir",
-                    "Puzzle"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Puzzle"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co2mw2.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co2mw2.jpg"
@@ -8710,32 +6923,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/armmu.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction"
+            ],
             "franchises": [
                 "Half-Life"
             ],
@@ -8753,10 +6950,7 @@ export const mockData={
         },
         {
             "title": "Dark Souls",
-            "description": {
-                "en": "Dark Souls is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in September 2011 as a spiritual sequel to Demon's Souls, it is set in a dark, medieval fantasy world. It is renowned for its challenging gameplay, intricate level design, and deep lore. Players control a customizable character known as the Chosen Undead, embarking on a perilous journey to uncover the secrets of the cursed land of Lordran.\n\nDark Souls is known for its punishing difficulty, requiring players to carefully manage combat, stamina, and resources while navigating hostile environments filled with dangerous enemies and formidable bosses. The game features a unique multiplayer component, allowing players to leave messages for others, summon allies for cooperative play, or invade other players' worlds for PvP combat.\n\nThe original release of Dark Souls received critical acclaim for its atmospheric world, innovative mechanics, and rewarding gameplay, solidifying its place as a seminal title in the action RPG genre.",
-                "fr": "Dark Souls est un jeu de rôle d'action développé par FromSoftware et édité par Bandai Namco Entertainment. Sorti en septembre 2011 en tant que suite spirituelle de Demon's Souls, il se déroule dans un monde sombre et fantastique médiéval. Il est réputé pour son gameplay stimulant, sa conception de niveaux complexe et son histoire profonde. Les joueurs contrôlent un personnage personnalisable connu sous le nom de Chosen Undead, qui se lance dans un voyage périlleux pour découvrir les secrets de la terre maudite de Lordran.\n\nDark Souls est connu pour sa difficulté punitive, obligeant les joueurs à gérer soigneusement le combat, l'endurance et les ressources tout en naviguant dans des environnements hostiles remplis d'ennemis dangereux et de boss redoutables. Le jeu propose un composant multijoueur unique, permettant aux joueurs de laisser des messages aux autres, d'invoquer des alliés pour un jeu coopératif ou d'envahir les mondes d'autres joueurs pour des combats PvP.\n\nLa version originale de Dark Souls a été acclamée par la critique pour son monde atmosphérique, ses mécanismes innovants et son gameplay gratifiant, consolidant sa place en tant que titre phare du genre action RPG."
-            },
+            "description": "Dark Souls est un jeu de rôle d'action développé par FromSoftware et édité par Bandai Namco Entertainment. Sorti en septembre 2011 en tant que suite spirituelle de Demon's Souls, il se déroule dans un monde sombre et fantastique médiéval. Il est réputé pour son gameplay stimulant, sa conception de niveaux complexe et son histoire profonde. Les joueurs contrôlent un personnage personnalisable connu sous le nom de Chosen Undead, qui se lance dans un voyage périlleux pour découvrir les secrets de la terre maudite de Lordran.\n\nDark Souls est connu pour sa difficulté punitive, obligeant les joueurs à gérer soigneusement le combat, l'endurance et les ressources tout en naviguant dans des environnements hostiles remplis d'ennemis dangereux et de boss redoutables. Le jeu propose un composant multijoueur unique, permettant aux joueurs de laisser des messages aux autres, d'invoquer des alliés pour un jeu coopératif ou d'envahir les mondes d'autres joueurs pour des combats PvP.\n\nLa version originale de Dark Souls a été acclamée par la critique pour son monde atmosphérique, ses mécanismes innovants et son gameplay gratifiant, consolidant sa place en tant que titre phare du genre action RPG.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -8776,16 +6970,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plha.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1x78.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1x78.jpg"
@@ -8822,36 +7010,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/phcno0duxhsmkeodq2k7.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [],
             "dlcs": [
                 "Dark Souls: Artorias of the Abyss"
@@ -8867,10 +7037,7 @@ export const mockData={
         },
         {
             "title": "Call of Duty: Modern Warfare 2",
-            "description": {
-                "en": "Call of Duty: Modern Warfare 2 is a first-person shooter video game developed by Infinity Ward and published by Activision for the Xbox 360 and PlayStation 3 video game consoles and the Microsoft Windows operating system. Officially announced on February 11, 2009, the game was released worldwide on November 10, 2009. It is the sixth installment of the Call of Duty series and the direct sequel to Call of Duty 4: Modern Warfare, continuing the same storyline, with Call of Duty: Modern Warfare 3 set to end the storyline.",
-                "fr": "Call of Duty: Modern Warfare 2 est un jeu vidéo de tir à la première personne développé par Infinity Ward et édité par Activision pour les consoles de jeux vidéo Xbox 360 et PlayStation 3 et le système d'exploitation Microsoft Windows. Annoncé officiellement le 11 février 2009, le jeu est sorti dans le monde entier le 10 novembre 2009. Il s'agit du sixième volet de la série Call of Duty et de la suite directe de Call of Duty 4: Modern Warfare, poursuivant le même scénario, Call of Duty: Modern Warfare 3 étant censé mettre un terme à l'histoire."
-            },
+            "description": "Call of Duty: Modern Warfare 2 est un jeu vidéo de tir à la première personne développé par Infinity Ward et édité par Activision pour les consoles de jeux vidéo Xbox 360 et PlayStation 3 et le système d'exploitation Microsoft Windows. Annoncé officiellement le 11 février 2009, le jeu est sorti dans le monde entier le 10 novembre 2009. Il s'agit du sixième volet de la série Call of Duty et de la suite directe de Call of Duty 4: Modern Warfare, poursuivant le même scénario, Call of Duty: Modern Warfare 3 étant censé mettre un terme à l'histoire.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -8895,14 +7062,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter"
-                ],
-                "fr": [
-                    "Tir"
-                ]
-            },
+            "genres": [
+                "Tir"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3cwt.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3cwt.jpg"
@@ -8919,40 +7081,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar7j6.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative",
-                    "Split screen"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif",
-                    "Écran partagé"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "First person"
-                ],
-                "fr": [
-                    "Première personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Warfare"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Guerre"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif",
+                "Écran partagé"
+            ],
+            "player_perspectives": [
+                "Première personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Guerre"
+            ],
             "franchises": [
                 "Call of Duty"
             ],
@@ -8974,10 +7116,7 @@ export const mockData={
         },
         {
             "title": "Uncharted 3: Drake's Deception",
-            "description": {
-                "en": "A search for the fabled \"Atlantis of the Sands\" propels fortune hunter Nathan Drake on a trek into the heart of the Arabian Desert. When the terrible secrets of this lost city are unearthed, Drake's quest descends into a desperate bid for survival that strains the limits of his endurance and forces him to confront his deepest fears.",
-                "fr": "À la recherche de la légendaire « Atlantide des Sables », Nathan Drake, un chasseur de trésors, se lance dans une expédition au cœur du désert d'Arabie. Lorsque les terribles secrets de cette cité perdue sont découverts, la quête de Drake se transforme en une tentative désespérée de survie qui met à rude épreuve les limites de son endurance et le force à affronter ses peurs les plus profondes."
-            },
+            "description": "À la recherche de la légendaire « Atlantide des Sables », Nathan Drake, un chasseur de trésors, se lance dans une expédition au cœur du désert d'Arabie. Lorsque les terribles secrets de cette cité perdue sont découverts, la quête de Drake se transforme en une tentative désespérée de survie qui met à rude épreuve les limites de son endurance et le force à affronter ses peurs les plus profondes.",
             "platforms": [
                 "PlayStation 3"
             ],
@@ -8987,18 +7126,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/tuyy1nrqodtmbqajp4jg.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Shooter",
-                    "Platform",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Tir",
-                    "Plateforme",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Tir",
+                "Plateforme",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1tp8.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1tp8.jpg"
@@ -9059,38 +7191,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/d0h3vkrftuoj8hoqljif.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Historical"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Historique"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Historique"
+            ],
             "franchises": [
                 "Uncharted"
             ],
@@ -9108,10 +7221,7 @@ export const mockData={
         },
         {
             "title": "Assassin's Creed III",
-            "description": {
-                "en": "The American Colonies, 1775. A brave young warrior fights to save his homeland. But what begins as a struggle over territory turns into an extraordinary journey that will transform him into a Master Assassin—and will forever change the destiny of a nation.\n\nYou are Connor, warrior son of a Native American mother and British father. As the colonies draw closer to revolution, you will dedicate your life to the freedom of your clan –becoming the spark that ignites the revolution into full blaze. Your crusade will take you through blood-soaked battlefields to crowded city streets, to perilous wilderness and beyond. You will not only witness history—you will make it.\nWelcome to an entirely new chapter in the Assassin’s Creed saga.",
-                "fr": "Les colonies américaines, 1775. Un jeune guerrier courageux se bat pour sauver sa patrie. Mais ce qui commence comme une lutte pour un territoire se transforme en un voyage extraordinaire qui le transformera en maître assassin et changera à jamais le destin d'une nation.\n\nVous êtes Connor, fils guerrier d'une mère amérindienne et d'un père britannique. Alors que les colonies se rapprochent de la révolution, vous consacrerez votre vie à la liberté de votre clan, devenant l'étincelle qui allume la révolution. Votre croisade vous mènera à travers des champs de bataille ensanglantés, des rues urbaines bondées, des régions sauvages et périlleuses et au-delà. Vous ne serez pas seulement témoin de l'histoire, vous la ferez.\nBienvenue dans un tout nouveau chapitre de la saga Assassin's Creed."
-            },
+            "description": "Les colonies américaines, 1775. Un jeune guerrier courageux se bat pour sauver sa patrie. Mais ce qui commence comme une lutte pour un territoire se transforme en un voyage extraordinaire qui le transformera en maître assassin et changera à jamais le destin d'une nation.\n\nVous êtes Connor, fils guerrier d'une mère amérindienne et d'un père britannique. Alors que les colonies se rapprochent de la révolution, vous consacrerez votre vie à la liberté de votre clan, devenant l'étincelle qui allume la révolution. Votre croisade vous mènera à travers des champs de bataille ensanglantés, des rues urbaines bondées, des régions sauvages et périlleuses et au-delà. Vous ne serez pas seulement témoin de l'histoire, vous la ferez.\nBienvenue dans un tout nouveau chapitre de la saga Assassin's Creed.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 3",
@@ -9136,14 +7246,9 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6n.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Adventure"
-                ],
-                "fr": [
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1xii.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1xii.jpg"
@@ -9204,44 +7309,22 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/dfkc92zatjxf7ageqdsv.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Historical",
-                    "Stealth",
-                    "Sandbox",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Historique",
-                    "Infiltration",
-                    "Bac à sable",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Historique",
+                "Infiltration",
+                "Bac à sable",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Assassin's Creed"
             ],
@@ -9266,10 +7349,7 @@ export const mockData={
         },
         {
             "title": "Stardew Valley",
-            "description": {
-                "en": "Stardew Valley is an open-ended country-life RPG! You’ve inherited your grandfather’s old farm plot in Stardew Valley. Armed with hand-me-down tools and a few coins, you set out to begin your new life. Can you learn to live off the land and turn these overgrown fields into a thriving home? It won’t be easy. Ever since Joja Corporation came to town, the old ways of life have all but disappeared. The community center, once the town’s most vibrant hub of activity, now lies in shambles. But the valley seems full of opportunity. With a little dedication, you might just be the one to restore Stardew Valley to greatness!",
-                "fr": "Stardew Valley est un RPG ouvert sur la vie à la campagne ! Vous avez hérité de l'ancienne ferme de votre grand-père à Stardew Valley. Armé d'outils de seconde main et de quelques pièces de monnaie, vous vous apprêtez à commencer votre nouvelle vie. Pourrez-vous apprendre à vivre de la terre et transformer ces champs envahis par la végétation en une maison prospère ? Ce ne sera pas facile. Depuis que la Joja Corporation est arrivée en ville, les anciens modes de vie ont presque disparu. Le centre communautaire, autrefois le centre d'activité le plus dynamique de la ville, est désormais en ruine. Mais la vallée semble pleine d'opportunités. Avec un peu de dévouement, vous pourriez bien être celui qui redonnera à Stardew Valley sa grandeur !"
-            },
+            "description": "Stardew Valley est un RPG ouvert sur la vie à la campagne ! Vous avez hérité de l'ancienne ferme de votre grand-père à Stardew Valley. Armé d'outils de seconde main et de quelques pièces de monnaie, vous vous apprêtez à commencer votre nouvelle vie. Pourrez-vous apprendre à vivre de la terre et transformer ces champs envahis par la végétation en une maison prospère ? Ce ne sera pas facile. Depuis que la Joja Corporation est arrivée en ville, les anciens modes de vie ont presque disparu. Le centre communautaire, autrefois le centre d'activité le plus dynamique de la ville, est désormais en ruine. Mais la vallée semble pleine d'opportunités. Avec un peu de dévouement, vous pourriez bien être celui qui redonnera à Stardew Valley sa grandeur !",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -9324,22 +7404,13 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Simulator",
-                    "Strategy",
-                    "Adventure",
-                    "Indie"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Simulation",
-                    "Stratégie",
-                    "Aventure",
-                    "Indépendant"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Simulation",
+                "Stratégie",
+                "Aventure",
+                "Indépendant"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/xrpmydnu9rpxvxfjkiu7.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/xrpmydnu9rpxvxfjkiu7.jpg"
@@ -9357,40 +7428,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5l8.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Fantasy",
-                    "Business",
-                    "Sandbox",
-                    "Romance"
-                ],
-                "fr": [
-                    "Fantaisie",
-                    "Commerce",
-                    "Bac à sable",
-                    "Romance"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Fantaisie",
+                "Commerce",
+                "Bac à sable",
+                "Romance"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -9408,10 +7459,7 @@ export const mockData={
         },
         {
             "title": "Diablo II",
-            "description": {
-                "en": "Like its predecessor, Diablo II is an action role-playing game with dark fantasy and horror themes. The player controls a new hero attempting to stop the destruction unleashed by Diablo's return. The game's 4 acts feature a variety of locations and settings to explore and battle in, as well as an increased cast of characters to play as and interact with. Diablo II had become one of the most popular online games of all time. Major factors that contributed to Diablo II's success include what fans found to be addictive hack-and-slash gameplay and free access to Battle.net.",
-                "fr": "Comme son prédécesseur, Diablo II est un jeu de rôle d'action aux thèmes de dark fantasy et d'horreur. Le joueur contrôle un nouveau héros qui tente d'arrêter la destruction déclenchée par le retour de Diablo. Les 4 actes du jeu proposent une variété de lieux et de décors à explorer et à combattre, ainsi qu'un plus grand nombre de personnages avec lesquels jouer et interagir. Diablo II est devenu l'un des jeux en ligne les plus populaires de tous les temps. Les principaux facteurs qui ont contribué au succès de Diablo II incluent ce que les fans ont trouvé être un gameplay hack-and-slash addictif et un accès gratuit à Battle.net."
-            },
+            "description": "Comme son prédécesseur, Diablo II est un jeu de rôle d'action aux thèmes de dark fantasy et d'horreur. Le joueur contrôle un nouveau héros qui tente d'arrêter la destruction déclenchée par le retour de Diablo. Les 4 actes du jeu proposent une variété de lieux et de décors à explorer et à combattre, ainsi qu'un plus grand nombre de personnages avec lesquels jouer et interagir. Diablo II est devenu l'un des jeux en ligne les plus populaires de tous les temps. Les principaux facteurs qui ont contribué au succès de Diablo II incluent ce que les fans ont trouvé être un gameplay hack-and-slash addictif et un accès gratuit à Battle.net.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Mac"
@@ -9426,16 +7474,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Hack and slash/Beat 'em up"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Hack and slash / Beat them up"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Hack and slash / Beat them up"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co3gfq.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co3gfq.jpg"
@@ -9468,36 +7510,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar1vt2.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Bird view / Isometric"
-                ],
-                "fr": [
-                    "Vue aérienne / Isométrique"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Vue aérienne / Isométrique"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "Diablo"
             ],
@@ -9514,10 +7538,7 @@ export const mockData={
         },
         {
             "title": "Batman: Arkham Knight",
-            "description": {
-                "en": "Batman: Arkham Knight brings the award-winning Arkham trilogy from Rocksteady Studios to its epic conclusion. Developed exclusively for New-Gen platforms, Batman: Arkham Knight introduces Rocksteady's uniquely designed version of the Batmobile. The highly anticipated addition of this legendary vehicle, combined with the acclaimed gameplay of the Arkham series, offers gamers the ultimate and complete Batman experience as they tear through the streets and soar across the skyline of the entirety of Gotham City. In this explosive finale, Batman faces the ultimate threat against the city that he is sworn to protect, as Scarecrow returns to unite the super criminals of Gotham and destroy the Batman forever.",
-                "fr": "Batman: Arkham Knight conclut la trilogie primée Arkham de Rocksteady Studios. Développé exclusivement pour les plateformes de nouvelle génération, Batman: Arkham Knight présente la version unique de la Batmobile de Rocksteady. L'ajout très attendu de ce véhicule légendaire, combiné au gameplay acclamé de la série Arkham, offre aux joueurs l'expérience ultime et complète de Batman alors qu'ils parcourent les rues et survolent l'horizon de Gotham City. Dans cette finale explosive, Batman fait face à la menace ultime contre la ville qu'il a juré de protéger, alors que l'Épouvantail revient pour unir les super criminels de Gotham et détruire Batman pour toujours."
-            },
+            "description": "Batman: Arkham Knight conclut la trilogie primée Arkham de Rocksteady Studios. Développé exclusivement pour les plateformes de nouvelle génération, Batman: Arkham Knight présente la version unique de la Batmobile de Rocksteady. L'ajout très attendu de ce véhicule légendaire, combiné au gameplay acclamé de la série Arkham, offre aux joueurs l'expérience ultime et complète de Batman alors qu'ils parcourent les rues et survolent l'horizon de Gotham City. Dans cette finale explosive, Batman fait face à la menace ultime contre la ville qu'il a juré de protéger, alors que l'Épouvantail revient pour unir les super criminels de Gotham et détruire Batman pour toujours.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -9542,16 +7563,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1nh1.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1nh1.jpg"
@@ -9596,36 +7611,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5n3.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Thriller",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Thriller",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Thriller",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Batman",
                 "DC Comics"
@@ -9661,10 +7658,7 @@ export const mockData={
         },
         {
             "title": "Ori and the Blind Forest",
-            "description": {
-                "en": "The forest of Nibel is dying. After a powerful storm sets a series of devastating events in motion, an unlikely hero must journey to find his courage and confront a dark nemesis to save his home. Ori and the Blind Forest tells the tale of a young orphan destined for heroics, through a visually stunning action-platformer crafted by Moon Studios for Xbox One and PC. Featuring hand-painted artwork, meticulously animated character performance, and a fully orchestrated score, Ori and the Blind Forest explores a deeply emotional story about love and sacrifice, and the hope that exists in us all.",
-                "fr": "La forêt de Nibel est en train de mourir. Après qu'une puissante tempête a déclenché une série d'événements dévastateurs, un héros improbable doit partir à la recherche de son courage et affronter un ennemi juré pour sauver sa maison. Ori and the Blind Forest raconte l'histoire d'un jeune orphelin destiné à l'héroïsme, à travers un jeu de plateforme et d'action visuellement époustouflant conçu par Moon Studios pour Xbox One et PC. Avec des illustrations peintes à la main, des performances de personnages méticuleusement animées et une bande originale entièrement orchestrée, Ori and the Blind Forest explore une histoire profondément émouvante sur l'amour et le sacrifice, et l'espoir qui existe en chacun de nous."
-            },
+            "description": "La forêt de Nibel est en train de mourir. Après qu'une puissante tempête a déclenché une série d'événements dévastateurs, un héros improbable doit partir à la recherche de son courage et affronter un ennemi juré pour sauver sa maison. Ori and the Blind Forest raconte l'histoire d'un jeune orphelin destiné à l'héroïsme, à travers un jeu de plateforme et d'action visuellement époustouflant conçu par Moon Studios pour Xbox One et PC. Avec des illustrations peintes à la main, des performances de personnages méticuleusement animées et une bande originale entièrement orchestrée, Ori and the Blind Forest explore une histoire profondément émouvante sur l'amour et le sacrifice, et l'espoir qui existe en chacun de nous.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Xbox One",
@@ -9684,18 +7678,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Platform",
-                    "Puzzle",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Plateforme",
-                    "Puzzle",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Plateforme",
+                "Puzzle",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1y41.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1y41.jpg"
@@ -9712,34 +7699,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/argmx.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Side view"
-                ],
-                "fr": [
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Thriller"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Thriller"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Thriller"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
@@ -9755,10 +7725,7 @@ export const mockData={
         },
         {
             "title": "NieR: Automata",
-            "description": {
-                "en": "NieR: Automata tells the story of androids 2B, 9S and A2 and their battle to reclaim the machine-driven dystopia overrun by powerful machines.",
-                "fr": "NieR: Automata raconte l'histoire des androïdes 2B, 9S et A2 et leur bataille pour reconquérir la dystopie contrôlée par des machines puissantes."
-            },
+            "description": "NieR: Automata raconte l'histoire des androïdes 2B, 9S et A2 et leur bataille pour reconquérir la dystopie contrôlée par des machines puissantes.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4"
@@ -9773,16 +7740,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl6f.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Hack and slash/Beat 'em up"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Hack and slash / Beat them up"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Hack and slash / Beat them up"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co5pcj.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co5pcj.jpg"
@@ -9816,40 +7777,20 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar5l1.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person",
-                    "Side view"
-                ],
-                "fr": [
-                    "Troisième personne",
-                    "Vue latérale"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Science fiction",
-                    "Drama",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Science-fiction",
-                    "Drame",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne",
+                "Vue latérale"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Science-fiction",
+                "Drame",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Drakengard"
             ],
@@ -9876,10 +7817,7 @@ export const mockData={
         },
         {
             "title": "Star Wars: Knights of the Old Republic",
-            "description": {
-                "en": "Choose Your Path! Set 4,000 years before the Galactic Empire, you are the last hope for the Jedi Order and the Republic - can you master the ways of the Force to become their savior? Or will you fall to the dark side and achieve ultimate power? Hero, villain, peacekeeper, or chaos-bringer... you and your party will determine the fate of the galaxy!\n\nStar Wars: Knights of the Old Republic is a role-playing video game. Players will be able to create their own characters and be able to choose what gender, appearance, class, skills, attributes, and feats they have throughout the game - no two characters will be the same!",
-                "fr": "Choisissez votre chemin ! 4 000 ans avant l'Empire Galactique, vous êtes le dernier espoir de l'Ordre Jedi et de la République. Parviendrez-vous à maîtriser les voies de la Force pour devenir leur sauveur ? Ou tomberez-vous du côté obscur et atteindrez-vous le pouvoir ultime ? Héros, méchant, gardien de la paix ou semeur de chaos... vous et votre groupe déterminerez le destin de la galaxie !\n\nStar Wars: Knights of the Old Republic est un jeu vidéo de rôle. Les joueurs pourront créer leurs propres personnages et choisir leur sexe, leur apparence, leur classe, leurs compétences, leurs attributs et leurs prouesses tout au long du jeu. Aucun personnage ne sera identique !"
-            },
+            "description": "Choisissez votre chemin ! 4 000 ans avant l'Empire Galactique, vous êtes le dernier espoir de l'Ordre Jedi et de la République. Parviendrez-vous à maîtriser les voies de la Force pour devenir leur sauveur ? Ou tomberez-vous du côté obscur et atteindrez-vous le pouvoir ultime ? Héros, méchant, gardien de la paix ou semeur de chaos... vous et votre groupe déterminerez le destin de la galaxie !\n\nStar Wars: Knights of the Old Republic est un jeu vidéo de rôle. Les joueurs pourront créer leurs propres personnages et choisir leur sexe, leur apparence, leur classe, leurs compétences, leurs attributs et leurs prouesses tout au long du jeu. Aucun personnage ne sera identique !",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "Xbox",
@@ -9914,16 +7852,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plgu.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1tmz.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1tmz.jpg"
@@ -9946,36 +7878,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar14jn.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Science fiction",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Science-fiction",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Science-fiction",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "Star Wars"
             ],
@@ -9999,10 +7913,7 @@ export const mockData={
         },
         {
             "title": "Elden Ring",
-            "description": {
-                "en": "Elden Ring is an action RPG developed by FromSoftware and published by Bandai Namco Entertainment, released in February 2022. Directed by Hidetaka Miyazaki, with world-building contributions from novelist George R. R. Martin, the game features an expansive open world called the Lands Between. Players assume the role of a customisable character known as the Tarnished, who must explore this world, battle formidable enemies, and seek to restore the Elden Ring to become the Elden Lord.\n\nThe game builds on the challenging gameplay mechanics familiar from the Dark Souls series but introduces a more open-ended structure with vast exploration, dynamic weather, and a day-night cycle. It offers deep lore, complex characters, and an interconnected world filled with secrets, dungeons, and powerful bosses.",
-                "fr": "Elden Ring est un RPG d'action développé par FromSoftware et publié par Bandai Namco Entertainment, sorti en février 2022. Réalisé par Hidetaka Miyazaki, avec des contributions à la construction du monde du romancier George R. R. Martin, le jeu propose un vaste monde ouvert appelé les Terres Entre les Deux. Les joueurs assument le rôle d'un personnage personnalisable connu sous le nom de Tarnished, qui doit explorer ce monde, combattre des ennemis redoutables et chercher à restaurer l'Elden Ring pour devenir le Seigneur Elden.\n\nLe jeu s'appuie sur les mécanismes de jeu stimulants familiers de la série Dark Souls, mais introduit une structure plus ouverte avec une vaste exploration, une météo dynamique et un cycle jour-nuit. Il offre une histoire profonde, des personnages complexes et un monde interconnecté rempli de secrets, de donjons et de boss puissants."
-            },
+            "description": "Elden Ring est un RPG d'action développé par FromSoftware et publié par Bandai Namco Entertainment, sorti en février 2022. Réalisé par Hidetaka Miyazaki, avec des contributions à la construction du monde du romancier George R. R. Martin, le jeu propose un vaste monde ouvert appelé les Terres Entre les Deux. Les joueurs assument le rôle d'un personnage personnalisable connu sous le nom de Tarnished, qui doit explorer ce monde, combattre des ennemis redoutables et chercher à restaurer l'Elden Ring pour devenir le Seigneur Elden.\n\nLe jeu s'appuie sur les mécanismes de jeu stimulants familiers de la série Dark Souls, mais introduit une structure plus ouverte avec une vaste exploration, une météo dynamique et un cycle jour-nuit. Il offre une histoire profonde, des personnages complexes et un monde interconnecté rempli de secrets, de donjons et de boss puissants.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 4",
@@ -10032,16 +7943,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plfl.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co4jni.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co4jni.jpg"
@@ -10059,38 +7964,19 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/ar1481.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player",
-                    "Multiplayer",
-                    "Co-operative"
-                ],
-                "fr": [
-                    "Solo",
-                    "Multijoueur",
-                    "Coopératif"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo",
+                "Multijoueur",
+                "Coopératif"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [],
@@ -10110,10 +7996,7 @@ export const mockData={
         },
         {
             "title": "The Witcher 2: Assassins of Kings",
-            "description": {
-                "en": "This third-person dark fantasy Western RPG and sequel to The Witcher (2007), featuring multiple endings and branching narrative paths, follows the travels of Geralt of Rivia, witcher, who, after being falsely accused of regicide, sets out to clear his name and find the real killer, in a time of political turmoil and the brink of war between the imperialistic Nilfgaardian Empire and the Four Kingdoms.",
-                "fr": "Ce RPG western de dark fantasy à la troisième personne et suite de The Witcher (2007), comportant plusieurs fins et des chemins narratifs ramifiés, suit les voyages de Geralt de Rivia, sorceleur, qui, après avoir été faussement accusé de régicide, entreprend de laver son nom et de trouver le véritable tueur, à une époque de troubles politiques et au bord de la guerre entre l'Empire impérialiste Nilfgaardien et les Quatre Royaumes."
-            },
+            "description": "Ce RPG western de dark fantasy à la troisième personne et suite de The Witcher (2007), comportant plusieurs fins et des chemins narratifs ramifiés, suit les voyages de Geralt de Rivia, sorceleur, qui, après avoir été faussement accusé de régicide, entreprend de laver son nom et de trouver le véritable tueur, à une époque de troubles politiques et au bord de la guerre entre l'Empire impérialiste Nilfgaardien et les Quatre Royaumes.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -10138,16 +8021,10 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/plo3.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1wy4.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1wy4.jpg"
@@ -10213,32 +8090,16 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/tbhaezpedj4scvamrwrl.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie"
+            ],
             "franchises": [
                 "The Witcher"
             ],
@@ -10260,10 +8121,7 @@ export const mockData={
         },
         {
             "title": "Middle-earth: Shadow of Mordor",
-            "description": {
-                "en": "Middle-earth: Shadow of Mordor is a open world third-person action role-playing video game developed by Monolith Productions and published by Warner Bros. Interactive Entertainment, which takes place in the world of J.R.R. Tolkien's Legendarium.\n\nThe game takes place in the 60-year gap between the events of Tolkien's The Hobbit and The Lord of The Rings. It is a story of revenge, slaughter, and mystery set entirely in Mordor, the Land of Shadows. At its center is Talion, an ordinary man who loses everything, including his mortal life.\n\nThe game is set in a fully open world, and features various role-playing game elements such as experience points and skills. There are various ways the player can complete their main objective. Aside from the main storyline, there are various side quests and random events the player can complete within Mordor.\n\nThe melee system is inspired by that of the Batman Arkham series. Getting into a good fighting rhythm, using both regular attacks and counter-attacks will improve the player's combo multiplier.\n\nA unique feature of Middle-earth: Shadow of Mordor is the Nemesis system. Every enemy in the game has their own name, rank, and memory. These enemies will continue to do their own jobs and tasks even when they're off screen. If the player does not kill an enemy in an encounter, this enemy will remember the player and change their tactics and conversations based on the encounter.",
-                "fr": "La Terre du Milieu : L'Ombre du Mordor est un jeu vidéo de rôle d'action à la troisième personne en monde ouvert développé par Monolith Productions et publié par Warner Bros. Interactive Entertainment, qui se déroule dans le monde du Légendaire de J.R.R. Tolkien.\n\nLe jeu se déroule dans l'intervalle de 60 ans entre les événements du Hobbit et du Seigneur des Anneaux de Tolkien. C'est une histoire de vengeance, de massacre et de mystère qui se déroule entièrement à Mordor, le Pays des Ombres. Au centre se trouve Talion, un homme ordinaire qui perd tout, y compris sa vie mortelle.\n\nLe jeu se déroule dans un monde entièrement ouvert et propose divers éléments de jeu de rôle tels que des points d'expérience et des compétences. Le joueur peut accomplir son objectif principal de différentes manières. Outre l'histoire principale, il existe diverses quêtes secondaires et événements aléatoires que le joueur peut accomplir dans le Mordor.\n\nLe système de mêlée est inspiré de celui de la série Batman Arkham. Adopter un bon rythme de combat, en utilisant à la fois des attaques régulières et des contre-attaques, améliorera le multiplicateur de combo du joueur.\n\nUne caractéristique unique de La Terre du Milieu : L'Ombre du Mordor est le système Nemesis. Chaque ennemi du jeu a son propre nom, son propre rang et sa propre mémoire. Ces ennemis continueront à faire leur propre travail et leurs propres tâches même lorsqu'ils sont hors écran. Si le joueur ne tue pas un ennemi lors d'une rencontre, cet ennemi se souviendra du joueur et modifiera ses tactiques et ses conversations en fonction de la rencontre."
-            },
+            "description": "La Terre du Milieu : L'Ombre du Mordor est un jeu vidéo de rôle d'action à la troisième personne en monde ouvert développé par Monolith Productions et publié par Warner Bros. Interactive Entertainment, qui se déroule dans le monde du Légendaire de J.R.R. Tolkien.\n\nLe jeu se déroule dans l'intervalle de 60 ans entre les événements du Hobbit et du Seigneur des Anneaux de Tolkien. C'est une histoire de vengeance, de massacre et de mystère qui se déroule entièrement à Mordor, le Pays des Ombres. Au centre se trouve Talion, un homme ordinaire qui perd tout, y compris sa vie mortelle.\n\nLe jeu se déroule dans un monde entièrement ouvert et propose divers éléments de jeu de rôle tels que des points d'expérience et des compétences. Le joueur peut accomplir son objectif principal de différentes manières. Outre l'histoire principale, il existe diverses quêtes secondaires et événements aléatoires que le joueur peut accomplir dans le Mordor.\n\nLe système de mêlée est inspiré de celui de la série Batman Arkham. Adopter un bon rythme de combat, en utilisant à la fois des attaques régulières et des contre-attaques, améliorera le multiplicateur de combo du joueur.\n\nUne caractéristique unique de La Terre du Milieu : L'Ombre du Mordor est le système Nemesis. Chaque ennemi du jeu a son propre nom, son propre rang et sa propre mémoire. Ces ennemis continueront à faire leur propre travail et leurs propres tâches même lorsqu'ils sont hors écran. Si le joueur ne tue pas un ennemi lors d'une rencontre, cet ennemi se souviendra du joueur et modifiera ses tactiques et ses conversations en fonction de la rencontre.",
             "platforms": [
                 "Linux",
                 "PC (Microsoft Windows)",
@@ -10303,18 +8161,11 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Role-playing (RPG)",
-                    "Hack and slash/Beat 'em up",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Jeu de rôle (RPG)",
-                    "Hack and slash / Beat them up",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Jeu de rôle (RPG)",
+                "Hack and slash / Beat them up",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co20pd.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co20pd.jpg"
@@ -10347,36 +8198,18 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/y8i47reupimkau8gmtfe.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Fantasy",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Fantaisie",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Fantaisie",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [
                 "The Lord of the Rings"
             ],
@@ -10402,10 +8235,7 @@ export const mockData={
         },
         {
             "title": "Mafia",
-            "description": {
-                "en": "Mafia is a 3D action crime epic set in the seedy underworld of the 1930's. Rise from the lowly but well-dressed Footsoldier, to an envied and feared Made Man in an era of mob hits, car chases, and bootlegging. Earn a reputation as a tough enforcer, daring getaway driver, and deadly hitman in your quest for respect and power within the Salieri Family.",
-                "fr": "Mafia est un film d'action et de crime en 3D qui se déroule dans le milieu sordide des années 1930. Passez du statut de simple fantassin bien habillé à celui d'homme de main envié et craint à une époque de coups montés, de poursuites en voiture et de contrebande. Gagnez une réputation de bourreau de travail, de conducteur audacieux et de tueur à gages mortel dans votre quête de respect et de pouvoir au sein de la famille Salieri."
-            },
+            "description": "Mafia est un film d'action et de crime en 3D qui se déroule dans le milieu sordide des années 1930. Passez du statut de simple fantassin bien habillé à celui d'homme de main envié et craint à une époque de coups montés, de poursuites en voiture et de contrebande. Gagnez une réputation de bourreau de travail, de conducteur audacieux et de tueur à gages mortel dans votre quête de respect et de pouvoir au sein de la famille Salieri.",
             "platforms": [
                 "PC (Microsoft Windows)",
                 "PlayStation 2",
@@ -10425,20 +8255,12 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/pl7e.jpg"
                 }
             ],
-            "genres": {
-                "en": [
-                    "Fighting",
-                    "Shooter",
-                    "Racing",
-                    "Adventure"
-                ],
-                "fr": [
-                    "Combat",
-                    "Tir",
-                    "Course",
-                    "Aventure"
-                ]
-            },
+            "genres": [
+                "Combat",
+                "Tir",
+                "Course",
+                "Aventure"
+            ],
             "cover": {
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/co1qrt.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/co1qrt.jpg"
@@ -10456,34 +8278,17 @@ export const mockData={
                     "original": "//images.igdb.com/igdb/image/upload/t_original/armyx.jpg"
                 }
             ],
-            "game_modes": {
-                "en": [
-                    "Single player"
-                ],
-                "fr": [
-                    "Solo"
-                ]
-            },
-            "player_perspectives": {
-                "en": [
-                    "Third person"
-                ],
-                "fr": [
-                    "Troisième personne"
-                ]
-            },
-            "themes": {
-                "en": [
-                    "Action",
-                    "Stealth",
-                    "Open world"
-                ],
-                "fr": [
-                    "Action",
-                    "Infiltration",
-                    "Monde ouvert"
-                ]
-            },
+            "game_modes": [
+                "Solo"
+            ],
+            "player_perspectives": [
+                "Troisième personne"
+            ],
+            "themes": [
+                "Action",
+                "Infiltration",
+                "Monde ouvert"
+            ],
             "franchises": [],
             "dlcs": [],
             "game_engines": [
