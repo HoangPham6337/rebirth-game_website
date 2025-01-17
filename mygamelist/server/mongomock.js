@@ -157,7 +157,7 @@ const mongomock={
             return reject(new TypeError(`l'attribut user doit être de type objet !!!`));
         }
 
-        return resolve(`L'utilisateur a bien été ajouté.`);
+        return resolve(`The user has been added.`);
 
       } catch(e){
           return reject(new Error(`Problème rencontré lors de l'ajout d'un utilisateur à la bd: ${e.message}`));
@@ -175,7 +175,7 @@ const mongomock={
 
               if (!game) return reject (new Error("The game has not been found."));
               user["game_list"].push(game);
-              resolve(`The game has been added to the user's list: ${user_id}`);
+              resolve(`The game has been added to the user's list.`);
 
             } else {
               return reject(new Error("The user has not been found."));
@@ -331,27 +331,42 @@ const mongomock={
       return true;
   },
 
-  deleteCommentLike: (user_id,game_id,comment_id) =>{
-      if(this.hasLikedComment(user_id,comment_id,game_id)){
-          const comment= this.findComment(comment_id,game_id);
-          comment["likes"]=comment["likes"].filter((like)=> like["user_id"] !== user_id);
-      }
-  },
+  deleteCommentLike: (user_id, game_id, comment_id) => {
+    return new Promise((resolve, reject) => {
+        // Check if the user has liked the comment
+        const hasLiked = this.hasLikedComment(user_id, comment_id, game_id);
+        if (!hasLiked) {
+            return reject(new Error("Comment not liked by this user."));
+        }
 
-  deleteResponseLike:(user_id, game_id, comment_id, response_id) =>{
-      if(this.hasLikedResponse(user_id,game_id,comment_id,response_id)){
-          const comment=this.findComment(comment_id,game_id);
-          if(!comment) return false;
+        // Find the comment in the specified game
+        const comment = this.findComment(comment_id, game_id);
+        if (!comment) {
+            return reject(new Error("Comment not found in the specified game."));
+        }
 
-          const response=comment["responses"].find((response)=> response["response_id"] === response_id);
-          if(!response) return false;
+        // Remove the like from the comment's likes array
+        comment.likes = comment.likes.filter((like) => like.user_id !== user_id);
 
-          response["likes"]=response["likes"].filter((like)=> like["user_id"] !== user_id);
-          return true;
+        // Resolve the promise with a success message
+        resolve("Comment like removed successfully.");
+    });
+},
+
+  // deleteResponseLike:(user_id, game_id, comment_id, response_id) =>{
+  //     if(this.hasLikedResponse(user_id,game_id,comment_id,response_id)){
+  //         const comment=this.findComment(comment_id,game_id);
+  //         if(!comment) return false;
+
+  //         const response=comment["responses"].find((response)=> response["response_id"] === response_id);
+  //         if(!response) return false;
+
+  //         response["likes"]=response["likes"].filter((like)=> like["user_id"] !== user_id);
+  //         return true;
 
           
-      }
-  },
+  //     }
+  // }
 
   findUser: (user_info) => {
     return new Promise((resolve, reject) => {
@@ -468,6 +483,77 @@ const mongomock={
         return reject(e);
       }
     })
+  },
+
+  addToken : (type, token) => {
+    return new Promise((resolve, reject) => {
+      // Ensure required arguments are provided
+      if (!type || !token) {
+        return reject(new Error('Arguments missing. Both "type" and "token" are required.'));
+      }
+  
+      // Validate "type" as a string and check allowed values
+      if (typeof type !== 'string') {
+        return reject(new Error('The "type" argument must be a string.'));
+      }
+      const validTypes = ['access', 'refresh'];
+      if (!validTypes.includes(type)) {
+        return reject(new Error(`Invalid "type" value. Allowed values are: ${validTypes.join(', ')}.`));
+      }
+  
+      // Schema definition for token validation
+      const schema = {
+        token: 'string', // Token must be a string
+        userId: 'number', // Simulates an ObjectId (string in this case)
+        createdAt: 'object', // Must be a Date object
+        expiredAt: 'object', // Must be a Date object
+        isRevoked: 'boolean', // Must be a boolean
+        revokedAt: 'object', // Must be a Date object or null
+        ipAddress: 'string', // IP address must be a string
+        deviceInfo: 'object', // Device information must be a string
+      };
+  
+      // Validate each property of the token against the schema
+      for (const [key, expectedType] of Object.entries(schema)) {
+        const value = token[key];
+  
+        // Check if the property is defined
+        if (value === undefined) {
+          return reject(new Error(`Missing property "${key}" in token.`));
+        }
+  
+        // Special handling for null values (e.g., revokedAt can be null)
+        if (value === null && key === 'revokedAt') continue;
+  
+        // Validate the type of each property
+        if (typeof value !== expectedType) {
+          return reject(
+            new Error(`Invalid type for property "${key}". Expected: ${expectedType}, but got: ${typeof value}.`)
+          );
+        }
+  
+        // Additional checks for Date objects
+        if (expectedType === 'object' && key.includes('At') && !(value instanceof Date)) {
+          return reject(new Error(`Invalid type for "${key}". Expected a Date object.`));
+        }
+      }
+  
+      // If all validations pass, add the token to the mock data
+      mockData.tokens.push({
+        token: token.token,
+        type,
+        userId: token.userId,
+        createdAt: token.createdAt,
+        expiredAt: token.expiredAt,
+        isRevoked: token.isRevoked,
+        revokedAt: token.revokedAt,
+        ipAddress: token.ipAddress,
+        deviceInfo: token.deviceInfo,
+      });
+  
+      // Resolve the promise to confirm successful addition
+      resolve('Token added successfully.');
+    });
   }
 }
 

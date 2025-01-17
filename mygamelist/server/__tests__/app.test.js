@@ -145,7 +145,7 @@ describe('/search_game.',()=>{
 
         // Asserts
         expect(response.status).toBe(200); // Vérifie que la réponse a un statut 200
-        expect(response.body).toEqual(expected_response);
+        expect(response.body.data).toEqual(expected_response);
     })
 
     test("should throw exception if no query is specified", async ()=>{
@@ -174,7 +174,7 @@ describe('/search_game.',()=>{
 
         // Asserts
         expect(response.status).toBe(200);
-        expect(response.body).toEqual(expected_response);
+        expect(response.body.data).toEqual(expected_response);
 
     });
 
@@ -189,13 +189,14 @@ describe('/add_user',()=>{
         const attempt_user_email = "overwatchfinito@gmail.com";
         const attempt_user_username = "username8482";
         const attempt_user_pass = "Celineceline667*";
+        const expected_response = 'The user has been added.';
 
         // Act
         const response = await request(app).post('/add_user').send({user_email:attempt_user_email, user_pass:attempt_user_pass, user_username:attempt_user_username}); 
 
         // Asserts
         expect(response.status).toBe(200);
-        expect(response.body).toEqual("L'utilisateur a bien été ajouté.");
+        expect(response.body.data).toEqual(expected_response);
 
     });
 
@@ -276,7 +277,7 @@ describe('/login_process',()=>{
       const attempt_user_email="tequiero@gmail.com";
       const attempt_user_pass="toutpourquitterlequartier";
 
-      const expected_response = "Les données saisies n'ont pas permis de vous authentifier.";
+      const expected_response = "The data entered did not allow you to be authenticated.";
 
       // Act
       const response = await request(app).post('/login_process').send({user_email:attempt_user_email, user_pass:attempt_user_pass}); 
@@ -292,7 +293,7 @@ describe('/login_process',()=>{
         const attempt_user_email="tequiero@gmail.com";
     
 
-        const expected_response = `Aucun mot de passe n'a été spécifié.`;
+        const expected_response = `No password has been specified.`;
 
         // Act
         const response = await request(app).post('/login_process').send({user_email:attempt_user_email}); 
@@ -517,7 +518,7 @@ describe('Authorization dependent routes tests', () => {
     
             // Asserts
             expect(response.status).toBe(200);
-            expect(response.body.gameList).toEqual(expected_response);
+            expect(response.body.data).toEqual(expected_response);
     
         });
 
@@ -545,7 +546,7 @@ describe('Authorization dependent routes tests', () => {
     
           // Asserts
           expect(response.status).toBe(200); 
-          expect(response.body.gameList).toEqual(expected_response);
+          expect(response.body.data).toEqual(expected_response);
     
         });
     
@@ -554,7 +555,7 @@ describe('Authorization dependent routes tests', () => {
           // Arrange
           const attempt_user_id = 5411111;
     
-          const expected_response = `L'utilisateur d'id (${attempt_user_id}) n'a pas été trouvé.`;
+          const expected_response = `Your request could not be processed, please check again.`;
     
           // Act
           const response = await request(app).get(`/gamelist/${attempt_user_id}`).set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`);
@@ -576,8 +577,8 @@ describe('Authorization dependent routes tests', () => {
     
             // Asserts
             expect(response.status).toBe(200);
-            expect(response.body.gameList).toEqual(expected_response);
-            expect(response.body.gameList).not.toEqual(visitor_user_gamelist);
+            expect(response.body.data).toEqual(expected_response);
+            expect(response.body.data).not.toEqual(visitor_user_gamelist);
     
         });
     });
@@ -588,14 +589,14 @@ describe('Authorization dependent routes tests', () => {
             const attempt_user_id=3316;
             const attempt_game_id=2;
     
-            const expected_response= `The game has been added to the user's list: ${attempt_user_id}`;
+            const expected_response= `The game has been added to the user's list.`;
             
             // Act
             const response = await request(app).post('/add_game_to_list').send({user_id:attempt_user_id, game_id:attempt_game_id}).set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`); 
     
             // Asserts
             expect(response.status).toBe(200);
-            expect(response.body).toEqual(expected_response);
+            expect(response.body.data).toEqual(expected_response);
         });
 
         test('should not add a game to a user list, if the game does not exist .', async() =>{
@@ -628,7 +629,7 @@ describe('Authorization dependent routes tests', () => {
     
             // Asserts
             expect(response.status).toBe(200);
-            expect(response.body.response).toEqual(expected_response);
+            expect(response.body.data).toEqual(expected_response);
         });
 
         test("should not increase by one the user's comment, if it does not exist.", async() =>{
@@ -636,7 +637,7 @@ describe('Authorization dependent routes tests', () => {
             const attempt_game_id=1;
             const attempt_comment_id=4546768;
     
-            const expected_response = `The comment ${attempt_comment_id} was not found.`;
+            const expected_response = `Comment not found or does not belong to the specified game.`;
     
             // Act
             const response = await request(app).post('/like_comment').send({game_id:attempt_game_id, comment_id:attempt_comment_id}).set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`); 
@@ -760,7 +761,7 @@ describe('Authorization dependent routes tests', () => {
             csrf_token:"Ab1545cz*zeA78984fd"
         };
     
-        const expected_response =`The user ${attempt_user_id} does not exist.`;
+        const expected_response =`User not found.`;
     
         // Act
         accessToken = jwt.sign(payload, process.env.ACCES_JWT_SECRET, { expiresIn: '15m',  algorithm: 'HS256'});  // Génère un JWT signé
@@ -768,7 +769,7 @@ describe('Authorization dependent routes tests', () => {
         const response = await request(app).post('/add_comment').send({comment_content:attempt_user_comment, game_id:attempt_game_id}).set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`); 
     
         // Asserts
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(404);
         expect(response.body.message).toEqual(expected_response);
     
       });
@@ -823,7 +824,7 @@ describe('Authorization dependent routes tests', () => {
     
             // Asserts
             expect(response.status).toBe(200);
-            expect(response.body).toEqual(expected_response);
+            expect(response.body.data).toEqual(expected_response);
         });
     
     
@@ -832,7 +833,7 @@ describe('Authorization dependent routes tests', () => {
         const attempt_user_comment_id = 1;
         const attempt_game_id = 999999;
     
-        const expected_response =`Resource not found`;
+        const expected_response =`Resource not found.`;
         const payload = {
             user_id: 974575555,
             user_email: "3316@gmail.com",
@@ -855,7 +856,7 @@ describe('Authorization dependent routes tests', () => {
         const attempt_user_comment_id = 999;
         const attempt_game_id = 2;
     
-        const expected_response =`Comment not found`;
+        const expected_response =`Comment not found.`;
         const payload = {
             user_id: 974575555,
             user_email: "3316@gmail.com",
@@ -872,21 +873,15 @@ describe('Authorization dependent routes tests', () => {
     
       });
 
-      test('Should not add delete the comment if the game doesn\'t exist .', async() =>{
+      test('Should not delete the comment if the game doesn\'t exist .', async() =>{
         //Arrange
         const attempt_user_comment_id = 1;
         const attempt_game_id = 44445555;
-    
-        const expected_response =`Comment not found`;
-        const payload = {
-            user_id: 974575555,
-            user_email: "3316@gmail.com",
-            photoprofil:"naruto.png",
-            csrf_token:"Ab1545cz*zeA78984fd"
-        };
-    
+        const expected_response =`Comment not found.`;
+      
         // Act
         const response = await request(app).post('/del_comment').send({comment_id:attempt_user_comment_id, game_id:attempt_game_id}).set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`); 
+        const cookies = response.headers;
     
         // Asserts
         expect(response.status).toBe(404);
@@ -899,20 +894,17 @@ describe('Authorization dependent routes tests', () => {
 
     describe('/logout', () => {
 
-        test('should delete the Tokens', async () => {
+        test('should delete the Tokens, if the user is logged in', async () => {
             //Act
-            const response = await request(app).get('/logout').set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`);
-    
-            const cookies = response.headers['set-cookie'].join(';');
-            console.log("cookies:", cookies)
+            const response = await request(app).post('/logout').set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}`);
+            const cookies = response.headers['set-cookie'][0];
             const cookieExpireValue = cookies.match(/Expires=(.*?);/);
             const expiryDate = new Date(cookieExpireValue[1]);
             
             //Asserts
-    
-            
             expect(response.status).toBe(200);
             expect(expiryDate.getTime()).toBeLessThan(Date.now());
+            expect(response.body.removeAccessToken).toEqual(true);
             
         });
     })
