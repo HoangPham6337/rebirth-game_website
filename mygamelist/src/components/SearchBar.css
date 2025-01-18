@@ -6,6 +6,7 @@
   width: 90%;
   height: 100%;
   padding: 15px;
+  padding: 14px;
   box-sizing: border-box;
 }
 
@@ -345,10 +346,18 @@ body.no-scroll {
 
 @media(max-width:900px){
   .search-bar{
-    margin-top: 10%;
+    margin-top: 15%;
+    
   }
 }
 @media (max-width:1550px){
+@media (max-width:1488px){
+  .filter-options{
+    grid-template-columns: repeat(1,1fr);
+  }
+  
+}
+@media (max-width:1220px){
   .filter-options{
     grid-template-columns: repeat(1,1fr);
   }
@@ -357,6 +366,12 @@ body.no-scroll {
   }
 }
 @media (max-width: 768px) {
+  .search-page {
+  
+    width: 100%;
+
+  }
+  
   /* Cacher le bloc filtre en mode responsive (mobile) */
 @media (max-width: 768px) {
 
@@ -483,9 +498,11 @@ body.no-scroll {
     height: 7%;
   }
 }
+
+
+} 
 @media (min-width: 769px) {
   .close-filter {
     display: none; /* Masquer la croix sur PC */
   }
 }
-

@@ -2,9 +2,13 @@
 .rankings-page {
     padding: 40px;
     text-align: center;
-  }
+  
   
 
+    padding: 20px;
+    text-align: center;
+  }
+ 
   
   .back-button:hover {
     background-color: #0056b3;
@@ -17,6 +21,7 @@
     font-size: 32px;
     font-weight: bold;
     margin-top: 5% ;
+    margin-top: 5%;
   }
   
   /* Grille des classements */
@@ -36,6 +41,7 @@
     text-align: center; /* Centrer le texte */
     width: 85%; /* Pour une taille uniforme */
     
+    width: 90%; /* Pour une taille uniforme */
   }
   
   /* Lien à l'intérieur de chaque classement */
@@ -44,6 +50,7 @@
     font-size: 18px;
     font-weight: bold;
     color: white;
+    color: #ffffff;
     display: block;
   }
   
@@ -63,10 +70,21 @@
   }
 
   
-  
+  a {
+    color :#ffffff
+  }
  
+ 
+  
+  
+
+  
   /* Responsive pour les petits écrans */
   @media (max-width: 768px) {
+     /* Titre principal */
+  .rankings-title {
+    margin-top: 15%;
+  }
     .rankings-grid {
       grid-template-columns: repeat(2, 1fr); /* 2 colonnes pour les écrans moyens */
     }

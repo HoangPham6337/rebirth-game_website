@@ -6,25 +6,16 @@ const RankingsPage = () => {
   const navigate = useNavigate();
 
   const rankings = [
-    "Platform",
-    "Adventure",
-    "Indie",
-    "Hack and slash/Beat 'em up",
-    "Arcade",
+    "Plateforme",
+    "Aventure",
+    "Tir",
     "Puzzle",
-    "Shooter",
-    "Racing",
-    "Strategy",
-    "Fighting",
-    "Music",
-    "Role-playing (RPG)",
-    "Turn-based strategy (TBS)",
-    "Card & Board Game",
-    "Point-and-click",
-    "Visual Novel",
-    "Tactical",
-    "Real Time Strategy (RTS)",
-    "Simulator",
+    "Indépendant",
+    "Jeu de rôle (RPG)",
+    "Hack and slash / Beat them up",
+    "tour par tour (TBS)",
+    "Simulation",
+    "Stratégie",
   ];
 
   return (

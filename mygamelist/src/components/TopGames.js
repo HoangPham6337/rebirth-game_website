@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import GameDetails from "./GameDetails";
+import GameDetails from "./GameDetails.js";
 import { useParams, useNavigate } from "react-router-dom";
 import "./TopGames.css";
 
@@ -57,9 +57,7 @@ const TopGames = () => {
   };
 
   if (selectedGame) {
-    return (
-      <GameDetails game={selectedGame} onBack={handleBack} />
-    );
+    return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
 
   return (
@@ -73,40 +71,39 @@ const TopGames = () => {
         <>
           {/* Disposition des trois premiers jeux */}
           <div className="top-three">
-  <div className="game-container">
-    <span className="rank-badge-2">#2</span>
-    <div
-      className="game-cover small"
-      onClick={() => handleGameClick(games[1])}
-    >
-      <img src={games[1].cover.original} alt={games[1].title} />
-    </div>
-    <p className="game-title">{games[1].title}</p>
-  </div>
+            <div className="game-container">
+              <span className="rank-badge-2">#2</span>
+              <div
+                className="game-cover small"
+                onClick={() => handleGameClick(games[1])}
+              >
+                <img src={games[1].cover.original} alt={games[1].title} />
+              </div>
+              <p className="game-title">{games[1].title}</p>
+            </div>
 
-  <div className="game-container">
-    <span className="rank-badge-1">#1</span>
-    <div
-      className="game-cover large"
-      onClick={() => handleGameClick(games[0])}
-    >
-      <img src={games[0].cover.original} alt={games[0].title} />
-    </div>
-    <p className="game-title">{games[0].title}</p>
-  </div>
+            <div className="game-container">
+              <span className="rank-badge-1">#1</span>
+              <div
+                className="game-cover large"
+                onClick={() => handleGameClick(games[0])}
+              >
+                <img src={games[0].cover.original} alt={games[0].title} />
+              </div>
+              <p className="game-title">{games[0].title}</p>
+            </div>
 
-  <div className="game-container">
-    <span className="rank-badge-3">#3</span>
-    <div
-      className="game-cover small"
-      onClick={() => handleGameClick(games[2])}
-    >
-      <img src={games[2].cover.original} alt={games[2].title} />
-    </div>
-    <p className="game-title">{games[2].title}</p>
-  </div>
-</div>
-
+            <div className="game-container">
+              <span className="rank-badge-3">#3</span>
+              <div
+                className="game-cover small"
+                onClick={() => handleGameClick(games[2])}
+              >
+                <img src={games[2].cover.original} alt={games[2].title} />
+              </div>
+              <p className="game-title">{games[2].title}</p>
+            </div>
+          </div>
 
           {/* Tableau pour les jeux de 4 à 10 */}
           <div className="game-table">

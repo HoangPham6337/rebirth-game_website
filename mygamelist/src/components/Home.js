@@ -1,24 +1,15 @@
-<<<<<<< HEAD
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import "./Home.css";
-import SearchBar from "./SearchBar";
-import Carousel from "./Carousel";
-import GameDetails from "./GameDetails";
-import { useNavigate } from "react-router-dom";
-=======
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Home.css";
 import SearchBar from "./SearchBar.js";
 import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
->>>>>>> 34de2f7454faf0f9700d801e6f838f36bb354ebd
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
+  const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
   try {
-    const response = await fetch(`http://localhost:5001/top_rated_games_by_genre?genre=${genre}`);
+    const response = await fetch(`${BASE_URL}/top_rated_games_by_genre?genre=${genre}`);
     const data = await response.json();
     return data;
   } catch (error) {
@@ -28,45 +19,39 @@ const fetchTopRatedGamesByGenre = async (genre) => {
 };
 
 function Home() {
-  const [isSearching, setIsSearching] = useState(false); // Indique si la recherche est active
-  const [selectedGame, setSelectedGame] = useState(null); // Contient le jeu sélectionné
+  const [isSearching, setIsSearching] = useState(false);
+  const [selectedGame, setSelectedGame] = useState(null);
   const [gamesByGenre, setGamesByGenre] = useState({
     Plateforme: [],
     Aventure: [],
     Indépendant: [],
   });
-  const [showPopup, setShowPopup] = useState(false); // État pour contrôler l'affichage du pop-up
-  const [showAllRankings, setShowAllRankings] = useState(false); // Contrôle l'affichage "Voir plus"
-  const logoRef = useRef(null); // Référence au logo pour positionner le pop-up
+  const [showPopup, setShowPopup] = useState(false);
+  const [showAllRankings, setShowAllRankings] = useState(false);
+  const logoRef = useRef(null);
   const navigate = useNavigate();
-  const timeoutId = useRef(null); // Pour garder la référence du timeout
+  const timeoutId = useRef(null);
 
   // Fonction pour afficher ou cacher le pop-up
-  const handleMouseEnter = () => {
-    setShowPopup(true);
-    if (timeoutId.current) {
-      clearTimeout(timeoutId.current); // Annule le timeout si la souris revient sur le logo
+  const handleMouseToggle = (visible) => {
+    if (visible) {
+      setShowPopup(true);
+      clearTimeout(timeoutId.current);
+    } else {
+      timeoutId.current = setTimeout(() => setShowPopup(false), 1000);
     }
-  };
-
-  const handleMouseLeave = () => {
-    // Délai de 1 seconde avant de cacher le pop-up
-    timeoutId.current = setTimeout(() => {
-      setShowPopup(false);
-    }, 1000); // 1000 ms = 1 seconde
   };
 
   const handleGenreClick = (genre) => {
     navigate(`/classement/${genre}`);
   };
 
-  // Charger les jeux par genre lors du montage du composant
   useEffect(() => {
     const loadGamesByGenre = async () => {
       try {
-        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme"); // Français
-        const aventureGames = await fetchTopRatedGamesByGenre("Aventure"); // Français
-        const independantGames = await fetchTopRatedGamesByGenre("Indépendant"); // Français
+        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme");
+        const aventureGames = await fetchTopRatedGamesByGenre("Aventure");
+        const independantGames = await fetchTopRatedGamesByGenre("Indépendant");
 
         setGamesByGenre({
           Plateforme: plateformeGames || [],
@@ -81,19 +66,16 @@ function Home() {
     loadGamesByGenre();
   }, []);
 
-  // Active la recherche
   const handleSearchClick = () => {
     setIsSearching(true);
-    setSelectedGame(null); // Réinitialise le jeu sélectionné
+    setSelectedGame(null);
   };
 
-  // Gestion de la sélection d'un jeu
   const handleGameSelect = (game) => {
     setSelectedGame(game);
-    window.scrollTo(0, 0); // Remonter en haut de la page
+    window.scrollTo(0, 0);
   };
 
-  // Retourne à la recherche ou à la page d'accueil
   const handleBack = () => {
     if (selectedGame) {
       setSelectedGame(null);
@@ -101,39 +83,30 @@ function Home() {
       setIsSearching(false);
     }
   };
+
   const toggleShowAll = () => {
     setShowAllRankings((prev) => !prev);
   };
+
   const genresList = [
-    "Platform",
-    "Adventure",
-    "Indie",
-    "Hack and slash/Beat 'em up",
-    "Arcade",
+    "Plateforme",
+    "Aventure",
+    "Tir",
     "Puzzle",
-    "Shooter",
-    "Racing",
-    "Strategy",
-    "Fighting",
-    "Music",
-    "Role-playing (RPG)",
-    "Turn-based strategy (TBS)",
-    "Card & Board Game",
-    "Point-and-click",
-    "Visual Novel",
-    "Tactical",
-    "Real Time Strategy (RTS)",
-    "Simulator",
+    "Indépendant",
+    "Jeu de rôle (RPG)",
+    "Hack and slash / Beat them up",
+    "tour par tour (TBS)",
+    "Simulation",
+    "Stratégie",
   ];
 
-  const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3); // Affiche les 3 premiers genres ou tous selon l'état
+  const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3);
 
-  // Vue : Affichage des détails du jeu sélectionné
   if (selectedGame) {
     return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
 
-  // Vue : Recherche active
   if (isSearching) {
     return (
       <div className="search-only">
@@ -142,7 +115,7 @@ function Home() {
             Retour
           </button>
           <SearchBar
-            images={Object.values(gamesByGenre).flat()} // Toutes les images combinées
+            images={Object.values(gamesByGenre).flat()}
             onGameSelect={handleGameSelect}
           />
         </div>
@@ -150,67 +123,47 @@ function Home() {
     );
   }
 
-  // Vue : Accueil avec les carrousels
   return (
     <div className="home">
       <header className="header">
         <span className="logo-text">GameVerse</span>
         <nav className="nav-icons">
-        <button onClick={handleSearchClick} className="nav-item search-logo-button">
-      <span className="nav-text">Recherche</span>
-      <img src="/images/search.svg" alt="Logo de recherche" className="icon responsive-only" />
-    </button>
-
-    <div
-  className="logo"
-  ref={logoRef}
-  onMouseEnter={handleMouseEnter}
-  onMouseLeave={handleMouseLeave}
->
-  <Link to="/classement" className="nav-item">
-    <span className="nav-text">Classement</span>
-    <img src="/images/crown.svg" alt="Classement" className="icon responsive-only" />
-      </Link>
-
-            {/* Le pop-up qui apparaît sous le logo */}
-          {showPopup && (
-            <div className={`popup ${showPopup ? "visible" : ""}`}>
-              <ul className="ranking-list">
-                {genresToShow.map((genre, index) => (
-                  <li key={index} onClick={() => handleGenreClick(genre)}>
-                    Les meilleurs jeux de {genre}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Bouton Voir plus/moins */}
-              <button className="voir-plus-btn" onClick={toggleShowAll}>
-                {showAllRankings ? "Voir moins" : "Voir plus"}
-              </button>
-            </div>
-          )}
-          </div>
-
-          <Link to="/favorites" className="nav-item">
-      <span className="nav-text">Favoris</span>
-      <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
-    </Link>
-          <Link to="/login" className="nav-item">
-      <span className="nav-text">Compte</span>
-      <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
-    </Link>
-          <button onClick={handleSearchClick} className="search-logo-button">
-            <img src="/images/search.svg" alt="Logo de recherche" className="search-logo" />
+          <button onClick={handleSearchClick} className="nav-item search-logo-button">
+            <span className="nav-text">Recherche</span>
+            <img src="/images/search.svg" alt="Recherche" className="icon responsive-only" />
           </button>
-          <Link to="/favorites">
-            <i className="icon-favorite">
-              <img src="/images/favorite.svg" alt="favorite" />
-            </i>
+          <div
+            className="logo"
+            ref={logoRef}
+            onMouseEnter={() => handleMouseToggle(true)}
+            onMouseLeave={() => handleMouseToggle(false)}
+          >
+            <Link to="/classement" className="nav-item">
+              <span className="nav-text">Classement</span>
+              <img src="/images/crown.svg" alt="Classement" className="icon responsive-only" />
+            </Link>
+            {showPopup && (
+              <div className={`popup ${showPopup ? "visible" : ""}`}>
+                <ul className="ranking-list">
+                  {genresToShow.map((genre, index) => (
+                    <li key={genre} onClick={() => handleGenreClick(genre)}>
+                      Les meilleurs jeux de {genre}
+                    </li>
+                  ))}
+                </ul>
+                <button className="voir-plus-btn" onClick={toggleShowAll}>
+                  {showAllRankings ? "Voir moins" : "Voir plus"}
+                </button>
+              </div>
+            )}
+          </div>
+          <Link to="/favorites" className="nav-item">
+            <span className="nav-text">Favoris</span>
+            <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
           </Link>
-          <Link to="/login">
-            <i className="icon-login">
-              <img src="/images/profile.svg" alt="login" />
-            </i>
+          <Link to="/login" className="nav-item">
+            <span className="nav-text">Compte</span>
+            <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
           </Link>
         </nav>
       </header>
@@ -226,10 +179,9 @@ function Home() {
             </span>
           </h1>
           <p className="sub-title">
-            Explorez des milliers de jeux vidéos dans toutes les catégories. Trouvez
-            ce qui vous correspond le mieux grâce à notre moteur de recherche
-            intuitif.<br /> Découvrez les jeux les mieux notés dans chaque catégorie et
-            consultez les classements les plus populaires pour ne jamais manquer les
+            Explorez des milliers de jeux vidéos dans toutes les catégories. Trouvez ce qui vous correspond
+            le mieux grâce à notre moteur de recherche intuitif. Découvrez les jeux les mieux notés dans
+            chaque catégorie et consultez les classements les plus populaires pour ne jamais manquer les
             incontournables.
           </p>
         </div>
@@ -238,10 +190,10 @@ function Home() {
       <section className="trending">
         <h2>Les jeux les plus appréciés</h2>
         <div className="carousel-container">
-          {["Plateforme", "Aventure", "Indépendant"].map((genre, index) => {
-            const topGames = gamesByGenre[genre] || []; // Par défaut, tableau vide
+          {["Plateforme", "Aventure", "Indépendant"].map((genre) => {
+            const topGames = gamesByGenre[genre] || [];
             return (
-              <div key={index} className="genre-section">
+              <div key={genre} className="genre-section">
                 <h3 className="genre-title">{genre}</h3>
                 {topGames.length > 0 ? (
                   <Carousel images={topGames} onGameSelect={handleGameSelect} />

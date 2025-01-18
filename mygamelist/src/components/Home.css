@@ -7,7 +7,7 @@ body {
 }
 
 .home {
-  padding: 20px;
+  padding: 25px;
 }
 
 .header {
@@ -16,7 +16,7 @@ body {
   align-items: center;
   margin-top: 0.5%;
   margin-bottom: 2%;
-  padding-left: 20px;
+  padding-left: 15px;
   padding-top: 20px;
 }
 .logo {
@@ -28,20 +28,14 @@ body {
 
 
 
-.logo-container {
-  flex-shrink: 0; /* Empêche le rétrécissement du texte */
-}
-
+/* Alignement des icônes dans le header */
 .nav-icons {
   display: flex;
-  justify-content: flex-end; /* Alignement à droite */
   align-items: center;
-  gap: 50px; /* Espacement entre les éléments */
-  padding: 20px;
+  gap: 50px; /* Espacement entre les icônes */
+  margin-right: 2%;
+ 
 }
-
-
-
 
 .nav-icons .icon:hover {
   transform: scale(1.1); /* Animation légère au survol */
@@ -53,7 +47,7 @@ body {
   gap: 5px; /* Espacement entre l'icône et le texte */
   font-family: 'Rudik', Arial, sans-serif;
   font-size: 14px; /* Taille ajustée */
-
+  
   color: white;
   text-decoration: none;
   cursor: pointer;
@@ -168,20 +162,26 @@ body {
 }
 
 
-
-
-
-
-.logo-container {
+/* Header */
+.header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  margin-top: 0.5%;
+  margin-bottom: 2%;
+  padding-left: 25px;
+  padding-top: 20px;
 }
 
+
+
+
+
 .logo-text {
-  font-size: 30px; /* Taille du texte */
+  display: inline-block;
+  font-size: 30px;
   font-weight: bold;
-  
-  display: block; /* Assurez-vous qu'il est affiché */
+  color: white;
 }
 
 .logo-img {
@@ -215,9 +215,6 @@ body {
 .search-logo-button.clicked {
   transform: rotate(180deg);
 }
-
-
-
 
 .nav-icons img {
   width: 20px; /* Augmenter la taille des icônes */
@@ -515,11 +512,11 @@ body {
   }
   
   .main-title {
-    font-size: 1.2rem;
+    font-size: 2rem;
   }
 
   .sub-title {
-    font-size: 0.8rem;
+    font-size: 1rem;
   }
   .nav-text {
     display: none; /* Masque le texte */
@@ -530,17 +527,15 @@ body {
   }
 
   .nav-icons {
-    justify-content: flex-end; /* Aligne les logos à droite */
-  
-  }
-  .logo-text {
-    font-size: 20px; /* Ajustez la taille pour les écrans plus petits */
-    display: block; /* Force l'affichage */
-    margin-right: auto; /* Aligne le texte à gauche */
+    justify-content: flex-end; /* Maintient les icônes alignées à droite */
+    flex-direction: row; /* Assure une disposition en ligne */
+    gap: 15px; /* Réduit l'espacement entre les logos */
   }
 
-  .nav-icons {
-    justify-content: flex-end; /* Les icônes restent alignées à droite */
+
+  .logo-text {
+    font-size: 16px; /* Réduit la taille du logo pour s'adapter */
+    margin-right: auto;
   }
 }
 
@@ -566,3 +561,87 @@ body {
     font-size: 12px;
   }
 }
+
+/* Pour les écrans moyens (tablettes) */
+@media (max-width: 768px) {
+  .nav-icons {
+    justify-content: flex-end; /* Aligne les logos à droite */
+    flex-direction: row; /* Assure une disposition en ligne */
+    gap: 15px; /* Espacement entre les logos */
+  }
+
+  .logo-text {
+    margin-right: auto; /* Le texte du logo reste aligné à gauche */
+  }
+}
+
+/* Pour les écrans petits (mobiles) */
+@media (max-width: 480px) {
+  .nav-icons {
+    justify-content: flex-end; /* Aligne les logos à droite */
+    gap: 10px; /* Ajuste l'espacement entre les icônes si nécessaire */
+  }
+}
+
+/* Style par défaut (bureau) */
+.nav-icons {
+  display: flex;
+  justify-content: flex-end; /* Aligne les icônes à droite */
+  align-items: center;
+  gap: 15px; /* Espacement entre les icônes */
+}
+
+/* Mode responsive : écran moyen (tablettes) */
+@media (max-width: 768px) {
+  .nav-icons {
+    justify-content: flex-end; /* Toujours aligné à droite */
+  }
+
+  .logo-text {
+    margin-right: auto; /* Assure que le texte "GameVerse" reste à gauche */
+  }
+}
+
+/* Mode responsive : écran petit (mobiles) */
+@media (max-width: 480px) {
+  .nav-icons {
+    flex-wrap: wrap; /* Permet un retour à la ligne si nécessaire */
+    justify-content: flex-end;
+    gap: 10px; /* Ajuste l'espacement entre les icônes */
+  }
+}
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-size: 30px; /* Taille du texte */
+  font-weight: bold;
+
+  display: block; /* Assurez-vous qu'il est affiché */
+}
+
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 18px; /* Ajustez la taille pour les écrans plus petits */
+    display: block; /* Force l'affichage */
+    margin-right: auto; /* Aligne le texte à gauche */
+  }
+
+  .nav-icons {
+    justify-content: flex-end; /* Les icônes restent alignées à droite */
+  }
+}
+
+
+.logo-container {
+  flex: 1; /* Prend l'espace disponible pour aligner à gauche */
+}
+
+.nav-icons {
+  flex-shrink: 0; /* Les icônes ne rétrécissent pas */
+  display: flex;
+  justify-content: flex-end; /* Alignement à droite */
+  gap: 50px;
+} 

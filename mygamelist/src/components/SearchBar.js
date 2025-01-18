@@ -140,6 +140,7 @@ function SearchBar({ images, onGameSelect }) {
     setSearchQuery(""); // Réinitialiser la barre de recherche
   };
 
+  
 
   const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
 
