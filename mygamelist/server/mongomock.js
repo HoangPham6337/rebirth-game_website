@@ -94,7 +94,7 @@ const mongomock={
                 );
               }
               // Comparaison de chaînes de caractères insensible à la casse
-              return String(gameValue).toLowerCase().includes(String(keyValue).toLowerCase()) ||  String(findTitleAbbreviation(gameValue).toLowerCase()).includes(keyValue.toLowerCase());
+              return String(gameValue).toLowerCase().includes(String(keyValue).toLowerCase()) ||  String(findTitleAbbreviation(gameValue|| '')?.toLowerCase()).includes(keyValue.toLowerCase());
             }
             // Comparaison pour des structures plus complexes (tableaux, objets, etc.)
             return isEqual(keyValue, gameValue);

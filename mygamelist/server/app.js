@@ -1,34 +1,32 @@
 import express from 'express';
 import cors from 'cors';
 // import mongoose, { mongo } from 'mongoose';
-import mongomock from './mongomock.js'; // Database mocké.
 import * as utils from './app_functions.js';
 import jwt from 'jsonwebtoken';
-import crypto from 'crypto-js';
 import dotenv from 'dotenv';
-import bcrypt from 'bcrypt';
 import cookieParser from 'cookie-parser'; 
 import nodemailer from 'nodemailer';
 import mongoose from 'mongoose';
 
 
-mongoose.connect("mongodb://127.0.0.1:27017/gameverse", { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log("Successfully connected to MongoDB!"))
-  .catch(err => console.error("Connection error to MongoDB:", err));
 
-  const tokenSchema = new mongoose.Schema({
-    token: { type: String, required: true },
-    type: { type: String, enum: ['access', 'refresh'], required: true },
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    createdAt: { type: Date, default: Date.now },
-    expiredAt: { type: Date },
-    isRevoked: { type: Boolean, default: false },
-    revokedAt: { type: Date, default: null },
-    ipAddress: { type: String },
-    deviceInfo: { type: String },
-  });
+// mongoose.connect("mongodb://127.0.0.1:27017/gameverse", { useNewUrlParser: true, useUnifiedTopology: true })
+//   .then(() => console.log("Successfully connected to MongoDB!"))
+//   .catch(err => console.error("Connection error to MongoDB:", err));
+
+//   const tokenSchema = new mongoose.Schema({
+//     token: { type: String, required: true },
+//     type: { type: String, enum: ['access', 'refresh'], required: true },
+//     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+//     createdAt: { type: Date, default: Date.now },
+//     expiredAt: { type: Date },
+//     isRevoked: { type: Boolean, default: false },
+//     revokedAt: { type: Date, default: null },
+//     ipAddress: { type: String },
+//     deviceInfo: { type: String },
+//   });
   
-  const TokensCollection = mongoose.model('Tokens', tokenSchema);
+//   const TokensCollection = mongoose.model('Tokens', tokenSchema);
 
 const app = express();
 
@@ -44,7 +42,7 @@ const corsOptions = {
     allowedHeaders:['Content-Type', 'Authorization'] //En-têtes autorisés.
   };
 
-  app.use(cors(corsOptions));
+app.use(cors(corsOptions));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(process.env.COOKIE_SECRET)); // Facilite l'accès aux cookies.
@@ -96,7 +94,7 @@ const refreshAccesToken = (req, res, next) => {
             } else {
                 const newAccessToken = jwt.sign({
                     ...req.user, // Retrieve data from the old accessToken.
-                    "csrf_token":crypto.lib.WordArray.random(32).toString(crypto.enc.Hex)
+
                 }, process.env.ACCES_JWT_SECRET, options);
 
                 req.newAccesToken = newAccessToken;
@@ -112,23 +110,23 @@ const checkIfTokenRevoked = async (req, res, next) => {
     const accessToken = req.headers.authorization.split(" ")[1];
     const refreshToken = req.signedCookies.refreshToken;
 
-    if (accessToken && refreshToken) {
-        try {
-            const accessTokenIsRevoked = await TokensCollection.findOne({token: accessToken, isRevoked: true});
-            const refreshTokenIsRevoked = await TokensCollection.findOne({token: refreshToken, isRevoked: true});
+    // if (accessToken && refreshToken) {
+    //     try {
+    //         const accessTokenIsRevoked = await TokensCollection.findOne({token: accessToken, isRevoked: true});
+    //         const refreshTokenIsRevoked = await TokensCollection.findOne({token: refreshToken, isRevoked: true});
 
-            if (accessTokenIsRevoked || refreshTokenIsRevoked) {
-                return res.status(401).json({message:`Unauthorized: acces or refresh token are revoked.`});
-            }
+    //         if (accessTokenIsRevoked || refreshTokenIsRevoked) {
+    //             return res.status(401).json({message:`Unauthorized: acces or refresh token are revoked.`});
+    //         }
 
-            next();
-        } catch(e) {
-            return res.status(500).json({message:`problem encountered during operation.`});
-        }
+    //         next();
+    //     } catch(e) {
+    //         return res.status(500).json({message:`problem encountered during operation.`});
+    //     }
         
-    } else {
-        return res.status(401).json({message:`Unauthorized: one or several tokens token are missing .`});
-    }
+    // } else {
+    //     return res.status(401).json({message:`Unauthorized: one or several tokens token are missing .`});
+    // }
 
 }
 
@@ -155,26 +153,6 @@ const checkCommentCompliance = (req, res, next) => {
     next(); // Go to the next path
 }
 
-
-// Configuration du transporter
-const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL_USER, // Mail
-        pass: process.env.EMAIL_PASS, // MDP d'application
-    }
-});
-
-export const sendRecoveryMail = (to, text) => {
-    const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to, 
-        subject:"MangaVerse procédure de récupération de mot de passe.",
-        text,
-    };
-
-    return transporter.sendMail(mailOptions);
-}
 
 const checkIfNewAccessToken = (req) => {
     if (req.newAccesToken) {
@@ -261,30 +239,7 @@ app.post('/add_user', async (req,res)=>{
     if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`Un ou plusieurs paramètres sont manquants.`, status:400, timestamp: new Date().toString()});
 
     try {
-        if(!utils.checkIfEmailIsValid(user_email)) {
-            return res.status(500).json({
-                message: `Email invalid.`,
-                status:500,
-                timestamp:new Date().toString()
-            })
-        };
-    
-        if(!utils.checkIfUserNameIsValid(user_username)) { 
-            return res.status(500).json({
-                message: `Username invalid.`,
-                status:500,
-                timestamp:new Date().toString()
-            })
-        };
-    
-        if(!utils.checkIfPassIsValid(user_pass)) {
-            return res.status(500).json({
-                message: `Mot de passe trop simple et/ou trop court.`,
-                status:500,
-                timestamp:new Date().toString()
-            });
-        };
-        
+       
         const hashPass= await utils.hashPassword(user_pass);
     
         const response = await utils.addUser(user_email, hashPass, user_username);
@@ -414,7 +369,7 @@ app.post('/logout', verifyToken, async (req,res) => {
             signed: true,
         });
 
-        res.status(200).json(response);
+        res.status(200).json({data:response, redirectUrl: "/", removeAccessToken: true});
     } catch (e) {
         res.status(500).json({ message: e.message || 'Internal server error', status: 500 });
     }
@@ -554,7 +509,7 @@ app.post('/unlike_comment', verifyToken, checkIfTokenRevoked, async (req,res)=>{
 
     try {
         const response = await utils.unlikeComment(user_id, game_id, comment_id);
-        return res.status(200).json({response, ...checkIfNewAccessToken(req)});
+        return res.status(200).json({data:response, ...checkIfNewAccessToken(req)});
 
     } catch (error) {
         const status = error.status || 500;
@@ -567,113 +522,86 @@ app.post('/unlike_comment', verifyToken, checkIfTokenRevoked, async (req,res)=>{
     
 });
 
-app.post('/change_password', async (req,res)=>{
+app.post('/change_password', verifyToken, checkIfTokenRevoked, async (req,res)=>{
     const user_email = req.body.user_email;
     const new_password = req.body.new_password;
 
-    if (!user_email) return res.status(400).json({ message: "Email is required.", status: 400, timestamp: new Date().toString() })
-    if (!new_password) return res.status(400).json({ message: "New password is required.", status: 400, timestamp: new Date().toString() });
-  
-   
     try {
-        // Search the user in the bd
-        const user = await mongomock.findUser(user_email);
-        if (!user) {
-            return res.status(404).json({ message: "No user was found with the specified email address.", status: 404, timestamp: new Date().toString() });
+        const response= await utils.changePassword(user_email, new_password);
+        return res.status(200).json({data:response});
+    } catch (e) {
+        let status = 500;
+
+        if (e.message.includes("must")) {
+            status = 400;
+        } 
+        else if (e.message.includes("found")) {
+            status = 404;
         }
+        return res.status(status).json({ message: e.message, status: e.status || 500, timestamp: new Date().toString() });
+    }
+   
+});
 
-        // Check the compliance of the password
-        if (!utils.checkIfPassIsValid(new_password)) {
-            return res.status(400).json({ message: "The password must contain at least 8 characters, 1 uppercase letter and one special character.", status: 400, timestamp: new Date().toString() });
-        }
+app.post('/send_password_recovery_mail', async (req,res) => {
+    const user_email = req.user_email;
 
-        // Check that the new password is different from the old one.
-        const isSamePassword = await bcrypt.compare(new_password, user.pass);
-
-        if (isSamePassword) {
-            return res.status(400).json({
-                message: "The new password must be different from the old one.",
-                status: 400,
-                timestamp: new Date().toString()
-            });
-        }
-
-        // Hash the new pass
-        const hashedPassword =await bcrypt.hash(new_password,10);
-
-        // Update the user's pass in the database
-        await mongomock.changePassword(user.user_id, hashedPassword);
-        return res.status(200).json(`The password has been change.`);
-
-    } catch (error) {
-        console.error("Internal error :", error);
-        return res.status(500).json({ message: error.message, status:500, timestamp: new Date().toString() });
+    if (!user_email) {
+        return res.status(400).json({ message: "Email parameter is missing.", status: 400, timestamp: new Date().toString() });
     }
     
+    try {
+
+        if (!utils.checkIfEmailIsValid(user_email)) {
+            return res.status(400).json({ message: "Invalid mail.", status: 400, timestamp: new Date().toString() });
+        }
+
+        const response = await utils.sendPasswordRecoveryEmail(user_email, res);
+        res.status(200).json(response);
+    } catch (error) {
+        res.status(500).json({
+            message: "An error has occured during the sending.",
+            status: 500,
+            error: error.message || error,
+            timestamp: new Date().toString(),
+        });
+    }
    
 });
 
-// app.post('/send_password_recovery_mail',(req,res) => {
-//     const user_email = req.user_email;
-
-//     if(!user_email) return res.status(400).json({message:`Veuillez spécifier un mail`,status:400, timestamp: new Date().toString()});
-//     if(!checkIfEmailIsValid(user_email)) return res.status(400).json({message:`Mail invalide`,status:400, timestamp: new Date().toString()});
-
-//     mockData.findUser(user_email).then(user => {    
-//         const cookieData = {    // Données qui seront stocké dans le cookie.
-//             recovery_token: crypto.lib.WordArray.random(32).toString(crypto.enc.Hex),
-//             user_id:user.user_id,
-//             user_email:user.user_email,
-//         }
-
-//         res.cookie('recovery_cookie', JSON.stringify(cookieData), { // Ajoute le cookie dans l'entête de la réponse.
-//             httpOnly: true,
-//             secure: true,
-//             maxAge: 60 * 60 * 1000, // 1h de durée de vie.
-//             signed: true, // Signe le cookie pour garantir son intégrité.
-//         });
-
-//         const resetLink = (`https:5001/reset-password?token=${cookieData.recovery_token}`);
-//         const text = `Cliquez sur le lien suivant pour réinitialiser votre mot de passe : ${resetLink}`;
-//         sendRecoveryMail(user.user_email,text);
-
-//         res.status(200).json(`L'email de récupération a bien été envoyé.`);
-//     }).catch(error => {
-//         res.status(500).json({message:`Une erreur est survenu lors de l'envoie du mail.`,status:500, timestamp: new Date().toString()});
-//     })
-   
-// });
-
-app.get('/most_added_games', (req,res)=>{
+app.get('/most_added_games', async (req,res)=>{
     
-    mongomock.tenMostAddedGames().then((promise_response)=>{
-        res.json(promise_response);
-    }).catch((error)=>{
-        res.status(500).json({message: "Soucis rencontré lors de l'ajout du jeu :",error})
-    })
+    try {
+        const games = await utils.fetchTenMostAddedGames();
+        res.json(games);
+    } catch (error) {
+        res.status(500).json({ message: "An error occurred while fetching the most added games:", error });
+    }
    
 });
 
-app.get('/top_rated_games_by_genre', (req,res)=>{
+app.get('/top_rated_games_by_genre', async (req,res)=>{
     const genre=req.query.genre;
 
-    mongomock.topRatedGameByGenre(genre).then((promise_response)=>{
-        res.json(promise_response);
-    }).catch((error)=>{
-        res.status(500).json({message: "Soucis rencontré lors de la récupération des top_rated_games_by_genre :",error})
-    })
+    try {
+        const games = await utils.fetchTopRatedGamesByGenre(genre);
+        res.json(games);
+    } catch (error) {
+        res.status(500).json({ message: "An error occurred while fetching top rated games by genre:", error });
+    }
    
 });
 
-app.get('/most_recent_games', (req,res)=>{
-    const page_number=req.query.page_number;
+app.get('/most_recent_games', async (req,res)=>{
+    const page_number=req.query.page_number || 1;
     const game_type=req.query.game_type || "any";
 
-    mongomock.mostRecentGame(game_type,page_number).then((promise_response)=>{
-        res.json(promise_response);
-    }).catch((error)=>{
-        res.status(500).json({message: "Soucis rencontré lors de la récupération des top_rated_games_by_genre :",error})
-    })
+    try {
+        const games = await utils.fetchMostRecentGames(game_type, page_number);
+        res.json(games);
+    } catch (error) {
+        res.status(500).json({ message: "An error occurred while fetching the most recent games:", error });
+    }
    
 });
 
@@ -682,6 +610,5 @@ const PORT = 5001; // Changez 5000 en un autre port, comme 5001
 app.listen(PORT, () => {
   console.log(`Serveur en cours d'exécution sur http://localhost:${PORT}`);
 });
-
 
 export default app;

@@ -1,7 +1,7 @@
 import request from 'supertest';
 // import agent from 'supertest-session'; // Pour des requêtes avec cookie persistant.
-import app from '../app.js';
-import mockData from '../mockdata.js';
+import app from '../../app.js';
+import mockData from '../../mockdata.js';
 import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
 import { sign } from 'cookie-signature';
@@ -335,79 +335,6 @@ describe('/fetch_game_comments', () => {
 })
 
 
-
-describe('/change_password', () => {
-    test('should change the user password.', async () => {
-        //Arrange
-        const attempt_user_email = "3316@gmail.com";
-        const attempt_password = "Moddjito123*";
-
-        const expected_response = `The password has been change.`;
-
-        // Act
-        const response = await request(app)
-            .post('/change_password')
-            .send({ user_email: attempt_user_email, new_password: attempt_password });
-        
-        // Asserts
-        expect(response.status).toBe(200);
-        expect(response.body).toEqual(expected_response);
-    });
-
-    test('shouldn\'t change the user\'s password if the new password is identical that the old one.', async () => {
-        //Arrange
-        const attempt_user_email = "3316@gmail.com";
-        const attempt_password = "monMotDePasseSecurise123!";
-
-        const expected_response = `The new password must be different from the old one.`;
-
-        // Act
-        mockData.users[1].pass = '$2b$10$bcbZPdhSrfnTFLGQPQ7F3e/iYbzwy8H4eKEsfmLPd11vYhyj8ktgi'; // Reset the password before the test
-        const response = await request(app)
-            .post('/change_password')
-            .send({ user_email: attempt_user_email, new_password: attempt_password });
-        
-        // Asserts
-        expect(response.status).toBe(400);
-        expect(response.body.message).toEqual(expected_response);
-    });
-
-    test('shouldn\'t change the user\'s password if the new password is empty.', async () => {
-        //Arrange
-        const attempt_user_email = "3316@gmail.com";
-        const attempt_password = "     ";
-
-        const expected_response = `The password must contain at least 8 characters, 1 uppercase letter and one special character.`;
-
-        // Act
-        const response = await request(app)
-            .post('/change_password')
-            .send({ user_email: attempt_user_email, new_password: attempt_password });
-        
-        // Asserts
-        expect(response.status).toBe(400);
-        expect(response.body.message).toEqual(expected_response);
-    });
-
-    test('shouldn\'t change the user\'s password if the email is unknow', async () => {
-        //Arrange
-        const attempt_user_email = "aaaaaaa@gmail.com";
-        const attempt_password = "Jesuistropfort95";
-
-        const expected_response = `No user was found with the specified email address.`;
-
-        // Act
-        const response = await request(app)
-            .post('/change_password')
-            .send({ user_email: attempt_user_email, new_password: attempt_password });
-        
-        // Asserts
-        expect(response.status).toBe(404);
-        expect(response.body.message).toEqual(expected_response);
-    });
-});
-
-
 describe('/most_added_games',()=>{
     test('should fetch the ten most added games', async() =>{
         //Arrange
@@ -505,7 +432,81 @@ describe('Authorization dependent routes tests', () => {
        
     });
 
-   
+    describe('/change_password', () => {
+        test('should change the user password.', async () => {
+            //Arrange
+            const attempt_user_email = "3316@gmail.com";
+            const attempt_password = "Moddjito123*";
+    
+            const expected_response = `The password has been changed successfully.`;
+    
+            // Act
+            const response = await request(app)
+                .post('/change_password')
+                .send({ user_email: attempt_user_email, new_password: attempt_password })
+                .set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}; Max-Age=432000000; HttpOnly; SameSite=Lax`);
+            
+            // Asserts
+            expect(response.status).toBe(200);
+            expect(response.body.data).toEqual(expected_response);
+        });
+    
+        test('shouldn\'t change the user\'s password if the new password is identical that the old one.', async () => {
+            //Arrange
+            const attempt_user_email = "3316@gmail.com";
+            const attempt_password = "monMotDePasseSecurise123!";
+    
+            const expected_response = `The new password must be different from the old one.`;
+    
+            // Act
+            mockData.users[1].pass = '$2b$10$bcbZPdhSrfnTFLGQPQ7F3e/iYbzwy8H4eKEsfmLPd11vYhyj8ktgi'; // Reset the password before the test
+            const response = await request(app)
+                .post('/change_password')
+                .send({ user_email: attempt_user_email, new_password: attempt_password })
+                .set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}; Max-Age=432000000; HttpOnly; SameSite=Lax`);
+            
+            // Asserts
+            expect(response.status).toBe(400);
+            expect(response.body.message).toEqual(expected_response);
+        });
+    
+        test('shouldn\'t change the user\'s password if the new password is empty.', async () => {
+            //Arrange
+            const attempt_user_email = "3316@gmail.com";
+            const attempt_password = "     ";
+    
+            const expected_response = `The password must contain at least 8 characters, 1 uppercase letter, and one special character.`;
+    
+            // Act
+            const response = await request(app)
+                .post('/change_password')
+                .send({ user_email: attempt_user_email, new_password: attempt_password })
+                .set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}; Max-Age=432000000; HttpOnly; SameSite=Lax`);
+            
+            // Asserts
+            expect(response.status).toBe(400);
+            expect(response.body.message).toEqual(expected_response);
+        });
+    
+        test('shouldn\'t change the user\'s password if the email is unknow', async () => {
+            //Arrange
+            const attempt_user_email = "aaaaaaa@gmail.com";
+            const attempt_password = "Jesuistropfort95";
+    
+            const expected_response = `No user was found with the specified email address.`;
+    
+            // Act
+            const response = await request(app)
+                .post('/change_password')
+                .send({ user_email: attempt_user_email, new_password: attempt_password })
+                .set('Authorization', `Bearer ${accessToken}`).set('Cookie', `refreshToken=s:${cookieValueSign}; Max-Age=432000000; HttpOnly; SameSite=Lax`);
+            
+            // Asserts
+            expect(response.status).toBe(404);
+            expect(response.body.message).toEqual(expected_response);
+        });
+    });
+
     describe('test on the gamelist path', () => {
 
         test('should return the game list of a user, if he is authentificated', async() =>{

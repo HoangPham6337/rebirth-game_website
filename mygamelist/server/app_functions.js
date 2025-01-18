@@ -3,31 +3,73 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import useragent from 'useragent';
+import nodemailer from 'nodemailer';
+import mongoose from 'mongoose';
+
+import User from './Schemas/Users';
+import Game from './Schemas/Games';
+import Comment from './Schemas/Comments';
+import Token from './Schemas/Tokens';
 
 
+// async function mongooseConnect () {
+//     // Connexion à la base de données MongoDB
+//     await mongoose.connect('mongodb://localhost:27017/test', {
+//         useNewUrlParser: true,
+//         useUnifiedTopology: true
+//     }).then(() => {
+//         console.log("Connected to MongoDB");
+//     }).catch((err) => {
+//         console.log("Failed to connect to MongoDB", err);
+//     });
+// }
+
+// mongooseConnect();
 
 export const checkIfEmailIsValid = (email) => {
-    const emailRegex = /^(?=.{1,55}$)[a-zA-Z0-9](?!.*\.\.)[a-zA-Z0-9._%+-]{0,62}@[a-zA-Z0-9.-]{1,63}\.[a-zA-Z]{2,6}$/;
+    if (!email) throw new ReferenceError("Missing argument.");
+    if (typeof email !== "string") throw new TypeError("Argument has wrong type.");
 
-    return emailRegex.test(email);
+    const emailRegex = /^(?=.{1,100}$)(?=.{1,64}@)[a-zA-Z0-9](?!.*\.\.)[a-zA-Z0-9._%+-]{0,62}@[a-zA-Z0-9-]{1,35}\.[a-zA-Z]{2,6}$/;
+
+    try {
+        return emailRegex.test(email);
+    } catch(e) {
+        throw e;
+    }
 }
 
 export const checkIfUserNameIsValid = (username) => {
-    const usernameRegex = /^(?=.{7,25}$)(?!.*--)(?!.*([a-zA-Z])\1\1)[a-zA-Z0-9](?!.*-$)[a-zA-Z0-9-]*[a-zA-Z0-9]$/;
+    if (!username) throw new ReferenceError("Missing argument.");
+    if (typeof username !== "string") throw new TypeError("Argument has wrong type.");
 
-    return usernameRegex.test(username);
+    const usernameRegex = /^(?=.{7,35}$)(?!.*--)(?!.*([a-zA-Z])\1\1)[a-zA-Z0-9](?!.*-$)[a-zA-Z0-9-]*[a-zA-Z0-9]$/;
+
+    try {
+        return usernameRegex.test(username);
+    } catch(e) {
+        throw e;
+    }
 }
 
 export const checkIfPassIsValid = (password) => {
-    if (password.trim() === "") return false;
+    if (!password) throw new ReferenceError("Missing argument.");
+    if (typeof password !== "string") throw new TypeError("Argument has wrong type.");
 
     const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&\s])((?!\s\s).){8,128}$/;
 
-    return passRegex.test(password);
+    try {
+        return passRegex.test(password);
+    } catch(e) {
+        throw e;
+    }
 
 }
 
 export const hashPassword = async (password) => {
+    if (!password) throw new ReferenceError("Missing argument.");
+    if (typeof password !== "string") throw new TypeError("Argument has wrong type.");
+
     try{
         const saltRounds=10; // Nb de tours pour gen le sel (plus il est élévé, plus c'est sécurisé).
         const hashPassword = await bcrypt.hash(password, saltRounds);
@@ -39,37 +81,65 @@ export const hashPassword = async (password) => {
     
 }
 
+// Configuration du transporter
+// const transporter = nodemailer.createTransport({
+//     service: 'gmail',
+//     auth: {
+//         user: process.env.EMAIL_USER, // Mail
+//         pass: process.env.EMAIL_PASS, // MDP d'application
+//     }
+// });
+
+// export const sendRecoveryMail = async (to, text) => {
+//     if (!to || !text) throw new ReferenceError('Arguments missing.');
+//     if (typeof to !== "string" || typeof text !== "string") throw new Error('The arguments must be string.');
+
+//     const mailOptions = {
+//         from: process.env.EMAIL_USER,
+//         to, 
+//         subject:"MangaVerse procédure de récupération de mot de passe.",
+//         text,
+//     };
+
+//     return await transporter.sendMail(mailOptions);
+// }
+
 export async function addGameToList(user_id, game_id) {
     if (!user_id) {
         throw new Error("The property user_id of the object req.user has not been specified.");
     }
+
     if (!game_id) {
         throw new Error("No game_id specified.");
     }
 
+    if (typeof game_id != "number" || typeof user_id !== "number") {
+        throw new Error("Arguments must be number.");
+    }
+   
     try {
         // Check if the user and the game exist in the database
         // If the user or the game doesn't exist, throw an exception
-        const gameExists = await mongomock.findGames({game_id},1);
-        const userExists = await mongomock.findUser(user_id);
-        
-        if (!gameExists) {
+        const game = await Game.findOne({ _id: game_id});
+        if (!game) {
             throw new Error("The game has not been found.");
         }
-        if (!userExists) {
+
+        const user = await mongomock.findUser(user_id);
+        if (!user) {
             throw new Error("The user has not been found.");
         }
 
         // Check if the game is already in the user's list
-        const userGameList = await mongomock.userGameList(user_id);
-        const isAlreadyInList = userGameList.some(game => game.game_id === game_id);
+        const isAlreadyInList = user.game_list.includes(game_id);
 
         if (isAlreadyInList) {
             throw new Error("The game is already in the user's list.");
         }
 
-        // Add the game to the user's list
-        return await mongomock.addGameIntoList(user_id, game_id);
+       // Add the game to the user's list
+       return await User.updateOne({ user_id: user_id }, { $push: { game_list: game_id } });
+        
     } catch(e) {
         throw e;
     }
@@ -77,6 +147,9 @@ export async function addGameToList(user_id, game_id) {
 
 
 export async function searchGame(filters,page_number) {
+
+    if (!filters) throw new ReferenceError('Missing argument.');
+    if (typeof filters != "object") throw new TypeError('filters argument must be a objet.');
 
     const checkedFilters = {}; // Filter who will be used.
 
@@ -102,6 +175,10 @@ export async function getUserGameList(user_id) {
         throw new Error("The user_id has not been specified.");
     }
 
+    if (typeof user_id !== "number") {
+        throw new Error("Wrong type argument.");
+    }
+
     try {
          // Get the user from the database
         const user = await mongomock.findUser(user_id);
@@ -116,20 +193,29 @@ export async function getUserGameList(user_id) {
 
         // Return the game list along with any other additional information
         return gameList;
+
     } catch(e) {
         throw e;
     }
 }
 
-export async function addUser(user_email, hashPass, user_username) {
-    if (!user_email || !hashPass || !user_username) throw new Error("missing arguments.");
-
+export async function addUser(user_email, user_pass, user_username) {
+    if (!user_email || !user_pass || !user_username) throw new Error("missing arguments.");
+    if (typeof user_email !== "string" || typeof user_pass !== "string" || typeof user_username !== "string") throw new Error("Wrong type arguments.");
 
     try {
-        // Check if email and  username is already taken.
 
+        // Check if email / pass / username are valid.
+        if (!checkIfEmailIsValid(user_email)) throw new Error('Invalid email.');
+        if (!checkIfPassIsValid(user_pass)) throw new Error('Invalid password.');
+        if (!checkIfUserNameIsValid(user_username)) throw new Error('Invalid username.');
 
-        const response = await mongomock.addUser({"email":user_email, "pass":hashPass, "username":user_username,"Game_list":[],"profile_picture":""});
+        // Check if email or  username is already taken.
+        const  existingUser = "";
+
+        if (existingUser) throw new Error('Email or username already taken.');
+
+        const response = await mongomock.addUser({"email":user_email, "pass":user_pass, "username":user_username,"Game_list":[],"profile_picture":""});
         return response
     } catch (e) {
         throw e;
@@ -169,12 +255,6 @@ export async function delUser(user_id, attempt_pass) {
 }
 
 
- // Check if a new access token is provided, to include it in the response
-//  const response = {};
-//  if (newAccessToken) {
-//      response['newAccessToken'] = newAccessToken;
-//  }
-
 export async function processLogin(user_email, user_pass, req) {
     if (!user_pass) {
         throw new Error("No password has been specified.");
@@ -196,7 +276,6 @@ export async function processLogin(user_email, user_pass, req) {
                 user_id: user.user_id,
                 user_email: user.user_email,
                 photoprofil: user.photoprofil,
-                csrf_token: crypto.randomBytes(32).toString('hex'),
             },
             process.env.ACCES_JWT_SECRET,
             { expiresIn: '15m', algorithm: 'HS256' }
@@ -236,7 +315,11 @@ export async function processLogin(user_email, user_pass, req) {
 }
 
 export async function logoutProcess(refreshToken, accessToken, req) {
-    if (refreshToken && accessToken) {
+    if (!refreshToken || !accessToken) throw new ReferenceError('Both refreshToken and accessToken are required.');
+    if(typeof refreshToken !== "string" || typeof accessToken !== "string") throw new TypeError('Wrong type arguments.');
+
+    if (!req.headers['user-agent']) throw new Error("User-Agent header is missing.");
+      
         const user = req.user;
         const agent = useragent.parse(req.headers['user-agent']);
 
@@ -262,7 +345,7 @@ export async function logoutProcess(refreshToken, accessToken, req) {
             isRevoked: false,
             revokedAt: null,
           });
-    }
+    
 
     return { message: 'Successful disconnection', removeAccessToken: true };
 }
@@ -480,6 +563,8 @@ export async function unlikeComment(user_id, game_id, comment_id) {
 }
 
 export async function changePassword  (user_email, new_password) {
+    if (!user_email || !new_password) throw new Error("Arguments missing.");
+
     try {
         // Search the user in the database
         const user = await mongomock.findUser(user_email);
@@ -499,12 +584,84 @@ export async function changePassword  (user_email, new_password) {
         }
 
         // Hash the new password
-        const hashedPassword = await bcrypt.hash(new_password, 10);
+        const hashedPassword = await hashPassword(new_password);
 
         // Update the user's password in the database
         await mongomock.changePassword(user.user_id, hashedPassword);
         
-        return { status: 200, message: "The password has been changed successfully." };
+        return "The password has been changed successfully.";
+    } catch (e) {
+        throw e;
+    }
+};
+
+export async function fetchTenMostAddedGames() {
+    try {
+        const response = await mongomock.tenMostAddedGames();
+        return response;
+    } catch (e) {
+        throw e;
+    }
+};
+
+export async function fetchTopRatedGamesByGenre(genre) {
+    if (!genre) throw new ReferenceError('Genre argument missing.');
+    if (typeof genre !== "string") throw new TypeError('Genre argument has wrong type.');
+
+    try {
+        const response = await mongomock.topRatedGameByGenre(genre);
+        return response;
+
+    } catch (e) {
+        throw e;
+    }
+};
+
+export async function fetchMostRecentGames(game_type = "any", page_number = 1) {
+    try {
+        const response = await mongomock.mostRecentGame(game_type, page_number);
+        return response;
+    } catch (e) {
+        throw e;
+    }
+};
+
+export async function sendPasswordRecoveryEmail(user_email, res) {
+    if (!user_email) {
+        throw Error("Email argument is missing.");
+    }
+
+    try {
+
+        // Search the user in the bd
+        const user = await mongomock.findUser(user_email);
+        if (!user) {
+            throw new Error("Your request could not be processed, please try again");
+        }
+
+        // Create cookie data
+        const cookieData = {
+            recovery_token: crypto.lib.WordArray.random(32).toString(crypto.enc.Hex),
+            user_id: user.user_id,
+            user_email: user.user_email,
+        };
+
+        // Configue the cookie
+        res.cookie('recovery_cookie', JSON.stringify(cookieData), {
+            httpOnly: true,
+            secure: true,
+            maxAge: 60 * 60 * 1000, // 1 hour
+            signed: true, // Sign the cookie
+        });
+
+        // Create the recovery mail
+        const resetLink = `https://5001/reset-password?token=${cookieData.recovery_token}`;
+        const text = `Cliquez sur le lien suivant pour réinitialiser votre mot de passe : ${resetLink}`;
+
+        // Send mail
+        await sendRecoveryMail(user.user_email, text);
+
+        return "Recovery mail has been sended.";
     } catch (e) {
         throw e;
     }

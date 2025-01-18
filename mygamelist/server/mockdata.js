@@ -7641,9 +7641,17 @@ const mockData={
     }
 ]
 ,
-    "tokens":[
-
-]
+    "tokens":[{
+        token: "abcd1234",
+        type: "access",
+        userId: 1245512,
+        createdAt: new Date(),
+        expiredAt: new Date(new Date().getTime() + 3600 * 1000), // 1 heure plus tard
+        isRevoked: false,
+        revokedAt: null,
+        ipAddress: "192.168.1.1",
+        deviceInfo: "Mozilla/5.0"
+      }]
 }
 
 export default mockData;
