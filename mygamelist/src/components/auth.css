@@ -266,6 +266,7 @@
   transition: background 0.3s, transform 0.2s;
   margin: 0 auto;
   margin-bottom: 3%;
+  font-family: 'Roboto', 'sans-serif';
 }
 
 .login-section button:hover {

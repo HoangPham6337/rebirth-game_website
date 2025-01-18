@@ -1,5 +1,5 @@
 body {
-  font-family: 'Rudik', Arial, sans-serif;
+
   margin: 0;
   background-color: #0e0f10;
   color: white;
@@ -45,7 +45,7 @@ body {
   display: flex;
   align-items: center;
   gap: 5px; /* Espacement entre l'icône et le texte */
-  font-family: 'Rudik', Arial, sans-serif;
+  font-family: 'Roboto', 'sans-serif';
   font-size: 14px; /* Taille ajustée */
   
   color: white;
@@ -60,6 +60,7 @@ body {
 
 .nav-text {
   display: inline-block; /* Affiche toujours le texte par défaut */
+  font-family: 'Roboto', sans-serif;
 }
 
 .responsive-only {
@@ -114,7 +115,7 @@ body {
   color: white;
   padding: 8px; /* Taille réduite */
   font-size: 14px; /* Taille réduite */
-  
+  font-family: 'Roboto', 'sans-serif';
   text-align: center;
   border: none;
   border-radius: 5px;
@@ -335,7 +336,7 @@ body {
 .footer-links ul li a {
   color: #ddd;
   text-decoration: none;
-
+  font-family: 'Roboto', 'sans-serif';
 }
 
 .footer-links ul li a:hover {
@@ -404,21 +405,9 @@ body {
   list-style-type: none;
 }
 
-/* Style pour chaque élément de classement */
-.ranking-item {
-  background-color: #333; /* Fond sombre */
-  margin: 8px 0;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
 
-/* Changement de couleur au survol */
-.ranking-item:hover {
-  background-color: #555;
-  transform: scale(1.05); /* Effet de zoom au survol */
-}
+
+
 
 /* Style du titre de chaque bloc */
 .ranking-title {
@@ -428,10 +417,6 @@ body {
   font-weight: bold;
 }
 
-/* Optionnel : ajouter une bordure ou un autre effet */
-.ranking-item:active {
-  background-color: #777; /* Change la couleur lors du clic */
-}
 
 /* Styles supplémentaires pour s'assurer que les éléments sont bien espacés et lisibles */
 .ranking-block li {
@@ -618,7 +603,8 @@ body {
 .logo-text {
   font-size: 30px; /* Taille du texte */
   font-weight: bold;
-
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1.5px;
   display: block; /* Assurez-vous qu'il est affiché */
 }
 
@@ -644,4 +630,5 @@ body {
   display: flex;
   justify-content: flex-end; /* Alignement à droite */
   gap: 50px;
+  font-family: 'Roboto', 'sans-serif';
 } 

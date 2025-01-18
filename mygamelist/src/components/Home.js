@@ -4,6 +4,7 @@ import "./Home.css";
 import SearchBar from "./SearchBar.js";
 import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
+import AccountInfo from "./AccountInfo.js";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
@@ -28,36 +29,30 @@ function Home() {
   });
   const [showPopup, setShowPopup] = useState(false);
   const [showAllRankings, setShowAllRankings] = useState(false);
+  const [showAccountInfo, setShowAccountInfo] = useState(false);
   const logoRef = useRef(null);
-  const navigate = useNavigate();
   const timeoutId = useRef(null);
+  const navigate = useNavigate();
 
-  // Fonction pour afficher ou cacher le pop-up
-  const handleMouseToggle = (visible) => {
-    if (visible) {
-      setShowPopup(true);
-      clearTimeout(timeoutId.current);
-    } else {
-      timeoutId.current = setTimeout(() => setShowPopup(false), 1000);
-    }
+  const handleAccountClick = () => {
+    setShowAccountInfo(true); // Afficher les infos du compte
   };
 
-  const handleGenreClick = (genre) => {
-    navigate(`/classement/${genre}`);
+  const handleBackToHome = () => {
+    setShowAccountInfo(false); // Revenir à l'accueil
   };
 
   useEffect(() => {
+    const genres = ["Plateforme", "Aventure", "Indépendant"];
     const loadGamesByGenre = async () => {
       try {
-        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme");
-        const aventureGames = await fetchTopRatedGamesByGenre("Aventure");
-        const independantGames = await fetchTopRatedGamesByGenre("Indépendant");
-
-        setGamesByGenre({
-          Plateforme: plateformeGames || [],
-          Aventure: aventureGames || [],
-          Indépendant: independantGames || [],
-        });
+        const promises = genres.map((genre) => fetchTopRatedGamesByGenre(genre));
+        const results = await Promise.all(promises);
+        const newGamesByGenre = genres.reduce((acc, genre, index) => {
+          acc[genre] = results[index] || [];
+          return acc;
+        }, {});
+        setGamesByGenre(newGamesByGenre);
       } catch (error) {
         console.error("Erreur lors du chargement des jeux :", error);
       }
@@ -84,6 +79,19 @@ function Home() {
     }
   };
 
+  const handleMouseToggle = (visible) => {
+    if (visible) {
+      setShowPopup(true);
+      clearTimeout(timeoutId.current);
+    } else {
+      timeoutId.current = setTimeout(() => setShowPopup(false), 1000);
+    }
+  };
+
+  const handleGenreClick = (genre) => {
+    navigate(`/classement/${genre}`);
+  };
+
   const toggleShowAll = () => {
     setShowAllRankings((prev) => !prev);
   };
@@ -102,6 +110,17 @@ function Home() {
   ];
 
   const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3);
+
+  if (showAccountInfo) {
+    return (
+      <div>
+        <button onClick={handleBackToHome} className="back-button">
+          Retour
+        </button>
+        <AccountInfo />
+      </div>
+    );
+  }
 
   if (selectedGame) {
     return <GameDetails game={selectedGame} onBack={handleBack} />;
@@ -161,7 +180,11 @@ function Home() {
             <span className="nav-text">Favoris</span>
             <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
           </Link>
-          <Link to="/login" className="nav-item">
+          <Link
+            to="/account"
+            className="nav-item"
+            onClick={handleAccountClick}
+          >
             <span className="nav-text">Compte</span>
             <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
           </Link>

@@ -63,6 +63,7 @@
   border-radius: 10px; /* Coins arrondis pour un look plus moderne */
   transition: background-color 0.3s ease, transform 0.3s ease;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre douce */
+  font-family: 'Roboto', 'sans-serif';
 }
 
 .see-more:hover {
@@ -126,6 +127,7 @@
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  font-family: 'Roboto', 'sans-serif';
 }
 
 .apply-filters-button:hover {
