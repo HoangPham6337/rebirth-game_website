@@ -1,0 +1,98 @@
+/* Conteneur principal */
+.rankings-page {
+    padding: 40px;
+    text-align: center;
+  
+  
+
+    padding: 20px;
+    text-align: center;
+  }
+ 
+  
+  .back-button:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Titre principal */
+  .rankings-title {
+    margin-bottom: 5%;
+    padding-top: 10px;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5% ;
+    margin-top: 5%;
+  }
+  
+  /* Grille des classements */
+  .rankings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes */
+    gap: 20px; /* Espacement entre les éléments */
+    justify-items: center; /* Centrer les items horizontalement */
+  }
+  
+  /* Chaque élément de classement */
+  .ranking-item {
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #22262a;
+    transition: background-color 0.3s, transform 0.3s;
+    text-align: center; /* Centrer le texte */
+    width: 85%; /* Pour une taille uniforme */
+    
+    width: 90%; /* Pour une taille uniforme */
+  }
+  
+  /* Lien à l'intérieur de chaque classement */
+  .ranking-link {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    color: #ffffff;
+    display: block;
+  }
+  
+  /* Nom du genre dans le lien */
+  .ranking-genre {
+    font-style: italic;
+    color: #007bff;
+  }
+  
+  /* Effet hover sur chaque classement */
+  .ranking-item:hover {
+    background-color: #007bff; /* Fond bleu clair */
+    transform: scale(1.03); /* Léger zoom */
+    .ranking-genre {
+        color: #22262a;
+      }
+  }
+
+  
+  a {
+    color :#ffffff
+  }
+ 
+ 
+  
+  
+
+  
+  /* Responsive pour les petits écrans */
+  @media (max-width: 768px) {
+     /* Titre principal */
+  .rankings-title {
+    margin-top: 15%;
+  }
+    .rankings-grid {
+      grid-template-columns: repeat(2, 1fr); /* 2 colonnes pour les écrans moyens */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .rankings-grid {
+      grid-template-columns: 1fr; /* 1 colonne pour les petits écrans */
+    }
+  }
+  

@@ -1,7 +1,14 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import TopGames from './components/TopGames.js';
+import RankingsPage from './components/RankingsPage.js'; // Page intermédiaire pour les classements
 import Home from './components/Home.js';
-import Login from './components/Login.js';
+import LoginPage from './components/LoginPage.js';
+import RegisterPage from './components/RegisterPage.js';
+import ChangePasswordPage from './components/ChangePasswordPage.js';
+import AboutPage from './components/about.js';
+import TermsPage from './components/terms.js';
+import PrivacyPage from './components/privacy.js';
 
 function App() {
   useEffect(() => {
@@ -26,8 +33,24 @@ function App() {
     <Router>
       <div className="App">
         <Routes>
-          <Route path="/" element={<Home />} /> {/* Suppression de la prop images */}
-          <Route path="/login" element={<Login />} />
+          {/* Page d'accueil */}
+          <Route path="/" element={<Home />} />
+          
+          {/* Page des classements */}
+          <Route path="/classement" element={<RankingsPage />} />
+
+          {/* Page des jeux pour un classement spécifique */}
+          <Route path="/classement/:genre" element={<TopGames />} />
+
+          {/* Authentification */}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/change-password" element={<ChangePasswordPage />} />
+
+          {/* Pages légales et d'information */}
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </div>
     </Router>

@@ -1,7 +1,6 @@
 import { mockData } from "./mockdata.js";
 
 
-
 const isEqual = (first_array,second_array)=>{
 
     if(first_array.length === second_array.length){
@@ -37,72 +36,71 @@ const checkIfCommentExist = (comment_id)=>{
   }
 }
 
-const findTitleAbbreviation = (str)=>{
-  try{
-    const str_trim = str.trim();
-    let abreviation="";
-    const words = str_trim.split(" ");
+const caseInsensitiveIncludes = (str, substr) => {
+  return str.toLowerCase().includes(substr.toLowerCase());
+};
 
-    for(let word of words){
-      if(word.length > 0){
-        abreviation += word[0];
-      }
-    } 
-
-    return abreviation;
-  }catch(e){
-    console.error(e.message);
-  }
-
-}
-
- export const mongomock={
-  findGames: (object,page_number) => {
+export const mongomock = {
+  findGames: (object, page_number) => {
     return new Promise((resolve, reject) => {
-        try {
+      try {
+        // Vérifications initiales
+        if (Object.keys(object).length === 0)
+          return reject(new ReferenceError(`Aucun paramètre n'a été spécifié.`));
+        if (page_number === undefined)
+          return reject(new ReferenceError(`Veuillez spécifier le numéro de la page !!!`));
+        if (typeof page_number !== "number")
+          return reject(new TypeError(`L'argument page_number doit être de type number.`));
+        if (mockData["games"].length === 0)
+          return reject(new Error(`La collection jeux semble vide.`));
 
-          if(Object.keys(object).length === 0) return reject(new ReferenceError(`Aucun paramètre n'a été spécifié.`));
-          if(page_number === undefined) return reject(new ReferenceError(`Veuillez spécifier le numéro de la page !!!`));
-          if(typeof page_number !== "number") return reject(new TypeError(`l'argument page_number doit être de type number`));
-          if(mockData["games"].length === 0) return reject(new Error(`La collection jeux a l'air vide.`));
+        const maxGamesPerPage = 10; // Nombre maximum de jeux par page
+        const lastPage = page_number - 1; // Page précédente (basée sur un index 0)
+        const indexFirstGameOfThePage = lastPage * maxGamesPerPage; // Index du premier jeu de la page
+        const indexLastGameOfThePage = page_number * maxGamesPerPage; // Index du dernier jeu de la page
 
-          const maxGamesPerPage=10;
-          const lastPage= page_number - 1;
-          const indexFirstGameOfThePage = lastPage * maxGamesPerPage;
-          const indexLastGameOfThePage = page_number * maxGamesPerPage;
+        // Filtrage des résultats selon les critères
+        const results = mockData["games"].filter(game =>
+          Object.keys(object).every(key => {
+            const keyValue = object[key];
+            const gameValue = game[key];
 
-          const results = mockData["games"].filter(game =>   // Récupère les jeux correspondant aux filtres.
-            Object.keys(object).every(key => {
-                const keyValue = object[key];
-                const gameValue = game[key];
-                if (keyValue && (typeof  keyValue === "string" || typeof  keyValue === "number")) {
-                    if (typeof gameValue === "number") {  // Dans le cas où la valeur de l'attribut du jeu est un number.
-                        return gameValue ===  keyValue;
-                    }
-                    if (Array.isArray(gameValue)) { 
-                        return gameValue.some(item => item.includes(keyValue)); 
-                    }
-                    return String(gameValue.toLowerCase()).includes(keyValue.toLowerCase()) ||  String(findTitleAbbreviation(gameValue).toLowerCase()).includes(keyValue.toLowerCase()); // return true si je jeu contient la valeur du paramètre ou si on abbréviation est égal à celui-ci.
-                }
-                return isEqual(keyValue, gameValue); // Dans le cas où le filtre est un tableau.
-            })
-          );
+            if (keyValue && (typeof keyValue === "string" || typeof keyValue === "number")) {
+              if (typeof gameValue === "number") {
+                // Si la valeur de l'attribut du jeu est un nombre
+                return gameValue === keyValue;
+              }
+              if (Array.isArray(gameValue)) {
+                // Si l'attribut est un tableau (par exemple, genres ou plateformes)
+                const keyValues = keyValue.split(',').map(value => value.trim().toLowerCase());
+                return keyValues.every(item =>
+                  gameValue.some(gameItem => String(gameItem).toLowerCase().includes(item))
+                );
+              }
+              // Comparaison de chaînes de caractères insensible à la casse
+              return String(gameValue).toLowerCase().includes(String(keyValue).toLowerCase());
+            }
+            // Comparaison pour des structures plus complexes (tableaux, objets, etc.)
+            return isEqual(keyValue, gameValue);
+          })
+        );
 
-          if(results.length === 0) return reject(new Error(`Aucune données n'a été trouvé pour la requête saisie.`));
+        // Vérifications post-filtrage
+        if (results.length === 0)
+          return reject(new Error(`Aucune donnée trouvée pour la requête saisie.`));
 
-          if(results.length - 1 >= indexFirstGameOfThePage){
-            return resolve(results.slice(indexFirstGameOfThePage,indexLastGameOfThePage));
-          } else {
-            return resolve([]);
-          }
-            
-        } catch (e) {
-            return reject(new Error(`Un soucis avec la base de données a empêché la récupération des jeux: ${e.message}`));
+        // Pagination des résultats
+        if (results.length - 1 >= indexFirstGameOfThePage) {
+          return resolve(results.slice(indexFirstGameOfThePage, indexLastGameOfThePage));
+        } else {
+          return resolve([]); // Pas de résultats pour cette page
         }
+      } catch (e) {
+        return reject(new Error(`Un problème avec la base de données a empêché la récupération des jeux : ${e.message}`));
+      }
     });
-},
+  },
 
-   
 
   userGameList :(user_id) =>{
     return new Promise((resolve, reject) => {
@@ -320,22 +318,23 @@ const findTitleAbbreviation = (str)=>{
       }
   },
 
-  findUser: (user_email) => {
+  login_process: (user_email, user_pass) => {
     return new Promise((resolve, reject) => {
       try {
         if(!user_email) return reject(new ReferenceError(`Aucun mail n'a été spécifié.`));
-        if(typeof user_email !== "string") return reject(new TypeError(`L'attribut user_email doit être de type string !!!`));
+        if(!user_pass) return reject(new ReferenceError(`Aucun mot de passe n'a été spécifié.`));
+        if(typeof user_email !== "string" || typeof user_pass !== "string") return reject(new TypeError(`Les attributs doivent être de type string !!!`));
 
-        const user = mockData["users"].find(
-          (user) => user["email"] === user_email
+        const match = mockData["users"].some(
+          (user) => user["email"] === user_email && user["pass"] === user_pass
         );
-        if (user) {
-          return resolve(user);
+        if (match) {
+          return resolve("Ouverture de session pour l'utilisateur.");
         } else {
-          return resolve(null);
+          return reject(new Error("Les données saisies n'ont pas permis de vous authentifier."));
         }
       } catch (e) {
-          return reject(new Error(`Une erreur est survenue lors de la récupération d'un user: ${e.message}`));
+          return reject(new Error(`Une erreur est survenue pendant l'authentification: ${e.message}`));
       }
     });
   },
@@ -343,13 +342,20 @@ const findTitleAbbreviation = (str)=>{
   changePassword: (user_id,new_password) =>{
     return new Promise((resolve,reject) => {
       try{
-        if(!user_id || !new_password) return reject(ReferenceError(`Un ou plusieurs paramètres ne sont pas définis.`));
-        if(typeof user_id !== "number" || typeof new_password !== "string") return reject(TypeError(`Un ou plusieurs paramètres ne sont pas du bon type.`));
-        
+        if(inUsers(user_id)){
           const user = mockData["users"].find(user => user.user_id === user_id);
-          user.pass=new_password;
-          return resolve(`Le mot de pass de l'user ${user_id} a bien été changé.`);
-        
+
+          if(user.pass !== new_password){
+            user.pass=new_password;
+            return resolve(`Le mot de pass de l'user ${user_id} a bien été changé.`);
+
+          } else {
+            return reject(new Error(`Le nouveau mot de passe doit être différent de l'ancien !!!`));
+          }
+
+        } else {
+          return reject(new Error(`L'utilisateur ${user_id} n'est pas connu.`));
+        }
       } catch (e) {
           return reject(new Error(`Une erreur n'a pas permis le changement de mot de passe. Erreur: ${e.message}`));
       }
@@ -387,6 +393,8 @@ const findTitleAbbreviation = (str)=>{
       }
     })
   },
+
+  
 
   mostRecentGame:(game_type, page_number) => {
     return new Promise ((resolve,reject) => {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./Carousel.css";
 
-function Carousel({ images }) {
+function Carousel({ images, onGameSelect }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -31,6 +31,7 @@ function Carousel({ images }) {
                 ? "carousel_card carousel_card-active"
                 : "carousel_card"
             }
+            onClick={() => onGameSelect(game)} // Appel de onGameSelect lors du clic
           >
             <img
               className="card_image"
