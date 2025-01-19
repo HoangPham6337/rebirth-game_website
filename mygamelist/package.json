@@ -24,6 +24,8 @@
 
     "jsonwebtoken": "^9.0.2",
 
+    "mongoose": "^8.9.1",
+
     "nodemailer": "^6.9.16",
 
     "react": "^18.3.1",
@@ -31,6 +33,12 @@
     "react-router-dom": "^7.0.1",
     "react-scripts": "^5.0.1",
     "supertest": "^7.0.0",
+<<<<<<< HEAD
+=======
+
+    "useragent": "^2.3.0",
+
+>>>>>>> Rodlens
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -38,7 +46,14 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
+<<<<<<< HEAD
     "jest": "jest"
+=======
+
+    "jest": "jest",
+
+    "start-all": "concurrently \"npm run start\" \"node server/app.js\""
+>>>>>>> Rodlens
 
   },
   "eslintConfig": {
@@ -66,6 +81,8 @@
     "babel-jest": "^29.7.0",
     "concurrently": "^9.1.2",
     "jest": "^27.5.1"
+
+    "concurrently": "^9.1.0",
 
     "dotenv": "^16.4.7",
 
