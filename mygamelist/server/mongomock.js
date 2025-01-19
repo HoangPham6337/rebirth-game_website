@@ -377,16 +377,17 @@ const mongomock={
         const user = mockData["users"].find(
           (user) => user["email"] === user_info || user["user_id"] === user_info
         );
-        if (match) {
-          return resolve("Ouverture de session pour l'utilisateur.");
+        if (user) {
+          return resolve(user);
         } else {
-          return reject(new Error("Les données saisies n'ont pas permis de vous authentifier."));
+          return resolve(null);
         }
       } catch (e) {
-          return reject(new Error(`Une erreur est survenue pendant l'authentification: ${e.message}`));
+          return reject(new Error(`Une erreur est survenue lors de la récupération d'un user: ${e.message}`));
       }
     });
-  },
+  }
+,
 
   changePassword: (user_id,new_password) =>{
     return new Promise((resolve,reject) => {
