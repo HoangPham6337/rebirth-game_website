@@ -1,4 +1,3 @@
-import app from "../../app.js";
 import mockData from "../../mockdata.js";
 import User from "../../Schemas/Users.js";
 import Game from "../../Schemas/Games.js";
@@ -108,15 +107,51 @@ jest.mock("mongoose", () => ({
                 }
             })
         }
+    } else if (modelName === "Comments") {
+        return {
+          find: jest.fn().mockResolvedValue({
+            skip: jest.fn().mockImplementation((skipValue) => {
+              return {
+                limit: jest.fn().mockImplementation((limit) => {
+                  return [
+                    { "comment_id":1, "user_id":6309, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":2, "user_id":3333, "game_id":1, "content":"Cool", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":3, "user_id":4444, "game_id":1, "content":"Osef", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":4, "user_id":5555, "game_id":1, "content":"ok", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":5, "user_id":6666, "game_id":1, "content":"Saaaa", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":6, "user_id":7777, "game_id":1, "content":"bbbb", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":7, "user_id":8888, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":8, "user_id":9999, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":9, "user_id":1010, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+                    { "comment_id":10,"user_id":1111, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" }
+                  ]
+                })
+              }
+            })
+          }),
+
+          findOne: jest.fn().mockResolvedValue({
+            comment_id: 51
+          }),
+
+          updateOne: jest.fn().mockResolvedValue({
+            acknowledged: true,
+            matchedCount: 1,
+            modifiedCount: 1,
+
+          }),
+
+        }
     }
+
 
    
     return {}; 
   }),
 }));
-jest.mock("../Schemas/Games");
-jest.mock("../Schemas/Comments");
-jest.mock("../Schemas/Tokens");
+jest.mock("../../Schemas/Games");
+jest.mock("../../Schemas/Comments");
+jest.mock("../../Schemas/Tokens");
 
 jest.mock('bcrypt',() => {
     return {
@@ -124,8 +159,18 @@ jest.mock('bcrypt',() => {
         compare: jest.fn().mockResolvedValue(true)
     }
 })
+afterEach(() => {
+  // Nettoyage des mocks/timers
+  jest.clearAllTimers();
+  jest.restoreAllMocks();
+});
 
 describe("checkIfEmailIsValid tests", () => {
+  afterEach(() => {
+  // Nettoyage des mocks/timers
+  jest.clearAllTimers();
+  jest.restoreAllMocks();
+});
   test("should return true for valid email adress.", () => {
     // Arrange
     const attempt_email = "Saorichan12785@gmail.com";
@@ -914,12 +959,13 @@ describe("logoutProcess tests", () => {
         const refreshToken = "validRefreshToken";
         const accessToken = "validAccessToken";
         const user = {
-            user_id: "validUserId123",
+            user_id: 3316,
         };
         const req = {
             user: user,
             headers: {
-                'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+                'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                'x-forwarded-for': "203.0.113.195"
             }
 
         };
@@ -945,7 +991,7 @@ describe("logoutProcess tests", () => {
         // Arrange
         const attempt_refreshToken = null;
         const attempt_accessToken = null;
-        const attempt_user = { user_id: "validUserId123" };
+        const attempt_user = { user_id: 3316 };
         const attempt_req = {
             user: attempt_user,
          
@@ -964,7 +1010,7 @@ describe("logoutProcess tests", () => {
         const attempt_refreshToken = "validRefreshToken";
         const attempt_accessToken = "validAccessToken";
         const attempt_user = {
-            user_id: "validUserId123",
+            user_id: 3316,
         };
         const attempt_req = {
             user: attempt_user,
@@ -976,10 +1022,7 @@ describe("logoutProcess tests", () => {
 
         const expected_response = "User-Agent header is missing.";
 
-        // Act
-        const result = await utils.logoutProcess(attempt_refreshToken, attempt_accessToken, attempt_req);
-
-        // Assert
+        // Act & Assert
         await expect(utils.logoutProcess(attempt_refreshToken, attempt_accessToken, attempt_req)).rejects.toThrowError(Error);
         await expect(utils.logoutProcess(attempt_refreshToken, attempt_accessToken, attempt_req)).rejects.toThrowError(expected_response);
     });
@@ -989,7 +1032,7 @@ describe("logoutProcess tests", () => {
         const refreshToken = "validRefreshToken";
         const accessToken = "validAccessToken";
         const user = {
-            user_id: "validUserId123",
+            user_id: 3316,
         };
         const req = {
             user: user,
@@ -1003,9 +1046,354 @@ describe("logoutProcess tests", () => {
         };
 
         const errorMessage = "Error while adding token";
-        mongomock.addToken = jest.fn().mockRejectedValue(new Error(errorMessage));
+        utils.addToken = jest.fn().mockRejectedValue(new Error(errorMessage));
 
         // Act & Assert
-        await expect(logoutProcess(refreshToken, accessToken, req)).rejects.toThrowError(errorMessage);
+        await expect(utils.logoutProcess(refreshToken, accessToken, req)).rejects.toThrowError(errorMessage);
     });
+});
+
+describe('fetchGameComments tests', () => {
+
+  
+  beforeEach(() => {
+      jest.clearAllMocks();
+  });
+
+  test('should throw an error if game_id or page_number is not specified', async () => {
+      await expect(utils.fetchGameComments(null, 1)).rejects.toThrow('Game Id not specified.');
+      await expect(utils.fetchGameComments(1, null)).rejects.toThrow('Page number not specified.');
+  });
+
+  test('should throw an error if game not found', async () => {
+      // Arrange
+      const attempt_game_id = 1;
+      const attempt_page_number = 1;
+      Game.findOne = jest.fn().mockResolvedValue(null);
+
+      // Act & Asserts
+      await expect(utils.fetchGameComments(attempt_game_id, attempt_page_number)).rejects.toThrow('Game not found.');
+  });
+
+  test('should return comments if game exists', async () => {
+      // Arrange
+      const attempt_game_id = 1;
+      const attempt_page_number = 1;
+      const expected_response = [
+        { "comment_id":1, "user_id":6309, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":2, "user_id":3333, "game_id":1, "content":"Cool", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":3, "user_id":4444, "game_id":1, "content":"Osef", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":4, "user_id":5555, "game_id":1, "content":"ok", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":5, "user_id":6666, "game_id":1, "content":"Saaaa", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":6, "user_id":7777, "game_id":1, "content":"bbbb", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":7, "user_id":8888, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":8, "user_id":9999, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":9, "user_id":1010, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" },
+        { "comment_id":10,"user_id":1111, "game_id":1, "content":"Super", "parent_id":0, "likes":[], "created_at":"2024-11-29T12:00:00Z" }
+      ];
+      
+      // Act
+      const comments = await utils.fetchGameComments(attempt_game_id, attempt_page_number);
+
+      // Asserts
+      expect(comments).toEqual(expected_response);
+      expect(utils.fetchGameComments).toHaveBeenCalledWith(attempt_game_id, attempt_page_number);
+  });
+
+  test('should propagate any unexpected errors', async () => {
+    // Arrange
+      const attempt_game_id = 1;
+      const attempt_page_number = 1;
+      
+      Comment.find.skip.limit = jest.fn().mockRejectedValue(new Error('Unexpected error'));
+      
+      // Act & Asserts
+      await expect(utils.fetchGameComments(attempt_game_id, attempt_page_number)).rejects.toThrow('Unexpected error');
+  });
+
+});
+
+describe('addComment tests', () => {
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  
+  test('should throw an error if the user or the game is not found', async () => {
+    // Arrange
+    const attempt_user_id = 1;
+    const attempt_comment_content = 'This is a comment';
+    const attempt_game_id = 123;
+    const attempt_parent_id = null;
+
+    // Mock not found user
+    User.findOne.mockResolvedValue(null);
+    // Mock found game
+    Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+
+    // Act & Assert (User not found)
+    await expect(utils.addComment(attempt_user_id, attempt_comment_content, attempt_game_id, attempt_parent_id))
+        .rejects
+        .toThrow('User not found.');
+
+    // Mock found user
+    User.findOne.mockResolvedValue({ id: attempt_user_id });
+    // Mock not found game
+    Game.findOne.mockResolvedValue(null);
+
+    // Act & Assert (Game not found)
+    await expect(utils.addComment(attempt_user_id, attempt_comment_content, attempt_game_id, attempt_parent_id))
+        .rejects
+        .toThrow('Game not found.');
+});
+
+  test('should successfully add a comment when both user and game are found', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_comment_content = 'This is a comment';
+      const attempt_game_id = 123;
+      const attempt_parent_id = null;
+      const expected_response = {
+        acknowledged: true,
+        matchedCount: 1,
+        modifiedCount: 1,
+      };
+
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id }); 
+
+      // Act
+      const result = await utils.addComment(attempt_user_id, attempt_comment_content, attempt_game_id, attempt_parent_id);
+
+      // Assert
+      expect(result).toEqual(expected_response);
+      expect(User.findOne).toHaveBeenCalledWith(attempt_user_id);
+      expect(Game.findOne).toHaveBeenCalledWith({ game_id: attempt_game_id }, 1);
+      expect(Comment.updateOne).toHaveBeenCalledWith({
+          user_id: attempt_user_id,
+          comment_content: attempt_comment_content,
+          game_id: attempt_game_id,
+          parent_id: attempt_parent_id,
+      }); 
+  });
+
+  
+  test('should propagate any other errors that occur', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_comment_content = 'This is a comment';
+      const attempt_game_id = 123;
+      const attempt_parent_id = null;
+      const error_message = 'Some unexpected error occurred';
+
+      User.findOne.mockRejectedValue(new Error(error_message));
+
+      // Act & Assert
+      await expect(utils.addComment(attempt_user_id, attempt_comment_content, attempt_game_id, attempt_parent_id))
+          .rejects
+          .toThrow(error_message);
+  });
+});
+
+describe('addCommentLike', () => {
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  
+  test('should throw an error if any argument is missing', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 5;
+
+      // Act & Assert
+      await expect(utils.addCommentLike(null, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow(ReferenceError);
+      await expect(utils.addCommentLike(attempt_user_id, null, attempt_comment_id))
+          .rejects
+          .toThrow(ReferenceError);
+      await expect(utils.addCommentLike(attempt_user_id, attempt_game_id, null))
+          .rejects
+          .toThrow(ReferenceError);
+  });
+
+
+  test('should throw an error if the user, game or the comment is not found', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+
+    
+      User.findOne.mockResolvedValue(null);
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      // Default comment mock
+
+      // Act & Assert (User not found)
+      await expect(utils.addCommentLike(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('User not found.');
+
+      
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue(null);
+      // Default comment mock
+
+      // Act & Assert (Game not found)
+      await expect(utils.addCommentLike(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('Game not found.');
+
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      Comment.findOne.mockResolvedValue(null);
+
+      // Act & Assert (Comment not found)
+      await expect(utils.addCommentLike(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('Comment not found or does not belong to the specified game.');
+  });
+
+  test('should successfully add a like to the comment when all checks pass', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+      const expected_response = { success: true, message: 'Like added successfully' };
+
+      // Mock the case
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      Comment.findOne.mockResolvedValue([{ comment_id: attempt_comment_id }]);
+      Comment.updateOne.mockResolvedValue(expected_response);
+
+      // Act
+      const result = await utils.addCommentLike(attempt_user_id, attempt_game_id, attempt_comment_id);
+
+      // Assert
+      expect(result).toEqual(expected_response);
+      expect(User.findOne).toHaveBeenCalledWith(attempt_user_id);
+      expect(Game.findOne).toHaveBeenCalledWith({ game_id: attempt_game_id }, 1);
+      expect(Comment.findOne).toHaveBeenCalledWith(attempt_game_id, 1); 
+      expect(Comment.updateOne).toHaveBeenCalledWith(attempt_user_id, attempt_game_id, attempt_comment_id); 
+  });
+
+  
+  test('should propagate any other unexpected errors', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+      const error_message = 'Some unexpected error occurred';
+
+      // Mock unexpected error
+      User.findOne.mockRejectedValue(new Error(error_message));
+
+      // Act & Assert
+      await expect(utils.addCommentLike(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow(error_message);
+  });
+});
+
+describe('delComment tests', () => {
+  
+  test('should throw an error if the user, game, or comment is not specified', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 1;
+      const expected_response = 'Arguments missing.';
+
+      // Act & Assert
+      await expect(utils.delComment(attempt_user_id, attempt_game_id, null))
+          .rejects
+          .toThrow(expected_response);
+      await expect(utils.delComment(null, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow(expected_response);
+      await expect(utils.delComment(attempt_user_id, null, attempt_comment_id))
+          .rejects
+          .toThrow(expected_response);
+  });
+
+  
+  test('should throw an error if the user, game or the comment is not found', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+
+      
+      User.findOne.mockResolvedValue(null);
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      // Default comment mock value
+
+      // Act & Assert (User not found)
+      await expect(utils.delComment(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('Resource not found.');
+
+    
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue(null);
+      // Default comment mock value
+
+      // Act & Assert (Game not found)
+      await expect(utils.delComment(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('Game not found.');
+
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      Comment.findOne.mockResolvedValue(null);
+
+      // Act & Assert (Comment not found)
+      await expect(utils.delComment(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow('Comment not found.');
+  });
+
+  test('should successfully delete a comment when all checks pass', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+      const expected_response = { success: true, message: 'Comment deleted successfully' };
+
+    
+      User.findOne.mockResolvedValue({ id: attempt_user_id });
+      Game.findOne.mockResolvedValue({ game_id: attempt_game_id });
+      Comment.findOne.mockResolvedValue([{ comment_id: attempt_comment_id }]);
+      Comment.updateOne.mockResolvedValue(expected_response);
+
+      // Act
+      const result = await utils.delComment(attempt_user_id, attempt_game_id, attempt_comment_id);
+
+      // Assert
+      expect(result).toEqual(expected_response);  
+      expect(User.findOne).toHaveBeenCalledWith(attempt_user_id); 
+      expect(Game.findOne).toHaveBeenCalledWith({ game_id: attempt_game_id }, 1);
+      expect(Comment.findOne).toHaveBeenCalledWith(attempt_game_id, 1);
+      expect(Comment.updateOne).toHaveBeenCalledWith(attempt_comment_id); 
+  });
+
+  test('should propagate any other unexpected errors', async () => {
+      // Arrange
+      const attempt_user_id = 1;
+      const attempt_game_id = 123;
+      const attempt_comment_id = 456;
+      const error_message = 'Some unexpected error occurred';
+
+      User.findOne.mockRejectedValue(new Error(error_message));
+
+      // Act & Assert
+      await expect(utils.delComment(attempt_user_id, attempt_game_id, attempt_comment_id))
+          .rejects
+          .toThrow(error_message);
+  });
 });

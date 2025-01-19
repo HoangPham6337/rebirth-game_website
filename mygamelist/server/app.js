@@ -236,26 +236,24 @@ app.post('/add_user', async (req,res)=>{
 
     const {user_email, user_username, user_pass} = req.body;
 
-    if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`Un ou plusieurs paramètres sont manquants.`, status:400, timestamp: new Date().toString()});
+    if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`One or more parameters are missing.`, status:400, timestamp: new Date().toString()});
 
     try {
        
-        const hashPass= await utils.hashPassword(user_pass);
-    
-        const response = await utils.addUser(user_email, hashPass, user_username);
+        const response = await utils.addUser(user_email, user_pass, user_username);
+
+        // Have to send verification mail
+
 
         res.json({data:response});
 
     } catch(e) {
         let statusValue;
 
-        if (e instanceof TypeError){
-            statusValue=500;
-        }
-        else if (e.message === `L'email saisie n'est pas disponible.` || e.message === `L'username saisie n'est pas disponible.`){
+        if (e.message === 'Email or username already taken.'){
             statusValue=409;
         }
-        else if (e.message === `Un ou plusieurs paramètres sont manquants.`){
+        else if (e.message === "missing arguments." || e.message === "Wrong type arguments." || e.message.includes("Invalid")){
             statusValue=400;
         }
         else{
@@ -283,13 +281,13 @@ app.post('/del_user', verifyToken, checkIfTokenRevoked, async (req, res) => {
 
         // Send a successful response
         res.status(200).json({data:response});
-    } catch (error) {
+    } catch (e) {
         // Determine the appropriate status code
         let statusValue;
 
-        if (error.message.includes("specified") || error.message === "The information provided is incorrect.") {
+        if (e.message.includes("specified") || e.message === "The information provided is incorrect.") {
             statusValue = 400;
-        } else if (error.message.includes("found")) {
+        } else if (e.message.includes("found")) {
             statusValue = 404;
         } else {
             statusValue = 500;
@@ -297,9 +295,9 @@ app.post('/del_user', verifyToken, checkIfTokenRevoked, async (req, res) => {
 
         // Send the error response
         res.status(statusValue).json({
-            message: error.message,
-            status: statusValue,
-            timestamp: new Date().toString(),
+            message: e.message,
+            status: e.status,
+            timestamp: e.timestamp,
         });
     }
 })
@@ -461,14 +459,14 @@ app.post('/add_game_to_list', verifyToken, checkIfTokenRevoked, async (req,res)=
     try {
         const response = await utils.addGameToList(user_id, game_id);
         res.json({data:response, ...checkIfNewAccessToken(req)});
-    } catch (error) {
+    } catch (e) {
         let status = 500;
 
-        if (error.message === "The user has not been found." || error.message === "The game has not been found.") {
+        if (e.message === "The user has not been found." || e.message === "The game has not been found.") {
             status = 404;
         }
 
-        res.status(status).json({ message: error.message, status, timestamp: new Date().toString() });
+        res.status(status).json({ message: e.message, status: e.status, timestamp:e.timestamp });
     }
    
 });
@@ -495,8 +493,8 @@ app.post('/like_comment', verifyToken, checkIfTokenRevoked, async (req,res)=>{
 
         res.status(status).json({
             message: e.message,
-            status,
-            timestamp: new Date().toString(),
+            status: e.status,
+            timestamp: e.timestamp,
         });
     }
    
@@ -511,12 +509,12 @@ app.post('/unlike_comment', verifyToken, checkIfTokenRevoked, async (req,res)=>{
         const response = await utils.unlikeComment(user_id, game_id, comment_id);
         return res.status(200).json({data:response, ...checkIfNewAccessToken(req)});
 
-    } catch (error) {
-        const status = error.status || 500;
+    } catch (e) {
+        const status = 500;
         return res.status(status).json({
-            message: error.message,
-            status: status,
-            timestamp: new Date().toString(),
+            message: e.message,
+            status: e.status,
+            timestamp: e.timestamp,
         });
     }
     
@@ -538,7 +536,7 @@ app.post('/change_password', verifyToken, checkIfTokenRevoked, async (req,res)=>
         else if (e.message.includes("found")) {
             status = 404;
         }
-        return res.status(status).json({ message: e.message, status: e.status || 500, timestamp: new Date().toString() });
+        return res.status(status).json({ message: e.message, status: e.status, timestamp: e.timestamp });
     }
    
 });
@@ -558,12 +556,11 @@ app.post('/send_password_recovery_mail', async (req,res) => {
 
         const response = await utils.sendPasswordRecoveryEmail(user_email, res);
         res.status(200).json(response);
-    } catch (error) {
+    } catch (e) {
         res.status(500).json({
-            message: "An error has occured during the sending.",
-            status: 500,
-            error: error.message || error,
-            timestamp: new Date().toString(),
+            message: e.message,
+            status: e.status,
+            timestamp:e.timestamp,
         });
     }
    
@@ -574,8 +571,8 @@ app.get('/most_added_games', async (req,res)=>{
     try {
         const games = await utils.fetchTenMostAddedGames();
         res.json(games);
-    } catch (error) {
-        res.status(500).json({ message: "An error occurred while fetching the most added games:", error });
+    } catch (e) {
+        res.status(500).json({ message: e.message, status: e.status, timestamp: e.timestamp });
     }
    
 });
@@ -586,8 +583,8 @@ app.get('/top_rated_games_by_genre', async (req,res)=>{
     try {
         const games = await utils.fetchTopRatedGamesByGenre(genre);
         res.json(games);
-    } catch (error) {
-        res.status(500).json({ message: "An error occurred while fetching top rated games by genre:", error });
+    } catch (e) {
+        res.status(500).json({ message: e.message, status: e.status, timestamp: e.timestamp });
     }
    
 });
@@ -599,8 +596,8 @@ app.get('/most_recent_games', async (req,res)=>{
     try {
         const games = await utils.fetchMostRecentGames(game_type, page_number);
         res.json(games);
-    } catch (error) {
-        res.status(500).json({ message: "An error occurred while fetching the most recent games:", error });
+    } catch (e) {
+        res.status(500).json({ message: e.message, status: e.status, timestamp: e.timestamp });
     }
    
 });

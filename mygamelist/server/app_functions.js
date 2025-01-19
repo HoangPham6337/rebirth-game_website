@@ -212,10 +212,11 @@ export async function addUser(user_email, user_pass, user_username) {
 
         // Check if email or  username is already taken.
         const  existingUser = "";
-
         if (existingUser) throw new Error('Email or username already taken.');
 
-        const response = await mongomock.addUser({"email":user_email, "pass":user_pass, "username":user_username,"Game_list":[],"profile_picture":""});
+        const hashPass= await hashPassword(user_pass);
+
+        const response = await mongomock.addUser({"email":user_email, "pass":hashPass, "username":user_username,"Game_list":[],"profile_picture":""});
         return response
     } catch (e) {
         throw e;
@@ -346,7 +347,7 @@ export async function logoutProcess(refreshToken, accessToken, req) {
             revokedAt: null,
           });
     
-
+    // have to return InsertMany value
     return { message: 'Successful disconnection', removeAccessToken: true };
 }
 
@@ -465,6 +466,9 @@ export async function addCommentLike(user_id, game_id, comment_id) {
 }
 
 export async function delComment(user_id, game_id, comment_id) {
+
+    if (!user_id || !game_id || !comment_id) throw new Error("Arguments missing.");
+
     // Check if the user exists in the database
     const user = await mongomock.findUser(user_id);
     if (!user) {
