@@ -1,4 +1,4 @@
-export const mockData={
+const mockData={
     "games": [
     {
         "title": "Grand Theft Auto V",
@@ -7670,7 +7670,7 @@ export const mockData={
             "username": "Jesuistropfort95",
             "pass": "pass_3316",
             "email": "Thomaslebouc@gmail.com",
-            "game_list": [1],
+            "game_list": [2],
             "profile_picture": "https://example.com/default-profile.png",
             "created_at":"2024-11-29T12:00:00Z",
         },
@@ -7685,6 +7685,29 @@ export const mockData={
         "parent_id":0,
         "likes":[],
         "created_at":"2024-11-29T12:00:00Z"
-    }]
+    },
+    {
+        "comment_id":1,
+        "user_id":3316,
+        "game_id":2,
+        "content":"Trop cool",
+        "parent_id":0,
+        "likes":[],
+        "created_at":"2024-11-29T12:00:00Z"
+    }
+]
+,
+    "tokens":[{
+        token: "abcd1234",
+        type: "access",
+        userId: 1245512,
+        createdAt: new Date(),
+        expiredAt: new Date(new Date().getTime() + 3600 * 1000), // 1 heure plus tard
+        isRevoked: false,
+        revokedAt: null,
+        ipAddress: "192.168.1.1",
+        deviceInfo: "Mozilla/5.0"
+      }]
 }
 
+export default mockData;

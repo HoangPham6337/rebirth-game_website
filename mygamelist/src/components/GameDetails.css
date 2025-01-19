@@ -28,10 +28,8 @@
   border-radius: 10px;
   width: 100%;
   height: auto;
-  object-fit: cover; /* Assure que l'image conserve son aspect ratio sans être déformée */
-  image-rendering: -webkit-optimize-contrast; /* Optimisation pour les écrans haute résolution */
+  object-fit: cover;
   aspect-ratio: 16 / 9;
-  
 }
 
 /* Conteneur de la couverture du jeu */
@@ -53,78 +51,11 @@
   background-size: cover;
   background-position: center;
   box-shadow: 0 0 0 10px #0e0f10;
-  transition: transform 0.5s ease;
 }
-
-/* Bouton d'ajout */
-/* Bouton d'ajout */
-/* Bouton principal */
-.add-button {
-  position: absolute;
-  bottom: 20px;
-  right: 15px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
-  font-size: 25px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  transition: background-color 0.3s ease, width 0.5s ease, height 0.5s ease, padding 0.5s ease;
-  font-weight: bold;
-  overflow: hidden;
-  text-align: center;
-  z-index: 10;
-}
-
-/* Lorsque le bouton est cliqué, il s'agrandit pour afficher "Ajouté" */
-.add-button.added {
-  width: auto; /* Laisser le bouton s'étirer en largeur */
-  padding: 0 15px; /* Ajouter du padding pour agrandir horizontalement */
-  font-size: 16px; /* Taille plus petite pour "Ajouté" */
-  border-radius: 30px; /* Bordure arrondie même après agrandissement */
-  background-color: #007bff; /* Couleur verte pour "Ajouté" */
-  text-align: center;
-}
-
-/* Masquer l'icône + quand le texte "Ajouté" est visible */
-.add-button.added .icon {
-  display: none;
-}
-
-/* Afficher l'icône + quand le jeu n'est pas encore ajouté */
-.add-button:not(.added) .icon {
-  display: block;
-}
-
-/* Icône du + */
-.icon {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.3s ease;
-}
-
-/* Ajouter un arrière-plan transparent pour que le fond ne gêne pas l'icône */
-.game-cover-container {
-  position: relative;
-}
-
-/* Effet de survol */
-
-/* Effet au clic */
-.add-button:active {
-  transform: scale(0.9);
-  box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.3);
-}
-
 
 /* Titre du jeu */
 .game-title {
-  font-size: 30px;
+  font-size: 3rem;
   font-weight: bold;
   color: #ffffff;
   margin-top: 20px;
@@ -161,7 +92,7 @@
   color: #ffffff;
   padding: 15px 20px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 1.2rem;
   width: 100%; /* 100% sur petits écrans */
   max-width: 700px;
   text-align: center;
@@ -231,7 +162,7 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: bold;
   transition: background 0.3s ease;
 
@@ -242,7 +173,7 @@
 }
 
 /* Réactivité */
-@media (max-width: 1466px) {
+@media (max-width: 1366px) {
   
   .game-cover-container {
     margin-top: -250px;
@@ -258,7 +189,6 @@
     padding: 15px;
   }
 
-
   .data-block {
 
     width: 100%;
@@ -268,7 +198,6 @@
   .video-block iframe {
     height: 300px;
   }
-  
 }
 
 @media (max-width: 900px) {

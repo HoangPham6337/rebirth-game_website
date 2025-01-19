@@ -1,15 +1,21 @@
 {
-  "type": "module",
+
   "name": "mygamelist",
+
   "version": "0.1.0",
+
   "private": true,
 
   "type": "module",
 
   "dependencies": {
+
     "@testing-library/jest-dom": "^5.17.0",
+
     "@testing-library/react": "^13.4.0",
+
     "@testing-library/user-event": "^13.5.0",
+
     "axios": "^1.7.8",
 
     "bcrypt": "^5.1.1",
@@ -29,58 +35,80 @@
     "nodemailer": "^6.9.16",
 
     "react": "^18.3.1",
+
     "react-dom": "^18.3.1",
+
     "react-router-dom": "^7.0.1",
-    "react-scripts": "^5.0.1",
+
+    "react-scripts": "5.0.1",
+
     "supertest": "^7.0.0",
-<<<<<<< HEAD
-=======
 
     "useragent": "^2.3.0",
 
->>>>>>> Rodlens
     "web-vitals": "^2.1.4"
+
   },
+
   "scripts": {
-    "start": "concurrently \"react-scripts start\" \"node server/app.js\"",
+
+    "start": "react-scripts start",
+
     "build": "react-scripts build",
+
     "test": "react-scripts test",
+
     "eject": "react-scripts eject",
-<<<<<<< HEAD
-    "jest": "jest"
-=======
 
     "jest": "jest",
 
     "start-all": "concurrently \"npm run start\" \"node server/app.js\""
->>>>>>> Rodlens
 
   },
+
   "eslintConfig": {
+
     "extends": [
+
       "react-app",
+
       "react-app/jest"
+
     ]
+
   },
+
   "browserslist": {
+
     "production": [
+
       ">0.2%",
+
       "not dead",
+
       "not op_mini all"
+
     ],
+
     "development": [
+
       "last 1 chrome version",
+
       "last 1 firefox version",
+
       "last 1 safari version"
+
     ]
+
   },
+
   "devDependencies": {
+
     "@babel/core": "^7.26.0",
-    "@babel/plugin-transform-modules-commonjs": "^7.26.3",
+
     "@babel/preset-env": "^7.26.0",
+
     "babel-jest": "^29.7.0",
-    "concurrently": "^9.1.2",
-    "jest": "^27.5.1"
 
     "concurrently": "^9.1.0",
 
@@ -91,4 +119,6 @@
     "supertest-session": "^5.0.1"
 
   }
+
 }
+

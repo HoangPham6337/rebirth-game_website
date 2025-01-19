@@ -140,7 +140,20 @@ function SearchBar({ images, onGameSelect }) {
     setSearchQuery(""); // Réinitialiser la barre de recherche
   };
 
-  
+  const handleRankingClick = (genre) => {
+    const filteredByGenre = images.filter((image) => image.genres.includes(genre));
+    setFilteredImages(filteredByGenre);
+    setSearchQuery(""); // Réinitialise la recherche
+    setActiveFilters({
+      genres: [],
+      platforms: [],
+      game_modes: [],
+      player_perspectives: [],
+      game_engines: [],
+      themes: [],
+      dlcs: false,
+    });
+  };
 
   const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
 
@@ -369,7 +382,12 @@ function SearchBar({ images, onGameSelect }) {
         )}
       </div>
 
-      
+      <div className="ranking-block">
+        <h3>Classement</h3>
+        {["Role-playing (RPG)", "Action", "Adventure", "Sports", "Simulation"].map((genre) => (
+          <li key={genre} onClick={() => handleRankingClick(genre)}>{genre}</li>
+        ))}
+      </div>
     </div>
   );
 }
