@@ -5,8 +5,9 @@ import * as utils from './app_functions.js';
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser'; 
-import nodemailer from 'nodemailer';
-import mongoose from 'mongoose';
+
+
+
 
 
 
@@ -582,9 +583,9 @@ app.get('/top_rated_games_by_genre', async (req,res)=>{
 
     try {
         const games = await utils.fetchTopRatedGamesByGenre(genre);
-        res.json(games);
+        res.status(200).json(games);
     } catch (e) {
-        res.status(500).json({ message: e.message, status: e.status, timestamp: e.timestamp });
+        res.status(400).json({ message: e.message || 'An unexpected error occurred', status: 400, timestamp:new Date().toISOString() });
     }
    
 });

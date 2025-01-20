@@ -39,4 +39,4 @@ const gameSchema = new Schema({
   added: { type: Number, required: true }
 });
 
-module.exports = mongoose.model('Games', gameSchema);
+export default mongoose.model('Games', gameSchema);

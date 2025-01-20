@@ -433,7 +433,8 @@ const mongomock={
       try{
         if(typeof genre !== "string") reject(new Error(`L'argument genre doit être une chaîne de caractères.`));
         if(genre.trim() === "") reject(new Error(`La chaîne ne doit pas être vide !!!`));
-        let games=mockData["games"].filter((game) => game.genres.includes(genre) );
+        let games=mockData["games"].filter((game) => game.genres?.includes(genre) );
+        console.log(games)
         if(games.length === 0) reject(new Error(`Aucun jeux de type ${genre} n'a été trouvé.`));
         games.sort((a,b) => b.total_rating - a.total_rating);
         return resolve(games.slice(0,10));

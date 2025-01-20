@@ -12,4 +12,4 @@ const commentSchema = new Schema({
     created_at: { type: Date, required: true }
   });
   
-  module.exports = mongoose.model('Comment', commentSchema);
+export default mongoose.model('Comment', commentSchema);

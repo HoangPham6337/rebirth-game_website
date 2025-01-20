@@ -1,15 +1,14 @@
-import mongomock from "./mongomock";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import useragent from 'useragent';
 import nodemailer from 'nodemailer';
 import mongoose from 'mongoose';
-
-import User from './Schemas/Users';
-import Game from './Schemas/Games';
-import Comment from './Schemas/Comments';
-import Token from './Schemas/Tokens';
+import mongomock from './mongomock.js'
+import User from './Schemas/Users.js';
+import Game from './Schemas/Games.js';
+import Comment from './Schemas/Comments.js';
+import Token from './Schemas/Tokens.js';
 
 
 // async function mongooseConnect () {
@@ -614,12 +613,14 @@ export async function fetchTopRatedGamesByGenre(genre) {
 
     try {
         const response = await mongomock.topRatedGameByGenre(genre);
+        console.log(response)
         return response;
 
     } catch (e) {
         throw e;
     }
 };
+console.log(fetchTopRatedGamesByGenre("Platform"))
 
 export async function fetchMostRecentGames(game_type = "any", page_number = 1) {
     try {
@@ -663,7 +664,7 @@ export async function sendPasswordRecoveryEmail(user_email, res) {
         const text = `Cliquez sur le lien suivant pour réinitialiser votre mot de passe : ${resetLink}`;
 
         // Send mail
-        await sendRecoveryMail(user.user_email, text);
+        // await sendRecoveryMail(user.user_email, text);
 
         return "Recovery mail has been sended.";
     } catch (e) {

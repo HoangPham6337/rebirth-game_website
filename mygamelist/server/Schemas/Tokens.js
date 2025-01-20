@@ -14,4 +14,4 @@ const tokenSchema = new mongoose.Schema({
     deviceInfo: { type: String },
   });
 
-module.exports = mongoose.model('Tokens', tokenSchema);
+export default mongoose.model('Tokens', tokenSchema);

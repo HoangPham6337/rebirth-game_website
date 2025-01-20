@@ -4777,6 +4777,7 @@ const mockData={
                 "thumb": "//images.igdb.com/igdb/image/upload/t_thumb/pl95.jpg",
                 "original": "//images.igdb.com/igdb/image/upload/t_original/pl95.jpg"
             },
+        ],
             "developers": [
                 "Lucasfilm Games",
                 "Lucasfilm Games"

@@ -12,4 +12,4 @@ const userSchema = new Schema({
     created_at: { type: Date, required: true }
   });
 
-module.exports = mongoose.model('Users', userSchema);
+export default mongoose.model('Users', userSchema);
