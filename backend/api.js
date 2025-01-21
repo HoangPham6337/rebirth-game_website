@@ -1,139 +1,114 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
+const mongoose = require("mongoose");
+const Game = require("./models/Game");
 
 // Configuration
 const app = express();
 const PORT = 5001;
-const dbName = "gameLibrary";
-const mongoURI = `mongodb://localhost:27017/${dbName}`;
 
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
 
-// Connexion à MongoDB
-mongoose
-  .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log("✅ Connecté à MongoDB"))
-  .catch((err) => console.error("❌ Erreur de connexion MongoDB:", err));
-
-// Schéma pour les jeux
-const gameSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  description: {
-    en: String,
-    fr: String,
-  },
-  platforms: [String],
-  platform_logos: [
-    {
-      thumb: String,
-      original: String,
-    },
-  ],
-  genres: {
-    en: [String],
-    fr: [String],
-  },
-  cover: {
-    thumb: String,
-    original: String,
-  },
-  developers: [String],
-  publishers: [String],
-  artworks: [
-    {
-      thumb: String,
-      original: String,
-    },
-  ],
-  game_modes: {
-    en: [String],
-    fr: [String],
-  },
-  player_perspectives: {
-    en: [String],
-    fr: [String],
-  },
-  themes: {
-    en: [String],
-    fr: [String],
-  },
-  franchises: [String],
-  dlcs: [String],
-  game_engines: [String],
-  videos: [String],
-  release_date: Date,
-  game_id: { type: Number, unique: true },
-  added: { type: Number, default: 0 },
-});
-
-// Modèle pour les jeux
-const Game = mongoose.model("Game", gameSchema);
-
-/**
- * Fonction utilitaire pour transformer les données
- * Renvoie uniquement la version "fr" pour les champs multilingues
- */
+// Fonction utilitaire pour transformer les données
 const transformToFrench = (game) => {
   const transformedGame = { ...game._doc }; // Clone les données du jeu
   transformedGame.description = game.description?.fr || game.description?.en;
   transformedGame.genres = game.genres?.fr || game.genres?.en;
   transformedGame.game_modes = game.game_modes?.fr || game.game_modes?.en;
-  transformedGame.player_perspectives =
-    game.player_perspectives?.fr || game.player_perspectives?.en;
+  transformedGame.player_perspectives = game.player_perspectives?.fr || game.player_perspectives?.en;
   transformedGame.themes = game.themes?.fr || game.themes?.en;
   return transformedGame;
 };
 
-/**
- * Routes REST basées sur `mongomock.js`
- */
-app.get("/search_game", async (req, res) => {
-    const { page_number = 1, title, genres, platforms, game_modes, player_perspectives, game_engines, themes, dlcs } = req.query;
-  
-    try {
-      const maxGamesPerPage = 10;
-      const skip = (page_number - 1) * maxGamesPerPage;
-  
-      const query = {};
-  
-      // Filtrage par titre
-      if (title) {
-        query.title = { $regex: title, $options: "i" }; // Insensible à la casse
-      }
-  
-      // Ajoutez un log avant d'exécuter la requête
-      console.log("Titre recherché :", title);
-      console.log("Query générée :", query);
-  
-      const games = await Game.find(query).skip(skip).limit(maxGamesPerPage);
-  
-      console.log("Résultats bruts trouvés :", games);
-  
-      const transformedGames = games.map(transformToFrench);
-  
-      console.log("Résultats transformés :", transformedGames);
-  
-      res.status(200).json(transformedGames);
-    } catch (error) {
-      res.status(500).json({ error: `Erreur lors de la recherche des jeux : ${error.message}` });
-    }
-  });
-  
-  
-  
+// Routes API
 
-// Récupérer les 10 jeux les plus ajoutés
-app.get("/ten_most_added_games", async (req, res) => {
+// Afficher tous les titres des jeux dans la console (au démarrage de l'API)
+const logAllGameTitles = async () => {
   try {
-    const games = await Game.find().sort({ added: -1 }).limit(10);
+    const games = await Game.find({}, { title: 1, _id: 0 });
+    console.log("📋 Titres des jeux disponibles dans la base :");
+    games.forEach((game, index) => console.log(`${index + 1}. ${game.title}`));
+  } catch (error) {
+    console.error("❌ Erreur lors de la récupération des jeux :", error.message);
+  }
+};
+
+// Recherche des jeux par critères (pagination incluse)
+app.get("/search_game", async (req, res) => {
+  const {
+    title,
+    page_number = 1,
+    genres,
+    platforms,
+    game_modes,
+    player_perspectives,
+    game_engines,
+    themes,
+  } = req.query;
+
+  try {
+    const maxGamesPerPage = 100;
+    const skip = (page_number - 1) * maxGamesPerPage;
+
+    const query = {};
+
+    // Recherche par titre
+    if (title) {
+      query.title = { $regex: new RegExp(title, "i") }; // Insensible à la casse
+    }
+
+    // Recherche par genres (tous doivent correspondre)
+    if (genres) {
+      const genresArray = genres.split(",").map((g) => g.trim());
+      query["genres.fr"] = { $all: genresArray };
+    }
+
+    // Recherche par plateformes (toutes doivent correspondre)
+    if (platforms) {
+      const platformsArray = platforms.split(",").map((p) => p.trim());
+      query.platforms = { $all: platformsArray };
+    }
+
+    // Recherche par modes de jeu (tous doivent correspondre)
+    if (game_modes) {
+      const gameModesArray = game_modes.split(",").map((gm) => gm.trim());
+      query["game_modes.fr"] = { $all: gameModesArray };
+    }
+
+    // Recherche par perspectives de joueur (toutes doivent correspondre)
+    if (player_perspectives) {
+      const perspectivesArray = player_perspectives.split(",").map((pp) => pp.trim());
+      query["player_perspectives.fr"] = { $all: perspectivesArray };
+    }
+
+    // Recherche par moteurs de jeu (tous doivent correspondre)
+    if (game_engines) {
+      const enginesArray = game_engines.split(",").map((ge) => ge.trim());
+      query.game_engines = { $all: enginesArray };
+    }
+
+    // Recherche par thèmes (tous doivent correspondre)
+    if (themes) {
+      const themesArray = themes.split(",").map((t) => t.trim());
+      query["themes.fr"] = { $all: themesArray };
+    }
+
+    // Exécution de la requête avec pagination
+    const games = await Game.find(query).skip(skip).limit(maxGamesPerPage);
+
+    // Vérification des résultats
+    if (!games.length) {
+      return res.status(404).json({ error: "Aucun jeu trouvé pour les critères spécifiés." });
+    }
+
+    // Transformation des jeux pour le frontend
     const transformedGames = games.map(transformToFrench);
     res.status(200).json(transformedGames);
   } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux les plus ajoutés : ${error.message}` });
+    res.status(500).json({ error: `Erreur lors de la recherche des jeux : ${error.message}` });
   }
 });
 
@@ -146,13 +121,15 @@ app.get("/game/:game_id", async (req, res) => {
     if (!game) {
       return res.status(404).json({ error: "Jeu non trouvé" });
     }
-    res.status(200).json(transformToFrench(game));
+
+    const transformedGame = transformToFrench(game);
+    res.status(200).json(transformedGame);
   } catch (error) {
     res.status(500).json({ error: `Erreur lors de la récupération du jeu : ${error.message}` });
   }
 });
 
-// Récupérer les jeux par genre les mieux notés
+// Récupérer les jeux les mieux notés par genre
 app.get("/top_rated_games_by_genre", async (req, res) => {
   const { genre } = req.query;
 
@@ -162,6 +139,10 @@ app.get("/top_rated_games_by_genre", async (req, res) => {
 
   try {
     const games = await Game.find({ "genres.fr": genre }).sort({ added: -1 }).limit(10);
+    if (!games.length) {
+      return res.status(404).json({ error: `Aucun jeu trouvé pour le genre : ${genre}` });
+    }
+
     const transformedGames = games.map(transformToFrench);
     res.status(200).json(transformedGames);
   } catch (error) {
@@ -171,15 +152,13 @@ app.get("/top_rated_games_by_genre", async (req, res) => {
 
 // Récupérer les jeux les plus récents
 app.get("/most_recent_games", async (req, res) => {
-  const { genre, page_number = 1 } = req.query;
+  const { page_number = 1 } = req.query;
 
   try {
     const maxGamesPerPage = 10;
     const skip = (page_number - 1) * maxGamesPerPage;
 
-    const query = genre ? { "genres.fr": genre } : {};
-
-    const games = await Game.find(query).sort({ release_date: -1 }).skip(skip).limit(maxGamesPerPage);
+    const games = await Game.find().sort({ release_date: -1 }).skip(skip).limit(maxGamesPerPage);
     const transformedGames = games.map(transformToFrench);
     res.status(200).json(transformedGames);
   } catch (error) {
@@ -187,50 +166,23 @@ app.get("/most_recent_games", async (req, res) => {
   }
 });
 
-// Vérifier si un jeu existe
-app.get("/check_game_exist/:game_id", async (req, res) => {
-  const { game_id } = req.params;
-
+// Démarrage du serveur uniquement après la connexion à MongoDB
+const startServer = async () => {
   try {
-    const gameExists = await Game.exists({ game_id: Number(game_id) });
-    res.status(200).json({ exists: !!gameExists });
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la vérification du jeu : ${error.message}` });
-  }
-});
+    await mongoose.connect("mongodb://localhost:27017/gameLibrary", {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log("✅ Connecté à MongoDB");
 
-// Ajouter un jeu
-app.post("/add_game", async (req, res) => {
-  try {
-    const game = new Game(req.body);
-    await game.save();
-    res.status(201).json({ message: "Jeu ajouté avec succès", game });
+    app.listen(PORT, async () => {
+      console.log(`🚀 Serveur API en cours d'exécution sur http://localhost:${PORT}`);
+      await logAllGameTitles();
+    });
   } catch (error) {
-    res.status(500).json({ error: `Erreur lors de l'ajout du jeu : ${error.message}` });
+    console.error("❌ Erreur lors de la connexion à MongoDB :", error.message);
   }
-});
-// Écouter sur le port défini
-app.listen(PORT, async () => {
-    console.log(`🚀 Serveur API en cours d'exécution sur http://localhost:${PORT}`);
-    
-    // Afficher tous les noms des jeux dans la console
-    try {
-      const games = await Game.find({}, { title: 1, _id: 0 }); // Récupère uniquement les noms des jeux
-      console.log("📋 Liste des jeux dans la base de données :");
-      games.forEach((game, index) => {
-        console.log(`${index + 1}. ${game.title}`);
-      });
-    } catch (error) {
-      console.error("❌ Erreur lors de la récupération des jeux :", error.message);
-    }
-app.get("/debug_all_games", async (req, res) => {
-        try {
-          const games = await Game.find({});
-          console.log("Liste complète des jeux dans la base :", games.map((g) => g.title));
-          res.status(200).json(games);
-        } catch (error) {
-          res.status(500).json({ error: `Erreur lors de la récupération des jeux : ${error.message}` });
-        }
-      });
-      
-  });
+};
+
+// Démarrer le serveur
+startServer();
