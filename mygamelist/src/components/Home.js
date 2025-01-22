@@ -92,13 +92,13 @@ function Home() {
     "Plateforme",
     "Aventure",
     "Tir",
-    "Puzzle",
+    "Casse-tête",
     "Indépendant",
     "Jeu de rôle (RPG)",
-    "Hack and slash / Beat them up",
-    "tour par tour (TBS)",
-    "Simulation",
+    "Hack and slash / Beat 'em up",
     "Stratégie",
+    "Stratégie au tour par tour (TBS)",
+    "Simulateur",
   ];
 
   const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3);
