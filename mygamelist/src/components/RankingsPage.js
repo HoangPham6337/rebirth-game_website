@@ -31,7 +31,7 @@ const RankingsPage = () => {
       <div className="rankings-grid">
         {rankings.map((ranking, index) => (
           <div key={index} className="ranking-item">
-            <Link to={`/classement/${ranking}`} className="ranking-link">
+            <Link to={`/classement/${encodeURIComponent(ranking)}`} className="ranking-link">
               Les meilleurs jeux du genre <span className="ranking-genre">{ranking}</span>
             </Link>
           </div>
