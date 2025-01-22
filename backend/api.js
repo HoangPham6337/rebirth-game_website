@@ -59,6 +59,10 @@ const apiFunctions = {
         if (query.themes) {
           dbQuery["themes.fr"] = { $all: query.themes.split(",").map((t) => t.trim()) };
         }
+        if (query.dlcs === "false") {
+          const allDLCs = await Game.distinct("dlcs");
+          dbQuery.title = { $nin: allDLCs };
+        }
 
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
 
