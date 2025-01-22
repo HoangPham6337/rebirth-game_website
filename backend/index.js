@@ -33,9 +33,12 @@ const Counter = mongoose.model("Counter", counterSchema);
 
 // Schéma pour les jeux
 const gameSchema = new mongoose.Schema({
-  id: { type: Number, unique: true }, // ID incrémental
+  game_id: { type: Number, unique: true, required: true }, // Identifiant unique
   title: { type: String, required: true },
-  description: String,
+  description: {
+    en: String,
+    fr: String,
+  },
   platforms: [String],
   platform_logos: [
     {
@@ -43,7 +46,10 @@ const gameSchema = new mongoose.Schema({
       original: String,
     },
   ],
-  genres: [String],
+  genres: {
+    en: [String],
+    fr: [String],
+  },
   cover: {
     thumb: String,
     original: String,
@@ -56,9 +62,18 @@ const gameSchema = new mongoose.Schema({
       original: String,
     },
   ],
-  game_modes: [String],
-  player_perspectives: [String],
-  themes: [String],
+  game_modes: {
+    en: [String],
+    fr: [String],
+  },
+  player_perspectives: {
+    en: [String],
+    fr: [String],
+  },
+  themes: {
+    en: [String],
+    fr: [String],
+  },
   franchises: [String],
   dlcs: [String],
   game_engines: [String],
@@ -73,11 +88,10 @@ const gameSchema = new mongoose.Schema({
     },
     default: null,
   },
-  total_rating: Number,
-  total_rating_count: Number,
+  added: { type: Number, default: 0 },
 });
 
-// Middleware : incrémenter automatiquement l'ID avant d'insérer un jeu
+// Middleware : incrémenter automatiquement `game_id` avant d'insérer un jeu
 gameSchema.pre("save", async function (next) {
   if (this.isNew) {
     try {
@@ -87,7 +101,7 @@ gameSchema.pre("save", async function (next) {
         { new: true, upsert: true } // Crée un document si inexistant
       );
 
-      this.id = counter.seq; // Assigner le prochain ID
+      this.game_id = counter.seq; // Assigner le prochain `game_id`
       next();
     } catch (error) {
       next(error); // Transmettre l'erreur
@@ -106,10 +120,16 @@ async function importData() {
     const jsonData = JSON.parse(fs.readFileSync(jsonFilePath, "utf8"));
 
     // Nettoyer les données : convertir les dates non valides en null
-    const cleanedData = jsonData.map((game) => ({
-      ...game,
-      release_date: isValidDate(game.release_date) ? new Date(game.release_date) : null,
-    }));
+    const cleanedData = jsonData.map((game) => {
+      // Supprimer les champs inutiles
+      delete game.total_rating;
+      delete game.total_rating_count;
+
+      return {
+        ...game,
+        release_date: isValidDate(game.release_date) ? new Date(game.release_date) : null,
+      };
+    });
 
     // Gérer l'incrémentation manuelle des IDs
     let counter = await Counter.findOneAndUpdate(
@@ -122,7 +142,7 @@ async function importData() {
 
     const dataWithIds = cleanedData.map((game) => ({
       ...game,
-      id: currentId++, // Ajouter un ID incrémental
+      game_id: currentId++, // Ajouter un ID incrémental
     }));
 
     // Insérer les données dans la collection
@@ -132,7 +152,6 @@ async function importData() {
     console.error("❌ Erreur lors de l'import des données :", error);
   }
 }
-
 
 // Fonction utilitaire pour vérifier si une date est valide
 function isValidDate(date) {

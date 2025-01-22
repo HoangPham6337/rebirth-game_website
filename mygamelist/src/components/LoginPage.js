@@ -1,87 +1,8 @@
-import React, { useState } from "react";
-import { Link, redirect } from "react-router-dom";
+import React from "react";
+import { Link } from "react-router-dom";
 import "./auth.css";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import {fetchWrapper} from "../fetchWrapper.js"
-
 
 function LoginPage() {
-
-  const [userEmail, setUserEmail] = useState("");
-  const [userPass, setUserPass] = useState("");
-  const [errorMessage, setErrorMessage] = useState(null);
-
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const accessToken = localStorage.getItem("accessToken")
-
-    const headers = {}
-
-    if (accessToken) {
-      headers["Authorization"] = `Bearer ${accessToken}`;
-    }
-
-    const checkAuthentification = async () => {
-      const response = await fetch("http://localhost:5001/login", {
-        method: "GET",
-        credentials: "include",
-        headers:headers
-      });
-  
-      const data = await response.json();
-      console.log(data)
-
-      if (data.newAccessToken) {
-        localStorage.setItem('accessToken',data.newAccessToken);
-      }
-
-      if (accessToken && data.removeAccessToken) {
-        localStorage.removeItem('accessToken');
-      } 
-
-      if (data.redirectUrl) {
-        // Rediriger immédiatement si l'utilisateur est connecté
-        navigate(data.redirectUrl);
-      }
-    };
-  
-    // Vérifier l'authentification dès le chargement de la page
-    checkAuthentification();
-  },[])
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-
-    const response = await fetch("http://localhost:5001/login_process",{
-      method:"POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body:JSON.stringify({
-        user_email: userEmail,
-        user_pass: userPass,
-      }),
-    });
-
-    const data = await response.json();
-
-    if (response.ok){
-      // Stocker le token dans le localStorage
-      localStorage.setItem("accessToken",data.accessToken);
-
-      // Rediriger l'user après la réussite de la connexion
-      window.location.href = "/";
-     
-    } else {
-      setErrorMessage(data.message || "Erreur lors de la connexion");
-    }
-  }
-
-
-
   return (
     <div className="auth-page">
       {/* Section gauche avec le texte d'accueil */}
@@ -98,10 +19,15 @@ function LoginPage() {
       {/* Section droite avec le formulaire */}
       <div className="login-section">
         <h2>Connexion</h2>
-        <form onSubmit={handleLogin}>
-          <input type="email" placeholder="Adresse email" value={userEmail} onChange={(e) => setUserEmail(e.target.value)} />
-          <input type="password" placeholder="Mot de passe"  value={userPass} onChange={(e) => setUserPass(e.target.value)} />
-          {errorMessage && <p style ={{ color:"red"}}>{errorMessage}</p>}
+        <form>
+        <div class="input-group">
+        <input type="email" id="email" class="input"  required />
+        <label for="email" class="user-label">Email</label>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" class="input" required />
+        <label for="password" class="user-label">Mot de passe</label>
+      </div>
           <button type="submit">Se connecter</button>
         </form>
         <p>
