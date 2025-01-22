@@ -119,10 +119,14 @@ function SearchBar({ images, onGameSelect }) {
 
   const handleFilterChange = (key, value) => {
     setActiveFilters((prev) => {
-      const updatedFilter = prev[key].includes(value)
-        ? prev[key].filter((item) => item !== value)
-        : [...prev[key], value];
-      return { ...prev, [key]: updatedFilter };
+      if (typeof prev[key] === "boolean") {
+        return {...prev, [key]: value};
+      } else {
+        const updatedFilter = prev[key].includes(value)
+          ? prev[key].filter((item) => item !== value)
+          : [...prev[key], value];
+        return { ...prev, [key]: updatedFilter };
+      }
     });
     setCurrentPage(1); // Revenir à la page 1
   };
