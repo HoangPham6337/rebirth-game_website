@@ -9,13 +9,13 @@ const RankingsPage = () => {
     "Plateforme",
     "Aventure",
     "Tir",
-    "Puzzle",
+    "Casse-tête",
     "Indépendant",
     "Jeu de rôle (RPG)",
-    "Hack and slash / Beat them up",
-    "tour par tour (TBS)",
-    "Simulation",
+    "Hack and slash / Beat 'em up",
     "Stratégie",
+    "Stratégie au tour par tour (TBS)",
+    "Simulateur",
   ];
 
   return (
