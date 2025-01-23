@@ -96,20 +96,37 @@ function SearchBar({ images, onGameSelect }) {
     loadGames();
   }, [searchQuery, currentPage, activeFilters]);
 
-  const getCurrentPageImages = () => {
-    const indexOfLastImage = currentPage * imagesPerPage;
-    const indexOfFirstImage = indexOfLastImage - imagesPerPage;
-    return filteredImages.slice(indexOfFirstImage, indexOfLastImage);
+  const handlePageChange = async (direction) => {
+    console.log(filteredImages.length)
+    if (direction === "next") {
+      try {
+        const filters = {
+          genres: activeFilters.genres.join(","),
+          platforms: activeFilters.platforms.join(","),
+          game_modes: activeFilters.game_modes.join(","),
+          player_perspectives: activeFilters.player_perspectives.join(","),
+          game_engines: activeFilters.game_engines.join(","),
+          themes: activeFilters.themes.join(","),
+          dlcs: activeFilters.dlcs ? "true" : "false",
   };
 
-  const handlePageChange = (direction) => {
-    if (direction === "next" && currentPage * imagesPerPage < filteredImages.length) {
-      setCurrentPage(currentPage + 1);
+        const nextPageGames = await fetchGames(searchQuery, currentPage + 1, filters);
+  
+        if (nextPageGames.length === 0) {
+          console.warn("No more results to display.");
+          return;
+        }
+  
+        setCurrentPage((prev) => prev + 1); 
+        setFilteredImages(nextPageGames); // Update the current displayed results
+        window.scrollTo(0, 0);
+      } catch (error) {
+        console.error("Error fetching the next page:", error);
     }
-    if (direction === "prev" && currentPage > 1) {
-      setCurrentPage(currentPage - 1);
+    } else if (direction === "prev" && currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      window.scrollTo(0, 0); // Scroll to the top
     }
-    window.scrollTo(0, 0); // Remonter en haut de la page
   };
 
   const handleSearch = (e) => {
