@@ -149,6 +149,7 @@ function SearchBar({ images, onGameSelect }) {
   };
 
   const handleClearFilters = () => {
+    setCurrentPage(1);
     setActiveFilters({
       genres: [],
       platforms: [],
@@ -161,11 +162,7 @@ function SearchBar({ images, onGameSelect }) {
     setSearchQuery(""); // Réinitialiser la barre de recherche
   };
 
-  
-
   const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
-
-  const showPagination = filteredImages.length >= imagesPerPage;
 
   const handleCloseFilter = () => {
     setShowFilters(false); // Fermer le filtre
@@ -350,7 +347,7 @@ function SearchBar({ images, onGameSelect }) {
         </div>
         {hasResults ? (
           <div className="search-results">
-            {getCurrentPageImages().map((image) => (
+            {filteredImages.map((image) => (
               <div
                 key={image.title}
                 className="search-result-item"
