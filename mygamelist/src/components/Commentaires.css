@@ -1,0 +1,126 @@
+.commentaires-container {
+    width: 100%;
+    margin-top: 20px;
+    color: #fff;
+  }
+  
+  .commentaires-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+  }
+  
+  .commentaire-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+  }
+  
+  .comment-profile {
+    position: relative;
+    margin-right: 15px;
+  }
+  
+  .profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #777;
+  }
+  
+  .comment-content {
+    flex: 1;
+  }
+  
+  .comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .comment-header strong {
+    font-size: 1rem;
+    color: #ddd;
+  }
+  
+  .comment-date {
+    font-size: 0.8rem;
+    color: #bbb;
+  }
+  
+  .comment-actions {
+    margin-top: 10px;
+  }
+  
+  .like-btn,
+  .reply-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .like-btn:hover,
+  .reply-btn:hover {
+    text-decoration: underline;
+  }
+  
+  .reply-box {
+    margin-top: 10px;
+  }
+  
+  .reply-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #222;
+    color: #fff;
+    resize: none;
+  }
+  
+  .replies-list {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 10px;
+  }
+  
+  .reply-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  
+  .reply-content {
+    margin-left: 15px;
+  }
+  
+  .new-comment {
+    margin-top: 20px;
+  }
+  
+  .new-comment textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #222;
+    color: #fff;
+    resize: none;
+    margin-bottom: 10px;
+  }
+  
+  .new-comment button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  

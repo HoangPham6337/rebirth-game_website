@@ -1,0 +1,105 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import ProfileOverlay from './ProfileOverlay.js';
+import './AccountInfo.css';
+
+const fetchTopRatedGamesByGenre = async (genre) => {
+  const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+  try {
+    const response = await fetch(`${BASE_URL}/top_rated_games_by_genre?genre=${genre}`);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Erreur lors de la récupération des jeux par genre :", error);
+    return [];
+  }
+};
+
+const AccountInfo = () => {
+  const [gameList, setGameList] = useState([]);
+  const [loadingGames, setLoadingGames] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+  const [connectedDevices, setConnectedDevices] = useState(['Device 1', 'Device 2']);
+  
+  const genres = ["Aventure"];
+
+  useEffect(() => {
+    const loadGamesByGenre = async () => {
+      setLoadingGames(true);
+      try {
+        const promises = genres.map((genre) => fetchTopRatedGamesByGenre(genre));
+        const results = await Promise.all(promises);
+        const newGamesByGenre = genres.reduce((acc, genre, index) => {
+          acc[genre] = results[index] || [];
+          return acc;
+        }, {});
+        
+        setGameList(newGamesByGenre["Aventure"] || []);
+      } catch (err) {
+        setError("Erreur lors du chargement des jeux");
+      } finally {
+        setLoadingGames(false);
+      }
+    };
+
+    loadGamesByGenre();
+  }, []);
+
+  const handleBack = () => {
+    navigate(-1); // Retour à la page précédente
+  };
+
+  const handleLogout = () => {
+    // Logique de déconnexion ici
+    console.log('Déconnecté');
+  };
+
+  const handleDeleteAccount = () => {
+    // Logique pour supprimer le compte
+    console.log('Compte supprimé');
+  };
+
+  return (
+    <div className="account-info">
+      <button className="back-button" onClick={handleBack}>Retour</button>
+      <h2 className="account-title">Mon Compte</h2>
+
+      {/* ProfileOverlay avec les informations du compte, avatar, bio et sélection de jeux */}
+      <ProfileOverlay 
+        gameList={gameList}
+        loadingGames={loadingGames}
+        error={error}
+        connectedDevices={connectedDevices}
+      />
+
+      <div className="account-actions">
+        <div className="action">
+          <h4>Derniers Appareils Connectés</h4>
+          <ul>
+            {connectedDevices.map((device, index) => (
+              <li key={index}>{device}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="action">
+          <h4>Modifier le Mot de Passe</h4>
+          <button className="btn blue-outline">Modifier le mot de passe</button>
+        </div>
+
+        <div className="action">
+          <h4>Se Déconnecter</h4>
+          <button onClick={handleLogout} className="btn red-outline">Se déconnecter</button>
+        </div>
+
+        <div className="action">
+          <h4>Supprimer le Compte</h4>
+          <button onClick={handleDeleteAccount} className="btn red">Supprimer mon compte</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AccountInfo;

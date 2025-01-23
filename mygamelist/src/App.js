@@ -9,6 +9,7 @@ import ChangePasswordPage from './components/ChangePasswordPage.js';
 import AboutPage from './components/about.js';
 import TermsPage from './components/terms.js';
 import PrivacyPage from './components/privacy.js';
+import AccountInfo from "./components/AccountInfo.js";
 
 function App() {
   useEffect(() => {
@@ -41,6 +42,8 @@ function App() {
 
           {/* Page des jeux pour un classement spécifique */}
           <Route path="/classement/:genre" element={<TopGames />} />
+
+          <Route path="/account" element={<AccountInfo />} />
 
           {/* Authentification */}
           <Route path="/login" element={<LoginPage />} />
