@@ -8,32 +8,23 @@ const jsonFilePath = "./GamesDATA.json";
 const dbName = "gameLibrary";
 const mongoURI = `mongodb://localhost:27017/${dbName}`;
 
-// Connexion et suppression de la base à chaque exécution
-mongoose
-  .connect(mongoURI)
-  .then(async () => {
-    console.log("✅ Connecté à MongoDB");
-    await mongoose.connection.db.dropDatabase(); // Suppression de la base
-    console.log(`🗑️  Base de données "${dbName}" supprimée et prête pour une nouvelle importation.`);
-    await importData(); // Importer les données JSON
-    process.exit(0); // Terminer après le traitement
-  })
-  .catch((error) => {
-    console.error("❌ Erreur de connexion MongoDB:", error);
-    process.exit(1);
-  });
-
-// Schéma pour gérer le compteur d'ID
-const counterSchema = new mongoose.Schema({
-  name: { type: String, required: true }, // Nom du compteur (exemple : "gameId")
-  seq: { type: Number, required: true }, // Dernier ID utilisé
+// Schéma pour les filtres
+const filtersSchema = new mongoose.Schema({
+  genres: [String],
+  themes: [String],
+  platforms: [String],
+  publishers: [String],
+  developers: [String],
+  game_modes: [String],
+  player_perspectives: [String],
+  engines: [String],
 });
 
-const Counter = mongoose.model("Counter", counterSchema);
+const Filters = mongoose.model("Filters", filtersSchema);
 
 // Schéma pour les jeux
 const gameSchema = new mongoose.Schema({
-  game_id: { type: Number, unique: true, required: true }, // Identifiant unique
+  game_id: { type: Number, unique: true, required: true },
   title: { type: String, required: true },
   description: {
     en: String,
@@ -82,7 +73,7 @@ const gameSchema = new mongoose.Schema({
     type: Date,
     validate: {
       validator: function (value) {
-        return value instanceof Date || value === null; // Autoriser `null` ou une date valide
+        return value instanceof Date || value === null;
       },
       message: "release_date doit être une date valide ou null.",
     },
@@ -91,37 +82,15 @@ const gameSchema = new mongoose.Schema({
   added: { type: Number, default: 0 },
 });
 
-// Middleware : incrémenter automatiquement `game_id` avant d'insérer un jeu
-gameSchema.pre("save", async function (next) {
-  if (this.isNew) {
-    try {
-      const counter = await Counter.findOneAndUpdate(
-        { name: "gameId" },        // Nom du compteur
-        { $inc: { seq: 1 } },      // Incrémenter `seq` de 1
-        { new: true, upsert: true } // Crée un document si inexistant
-      );
-
-      this.game_id = counter.seq; // Assigner le prochain `game_id`
-      next();
-    } catch (error) {
-      next(error); // Transmettre l'erreur
-    }
-  } else {
-    next(); // Pas de modification si ce n'est pas un nouveau document
-  }
-});
-
 const Game = mongoose.model("Game", gameSchema);
 
-// Fonction pour importer les données JSON dans MongoDB
+// Fonction pour importer les données JSON et générer les filtres
 async function importData() {
   try {
-    // Lire les données du fichier JSON
+    console.log("📥 Lecture et nettoyage des données JSON...");
     const jsonData = JSON.parse(fs.readFileSync(jsonFilePath, "utf8"));
 
-    // Nettoyer les données : convertir les dates non valides en null
     const cleanedData = jsonData.map((game) => {
-      // Supprimer les champs inutiles
       delete game.total_rating;
       delete game.total_rating_count;
 
@@ -131,32 +100,64 @@ async function importData() {
       };
     });
 
-    // Gérer l'incrémentation manuelle des IDs
-    let counter = await Counter.findOneAndUpdate(
-      { name: "gameId" },
-      { $inc: { seq: cleanedData.length } }, // Réserve une plage pour les IDs
-      { new: true, upsert: true }
-    );
-
-    let currentId = counter.seq - cleanedData.length + 1;
-
-    const dataWithIds = cleanedData.map((game) => ({
+    const dataWithIds = cleanedData.map((game, index) => ({
       ...game,
-      game_id: currentId++, // Ajouter un ID incrémental
+      game_id: index + 1,
     }));
 
-    // Insérer les données dans la collection
+    console.log("🗄️ Insertion des jeux dans la base de données...");
     await Game.insertMany(dataWithIds);
-    console.log("✅ Données importées avec succès !");
+    console.log("✅ Données des jeux importées avec succès !");
+
+    console.log("📊 Génération des filtres...");
+    await generateFilters();
   } catch (error) {
     console.error("❌ Erreur lors de l'import des données :", error);
   }
 }
 
-// Fonction utilitaire pour vérifier si une date est valide
+// Générer les filtres et les sauvegarder dans la base
+const generateFilters = async () => {
+  try {
+    const filters = {
+      genres: await Game.distinct("genres.fr"),
+      themes: await Game.distinct("themes.fr"),
+      platforms: await Game.distinct("platforms"),
+      publishers: await Game.distinct("publishers"),
+      developers: await Game.distinct("developers"),
+      game_modes: await Game.distinct("game_modes.fr"),
+      player_perspectives: await Game.distinct("player_perspectives.fr"),
+      engines: await Game.distinct("game_engines"),
+    };
+
+    await Filters.deleteMany({}); // Supprime les anciens filtres
+    await Filters.create(filters); // Crée un nouveau document
+    console.log("✅ Filtres générés et sauvegardés avec succès !");
+  } catch (error) {
+    console.error("❌ Erreur lors de la génération des filtres :", error.message);
+  }
+};
+
+// Vérifier si une date est valide
 function isValidDate(date) {
   return !isNaN(Date.parse(date));
 }
 
-// Exporter le modèle pour des utilisations ultérieures
-module.exports = Game;
+// Connexion à MongoDB et exécution
+mongoose
+  .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(async () => {
+    console.log("✅ Connecté à MongoDB");
+    console.log(`🗑️ Suppression de la base de données "${dbName}"...`);
+    await mongoose.connection.db.dropDatabase(); // Suppression de la base
+    console.log("📦 Recréation de la base de données...");
+    await importData(); // Importer les données JSON et générer les filtres
+    process.exit(0); // Terminer après le traitement
+  })
+  .catch((error) => {
+    console.error("❌ Erreur de connexion MongoDB :", error);
+    process.exit(1);
+  });
+
+// Exporter les modèles pour des utilisations ultérieures
+module.exports = { Game, Filters };
