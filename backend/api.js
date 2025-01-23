@@ -110,19 +110,7 @@ const apiFunctions = {
       }
     });
   },
-  getTopRatedByGenre: (genre) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const games = await Game.find({ "genres.fr": genre }).sort({ total_rating: -1 }).limit(10);
-        if (!games.length) {
-          return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
-        }
-        resolve(games.map(apiFunctions.transformToFrench));
-      } catch (error) {
-        reject(error);
-      }
-    });
-  },
+
 
   getTopRatedByPublisher: (publisher) => {
     return new Promise(async (resolve, reject) => {
@@ -165,6 +153,61 @@ const apiFunctions = {
       }
     });
   },
+  getTopRatedByPublisher: (publisher) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ publisher }).sort({ total_rating: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour l'éditeur : ${publisher}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByGameEngine: (game_engine) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ game_engines: game_engine }).sort({ total_rating: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le moteur de jeu : ${game_engine}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByDeveloper: (developer) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ developer }).sort({ total_rating: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le studio développeur : ${developer}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByTheme: (theme) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "themes.fr": theme }).sort({ total_rating: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le thème : ${theme}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
 
   getMostRecentGames: (page_number = 1) => {
     return new Promise(async (resolve, reject) => {
@@ -182,18 +225,7 @@ const apiFunctions = {
 };
 
 // Routes API
-app.get("/top_rated_by_genre", async (req, res) => {
-  const { genre } = req.query;
-  if (!genre) {
-    return res.status(400).json({ error: "Le paramètre genre est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByGenre(genre);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le genre : ${error.message}` });
-  }
-});
+
 
 app.get("/top_rated_by_publisher", async (req, res) => {
   const { publisher } = req.query;
@@ -233,11 +265,58 @@ app.get("/top_rated_by_game_mode", async (req, res) => {
     res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le mode de jeu : ${error.message}` });
   }
 });
+app.get("/top_rated_by_publisher", async (req, res) => {
+  const { publisher } = req.query;
+  if (!publisher) {
+    return res.status(400).json({ error: "Le paramètre publisher est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByPublisher(publisher);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour l'éditeur : ${error.message}` });
+  }
+});
 
+app.get("/top_rated_by_game_engine", async (req, res) => {
+  const { game_engine } = req.query;
+  if (!game_engine) {
+    return res.status(400).json({ error: "Le paramètre game_engine est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByGameEngine(game_engine);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le moteur de jeu : ${error.message}` });
+  }
+});
 
+app.get("/top_rated_by_developer", async (req, res) => {
+  const { developer } = req.query;
+  if (!developer) {
+    return res.status(400).json({ error: "Le paramètre developer est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByDeveloper(developer);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le studio développeur : ${error.message}` });
+  }
+});
 
+app.get("/top_rated_by_theme", async (req, res) => {
+  const { theme } = req.query;
+  if (!theme) {
+    return res.status(400).json({ error: "Le paramètre theme est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByTheme(theme);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le thème : ${error.message}` });
+  }
+});
 
-// Routes API
 app.get("/search_game", async (req, res) => {
   try {
     const games = await apiFunctions.searchGames(req.query, req.query.page_number);
