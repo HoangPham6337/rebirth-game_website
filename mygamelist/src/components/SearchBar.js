@@ -160,6 +160,7 @@ function SearchBar({ images, onGameSelect }) {
       dlcs: false,
     });
     setSearchQuery(""); // Réinitialiser la barre de recherche
+    setCurrentPage(1);
   };
 
   const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
