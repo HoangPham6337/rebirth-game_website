@@ -33,7 +33,7 @@ const apiFunctions = {
   searchGames: (query, page_number = 1) => {
     return new Promise(async (resolve, reject) => {
       try {
-        const maxGamesPerPage = 100;
+        const maxGamesPerPage = 9;
         const skip = (page_number - 1) * maxGamesPerPage;
 
         const dbQuery = {};
@@ -62,6 +62,12 @@ const apiFunctions = {
         if (query.dlcs === "false") {
           const allDLCs = await Game.distinct("dlcs");
           dbQuery.title = { $nin: allDLCs };
+        }
+
+        const totalResults = await Game.countDocuments(dbQuery)
+
+        if (skip >= totalResults) {
+          return resolve([])
         }
 
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
