@@ -108,8 +108,8 @@ function SearchBar({ images, onGameSelect }) {
           game_engines: activeFilters.game_engines.join(","),
           themes: activeFilters.themes.join(","),
           dlcs: activeFilters.dlcs ? "true" : "false",
-  };
-
+        };
+  
         const nextPageGames = await fetchGames(searchQuery, currentPage + 1, filters);
   
         if (nextPageGames.length === 0) {
@@ -122,7 +122,7 @@ function SearchBar({ images, onGameSelect }) {
         window.scrollTo(0, 0);
       } catch (error) {
         console.error("Error fetching the next page:", error);
-    }
+      }
     } else if (direction === "prev" && currentPage > 1) {
       setCurrentPage((prev) => prev - 1);
       window.scrollTo(0, 0); // Scroll to the top
