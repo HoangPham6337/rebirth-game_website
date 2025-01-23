@@ -96,20 +96,37 @@ function SearchBar({ images, onGameSelect }) {
     loadGames();
   }, [searchQuery, currentPage, activeFilters]);
 
-  const getCurrentPageImages = () => {
-    const indexOfLastImage = currentPage * imagesPerPage;
-    const indexOfFirstImage = indexOfLastImage - imagesPerPage;
-    return filteredImages.slice(indexOfFirstImage, indexOfLastImage);
-  };
-
-  const handlePageChange = (direction) => {
-    if (direction === "next" && currentPage * imagesPerPage < filteredImages.length) {
-      setCurrentPage(currentPage + 1);
+  const handlePageChange = async (direction) => {
+    console.log(filteredImages.length)
+    if (direction === "next") {
+      try {
+        const filters = {
+          genres: activeFilters.genres.join(","),
+          platforms: activeFilters.platforms.join(","),
+          game_modes: activeFilters.game_modes.join(","),
+          player_perspectives: activeFilters.player_perspectives.join(","),
+          game_engines: activeFilters.game_engines.join(","),
+          themes: activeFilters.themes.join(","),
+          dlcs: activeFilters.dlcs ? "true" : "false",
+        };
+  
+        const nextPageGames = await fetchGames(searchQuery, currentPage + 1, filters);
+  
+        if (nextPageGames.length === 0) {
+          console.warn("No more results to display.");
+          return;
+        }
+  
+        setCurrentPage((prev) => prev + 1); 
+        setFilteredImages(nextPageGames); // Update the current displayed results
+        window.scrollTo(0, 0);
+      } catch (error) {
+        console.error("Error fetching the next page:", error);
+      }
+    } else if (direction === "prev" && currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      window.scrollTo(0, 0); // Scroll to the top
     }
-    if (direction === "prev" && currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-    window.scrollTo(0, 0); // Remonter en haut de la page
   };
 
   const handleSearch = (e) => {
@@ -119,15 +136,20 @@ function SearchBar({ images, onGameSelect }) {
 
   const handleFilterChange = (key, value) => {
     setActiveFilters((prev) => {
-      const updatedFilter = prev[key].includes(value)
-        ? prev[key].filter((item) => item !== value)
-        : [...prev[key], value];
-      return { ...prev, [key]: updatedFilter };
+      if (typeof prev[key] === "boolean") {
+        return {...prev, [key]: value};
+      } else {
+        const updatedFilter = prev[key].includes(value)
+          ? prev[key].filter((item) => item !== value)
+          : [...prev[key], value];
+        return { ...prev, [key]: updatedFilter };
+      }
     });
     setCurrentPage(1); // Revenir à la page 1
   };
 
   const handleClearFilters = () => {
+    setCurrentPage(1);
     setActiveFilters({
       genres: [],
       platforms: [],
@@ -138,13 +160,10 @@ function SearchBar({ images, onGameSelect }) {
       dlcs: false,
     });
     setSearchQuery(""); // Réinitialiser la barre de recherche
+    setCurrentPage(1);
   };
 
-  
-
-  const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
-
-  const showPagination = filteredImages.length >= imagesPerPage;
+  const hasResults = filteredImages.length > 0;
 
   const handleCloseFilter = () => {
     setShowFilters(false); // Fermer le filtre
@@ -329,7 +348,7 @@ function SearchBar({ images, onGameSelect }) {
         </div>
         {hasResults ? (
           <div className="search-results">
-            {getCurrentPageImages().map((image) => (
+            {filteredImages.map((image) => (
               <div
                 key={image.title}
                 className="search-result-item"
@@ -348,20 +367,32 @@ function SearchBar({ images, onGameSelect }) {
         )}
 
         {/* Pagination */}
-        {showPagination && (
+        {(
           <div className="pagination">
             <button
               className="pagination-button"
               onClick={() => handlePageChange("prev")}
               disabled={currentPage === 1}
+              style={{ visibility: currentPage === 1 ? "hidden" : "visible"}}
             >
               Précédent
             </button>
-            <span>Page {currentPage}</span>
+            <span
+              style={{ visibility: hasResults ? "visible" : "hidden" }}
+            >
+              Page {currentPage}
+            </span>
             <button
               className="pagination-button"
               onClick={() => handlePageChange("next")}
-              disabled={currentPage * imagesPerPage >= filteredImages.length}
+              disabled={!filteredImages.length || filteredImages.length < imagesPerPage}
+              style={
+                {
+                  visibility: !filteredImages.length || filteredImages.length < imagesPerPage
+                    ? "hidden"
+                    : "visible",
+                }
+                }
             >
               Suivant
             </button>

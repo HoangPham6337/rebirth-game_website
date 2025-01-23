@@ -1,4 +1,5 @@
-import { mockData } from "./mockdata.js";
+import mockData from "./mockdata.js";
+
 
 
 

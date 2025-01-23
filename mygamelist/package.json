@@ -1,5 +1,8 @@
 {
+<<<<<<< HEAD
   
+=======
+>>>>>>> c368bf7171624e00cedc7e509b9fc9771b3a4292
 
   "name": "mygamelist",
 
@@ -52,7 +55,11 @@
   },
 
   "scripts": {
+<<<<<<< HEAD
     "start": "concurrently \"react-scripts start\" \"node ../backend/api.js\"",
+=======
+    "start": "react-scripts start",
+>>>>>>> c368bf7171624e00cedc7e509b9fc9771b3a4292
     "build": "react-scripts build",
 
     "test": "react-scripts test",
