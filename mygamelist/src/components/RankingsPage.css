@@ -41,10 +41,8 @@
     text-align: center; /* Centrer le texte */
     width: 85%; /* Pour une taille uniforme */
     
-    
+    width: 90%; /* Pour une taille uniforme */
   }
-
-  
   
   /* Lien à l'intérieur de chaque classement */
   .ranking-link {

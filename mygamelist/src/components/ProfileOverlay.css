@@ -1,0 +1,98 @@
+.account-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .account-title {
+    padding-left: 10%;
+    font-size: 2rem;
+    text-align: left;
+    width: 100%;
+    color: #fff;
+  }
+  
+  .overlay-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #22262a;
+    border: 1px solid #2f2f35;
+    border-radius: 10px;
+    padding: 0;
+    width: 50%;
+    margin: 20px auto;
+    color: #fff;
+    position: relative;
+  }
+  
+  .overlay-card::before {
+    content: "";
+    display: block;
+    height: 18%;
+    width: 100%;
+    background-color: var(--overlay-card-top-color, #33373b);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  .account-info {
+    padding: 20px;
+  }
+  
+  .account-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  
+  .avatar-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  
+  .avatar-container {
+    position: relative;
+  }
+  
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 10px;
+  }
+  
+  .edit-avatar-btn {
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .account-details {
+    margin-bottom: 20px;
+  }
+  
+  .bio-textarea {
+    width: 100%;
+    height: 100px;
+  }
+  
+  .selected-games {
+    margin-top: 10px;
+  }
+  
+  .selected-games .game-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+  
+  .account-actions .action {
+    margin-top: 20px;
+  }

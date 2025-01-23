@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./GameDetails.css";
+import Commentaire from "./Commentaires.js";
 
 function GameDetails({ game, onBack }) {
   const [artwork, setArtwork] = useState(null); // Utiliser une seule image d'artwork
@@ -134,6 +135,10 @@ function GameDetails({ game, onBack }) {
             <strong>Vidéo:</strong> Non disponible
           </div>
         )}
+      </div>
+      <div className="comments-section">
+   
+        <Commentaire />
       </div>
     </div>
   );
