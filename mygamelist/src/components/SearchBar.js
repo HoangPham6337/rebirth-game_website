@@ -367,12 +367,13 @@ function SearchBar({ images, onGameSelect }) {
         )}
 
         {/* Pagination */}
-        {showPagination && (
+        {(
           <div className="pagination">
             <button
               className="pagination-button"
               onClick={() => handlePageChange("prev")}
               disabled={currentPage === 1}
+              style={{ visibility: currentPage === 1 ? "hidden" : "visible"}}
             >
               Précédent
             </button>
@@ -380,7 +381,14 @@ function SearchBar({ images, onGameSelect }) {
             <button
               className="pagination-button"
               onClick={() => handlePageChange("next")}
-              disabled={currentPage * imagesPerPage >= filteredImages.length}
+              disabled={!filteredImages.length || filteredImages.length < imagesPerPage}
+              style={
+                {
+                  visibility: !filteredImages.length || filteredImages.length < imagesPerPage
+                    ? "hidden"
+                    : "visible",
+                }
+                }
             >
               Suivant
             </button>
