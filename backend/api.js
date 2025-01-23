@@ -33,7 +33,7 @@ const apiFunctions = {
   searchGames: (query, page_number = 1) => {
     return new Promise(async (resolve, reject) => {
       try {
-        const maxGamesPerPage = 100;
+        const maxGamesPerPage = 9;
         const skip = (page_number - 1) * maxGamesPerPage;
 
         const dbQuery = {};
