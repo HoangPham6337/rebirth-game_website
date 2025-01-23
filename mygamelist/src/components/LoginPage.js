@@ -1,8 +1,70 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
 import "./auth.css";
 
 function LoginPage() {
+
+  const [emailValue, setEmailValue] = useState("");
+  const [passValue, setPasslValue] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  
+  useEffect(() => {
+    const checkAuthentication = async () => {
+      const response = await fetch("http://localhost:5001/login", {
+        method: "GET",
+        credentials: "include",
+      });
+  
+      const data = await response.json();
+      if (data.redirectUrl) {
+        // Rediriger immédiatement si l'utilisateur est connecté
+        window.location.href = data.redirectUrl;
+      }
+    };
+  
+    // Vérifier l'authentification dès le chargement de la page
+    checkAuthentication();
+  },[])
+
+  
+  
+
+  const submitHandler = useCallback(async (e) => {
+    e.preventDefault();
+
+    const data = {
+      user_email: emailValue,
+      user_pass: passValue,
+    };
+
+    try {
+      const response = await fetch("http://localhost:5001/login_process", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const responseBody = await response.json();
+
+      if (!response.ok) {
+        throw new Error(responseBody.message || "An error has occurred.");
+      }
+
+      const accessToken = responseBody.data;
+      localStorage.setItem("accessToken", accessToken);
+
+      setErrorMessage(""); // Réinitialise l'erreur
+      console.log("Connexion réussie :", accessToken);
+    } catch (e) {
+      setErrorMessage(e.message);
+    }
+  }, [emailValue, passValue]); // Redéfini uniquement si ces valeurs changent
+
+  
   return (
     <div className="auth-page">
       {/* Section gauche avec le texte d'accueil */}
@@ -19,16 +81,17 @@ function LoginPage() {
       {/* Section droite avec le formulaire */}
       <div className="login-section">
         <h2>Connexion</h2>
-        <form>
+        <form onSubmit={submitHandler}>
         <div class="input-group">
-        <input type="email" id="email" class="input"  required />
+        <input type="email" id="email" class="input"  required  onChange={(e) => {setEmailValue(e.target.value)}}/>
         <label for="email" class="user-label">Email</label>
       </div>
       <div class="input-group">
-        <input type="password" id="password" class="input" required />
+        <input type="password" id="password" class="input" required  onChange={(e) => {setPasslValue(e.target.value)}}/>
         <label for="password" class="user-label">Mot de passe</label>
       </div>
           <button type="submit">Se connecter</button>
+          { errorMessage && (<p className="error-message" style={{color: "red"}}>{errorMessage}</p>)}
         </form>
         <p>
           Pas encore inscrit ? <Link to="/register">Créez un compte</Link>
