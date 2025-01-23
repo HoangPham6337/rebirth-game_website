@@ -163,7 +163,7 @@ function SearchBar({ images, onGameSelect }) {
     setCurrentPage(1);
   };
 
-  const hasResults = filteredImages.length > 0 || searchQuery || Object.values(activeFilters).some((filter) => filter.length > 0);
+  const hasResults = filteredImages.length > 0;
 
   const handleCloseFilter = () => {
     setShowFilters(false); // Fermer le filtre
@@ -377,7 +377,11 @@ function SearchBar({ images, onGameSelect }) {
             >
               Précédent
             </button>
-            <span>Page {currentPage}</span>
+            <span
+              style={{ visibility: hasResults ? "visible" : "hidden" }}
+            >
+              Page {currentPage}
+            </span>
             <button
               className="pagination-button"
               onClick={() => handlePageChange("next")}
