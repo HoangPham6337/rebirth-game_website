@@ -64,6 +64,12 @@ const apiFunctions = {
           dbQuery.title = { $nin: allDLCs };
         }
 
+        const totalResults = await Game.countDocuments(dbQuery)
+
+        if (skip >= totalResults) {
+          return resolve([])
+        }
+
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
 
         if (!games.length) {
