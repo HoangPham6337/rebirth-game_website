@@ -7,6 +7,7 @@ const dotenv =  require('dotenv');
 const cookieParser = require('cookie-parser');
 const apiFunctions = require('./api_functions.js')
 const Filters = require("./models/filters");
+const { applyTimestamps } = require("./models/Game.js");
 
 // Configuration
 const app = express();
@@ -16,7 +17,7 @@ const PORT = 5001;
 const corsOptions = {
   origin: 'http://localhost:3000', // L'origine exacte à autoriser.
   credentials: true, // Autorise l'envoi des cookies et des credentials.
-  // allowedHeaders:['Content-Type', 'Authorization'] //En-têtes autorisés.
+  allowedHeaders:['Content-Type', 'Authorization'] //En-têtes autorisés.
 };
 
 //  Load the environment file containing the secret keys.
@@ -32,32 +33,51 @@ const options = {
 
 // Middleware
 app.use(cors(corsOptions));
-app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(cookieParser("REMOVED")); // Makes it easier to handle cookies
-app.use(express.json());
+
 
 
 
 const refreshAccesToken = (req, res, next) => {
   const refreshToken = req.signedCookies.refreshToken;
-  
-  if (refreshToken) {
-      jwt.verify(refreshToken, process.env.REFRESH_JWT_SECRET, (error, decoded) => {
-          if (error) {
-              return res.status(401).json({message:'Invalid refreshToken',redirectUrl: '/login'});  
-          } else {
+ 
+  console.log("Les cookies signé: ",req.signedCookies);
+  console.log("Les cookies non signés: ", req.cookie);
+
+  if (!refreshToken) return res.status(401).json({ message:'Refresh Token missing.' ,redirectUrl: '/login', removeAccessToken:true}); 
+
+  try {
+    
+    jwt.verify(refreshToken, process.env.REFRESH_JWT_SECRET, async (error, decoded) => {
+        if (error) {
+            return res.status(401).json({message:'Invalid refreshToken',redirectUrl: '/login'});  
+        } else {
+
+            try {
+              const user_id = decoded.user_id;
+
+              const user = await apiFunctions.getUser(user_id);
+
+              if (!user) return res.status(404).json({ message:'The information did not allow us to manage the request.' ,redirectUrl: '/login', removeAccessToken:true}); 
+
               const newAccessToken = jwt.sign({
-                  ...req.user, // Retrieve data from the old accessToken.
+                  ...user, // Retrieve data from the old accessToken.
 
               }, process.env.ACCES_JWT_SECRET, options);
 
               req.newAccesToken = newAccessToken;
-          }
-      });
-      next();
-  } else {
-      res.status(401).json({ message:'Refresh Token missing.' ,redirectUrl: '/login', removeAccessToken:true}); 
+              next();
+
+            } catch (e) {
+                console.error('Error during the user fetching: ', e);
+                res.status(500).json({ message:'Error has occured during the process.' ,status: 500, timestamp: new Date().toString()}); 
+            }
+          } 
+    });
+
+  } catch (e) {
+    return res.status(500).json({ message:'Unexpected error as occured.' ,status: 500, timestamp: new Date().toString()}); 
   }
 }
 
@@ -230,13 +250,14 @@ app.post('/login_process', async (req, res) => {
   
   try {
       const { accessToken, refreshToken } = await apiFunctions.processLogin(user_email, user_pass, req);
-
+      console.log('Le refresh token gen:', refreshToken);
       res.cookie('refreshToken', refreshToken, {
           httpOnly: true, // The cookie will not be accessible from JS
           secure: false,   // The cookie will be only send with HTTPS protocol
           sameSite: 'Lax',    // accept only cookies who are from same domain
           maxAge: 5 * 24 * 60 * 60 * 1000,
-          signed: false,
+          signed: true,
+          credentials: true,
       });
 
       return res.status(200).json({ data:accessToken });
@@ -254,26 +275,19 @@ app.post('/login_process', async (req, res) => {
 });
 
 
-app.get('/login', (req, res) => {
-  console.log("Cookies signés :", req.signedCookies);
-  console.log("Cookies non signés :", req.cookies);
+app.get('/auth/status', verifyToken, (req, res) => {
+  const response = {};
+  console.log("Cookies signés (route auth) :", req.signedCookies.refreshToken);
   // Si l'utilisateur est déjà connecté, redirige-le ailleurs
-  if(req.cookies.refreshToken) {
-      
-     return res.status(200).json({redirectUrl: '/'});
-    
+  if(req.user) {
+     return res.status(200).json({isConnected: true});
   }
-  /** if(req.user) {
-      const accessToken = req.headers.authorization.split(" ")[1];
-      if (accessToken) {
-          return res.status(200).json({redirectUrl: '/'});
-      }
-  } */
 
-  if (req.newAccesToken) {
-      return res.status(200).json({newAccessToken: req.newAccesToken || null, redirectUrl: '/'})
+  else if (req.newAccesToken) {
+    console.log(req.newAccesToken);
+    return res.status(200).json({newAccessToken: req.newAccesToken || null, isConnected: true})
   }
-  
+ 
   res.status(200);
   
 });

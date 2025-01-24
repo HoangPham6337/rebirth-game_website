@@ -4,6 +4,7 @@ import "./Home.css";
 import SearchBar from "./SearchBar.js";
 import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
+import fetchWrapper from '../fetchWrapper.js'
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByGenre = async (genre) => {
@@ -31,7 +32,8 @@ function Home() {
   const logoRef = useRef(null);
   const navigate = useNavigate();
   const timeoutId = useRef(null);
-
+  
+  
   // Fonction pour afficher ou cacher le pop-up
   const handleMouseToggle = (visible) => {
     if (visible) {
@@ -102,7 +104,27 @@ function Home() {
   ];
 
   const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3);
+  
+  const [isConnected, setIsConnected] = useState(false);
 
+  useEffect (() => {
+    const checkIfIsAuthenticated = async () => {
+      const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
+      const responseBody = await response.json();
+      
+      if (responseBody.isConnected) {
+        setIsConnected(true);
+      } else {
+        setIsConnected(false);
+      }
+
+      if (responseBody.newAccessToken) {
+        localStorage.setItem('accessToken', responseBody.newAccessToken);
+      }
+    }
+
+    checkIfIsAuthenticated();
+  }, [])
   if (selectedGame) {
     return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
@@ -122,6 +144,7 @@ function Home() {
       </div>
     );
   }
+
 
   return (
     <div className="home">
@@ -161,7 +184,7 @@ function Home() {
             <span className="nav-text">Favoris</span>
             <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
           </Link>
-          <Link to="/login" className="nav-item">
+          <Link to={isConnected ? "/account" : "/login"} className="nav-item">
             <span className="nav-text">Compte</span>
             <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
           </Link>

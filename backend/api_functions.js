@@ -6,6 +6,7 @@ const nodemailer = require('nodemailer');
 const mongoose = require('mongoose');
 const Game = require("./models/Game");
 const User = require('./models/User.js')
+require('dotenv').config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' });
 
 
 const checkIfEmailIsValid = (email) => {
@@ -333,14 +334,19 @@ const apiFunctions = {
                   user_email: user.email,
                   photoprofil: user.profile_picture,
               },
-              "REMOVED",
+              process.env.ACCES_JWT_SECRET,
               { expiresIn: '15m', algorithm: 'HS256' }
           );
   
-          const refreshToken = jwt.sign({}, "REMOVED", {
+          const refreshToken = jwt.sign({
+            user_id: user.user_id 
+            },
+            process.env.REFRESH_JWT_SECRET, 
+            {
               expiresIn: '5d',
               algorithm: 'HS256',
-          });
+            }
+          );
   
   
   
@@ -349,8 +355,21 @@ const apiFunctions = {
           throw e;
       }
     
-  }
-  
+    },
+
+    getUser: async (user_id) => {
+      if (!user_id) throw new ReferenceError("No User Id specified.");
+
+      return await User.findOne({ user_id }).select({
+        user_id: 1,
+        username: 1, 
+        email: 1, 
+        profile_picture: 1});
+
+    }
+    
   };
 
+  console.log("KEY AccesToken", process.env.ACCES_JWT_SECRET);
+  console.log("Key RefreshToken",process.env.REFRESH_JWT_SECRET);
   module.exports = apiFunctions;

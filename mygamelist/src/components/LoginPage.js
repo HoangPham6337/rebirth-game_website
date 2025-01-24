@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import "./auth.css";
+import fetchWrapper from "../fetchWrapper.js";
 
 function LoginPage() {
 
@@ -12,16 +13,22 @@ function LoginPage() {
   
   useEffect(() => {
     const checkAuthentication = async () => {
-      const response = await fetch("http://localhost:5001/login", {
-        method: "GET",
-        credentials: "include",
-      });
-  
+      const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
+      
       const data = await response.json();
-      if (data.redirectUrl) {
+      
+
+      if (data.redirectUrl && data.newAccessToken){
+        // Mettre à jour accesToken
+        localStorage.setItem('accesToken', data.newAccessToken);
         // Rediriger immédiatement si l'utilisateur est connecté
-        window.location.href = data.redirectUrl;
+        // window.location.href = data.redirectUrl;
+      } 
+
+      else if (data.redirectUrl){
+        // window.location.href = data.redirectUrl;
       }
+
     };
   
     // Vérifier l'authentification dès le chargement de la page
@@ -40,14 +47,9 @@ function LoginPage() {
     };
 
     try {
-      const response = await fetch("http://localhost:5001/login_process", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await fetchWrapper("http://localhost:5001/login_process", "POST", false, data);
 
+      console.log(response)
       const responseBody = await response.json();
 
       if (!response.ok) {
@@ -58,7 +60,7 @@ function LoginPage() {
       localStorage.setItem("accessToken", accessToken);
 
       setErrorMessage(""); // Réinitialise l'erreur
-      console.log("Connexion réussie :", accessToken);
+      console.log("Connexion réussie");
     } catch (e) {
       setErrorMessage(e.message);
     }
