@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ProfileOverlay from './ProfileOverlay.js';
 import './AccountInfo.css';
-
+import fetchWrapper from '../fetchWrapper.js';
 const fetchTopRatedGamesByGenre = async (genre) => {
   const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
   try {
@@ -50,8 +50,26 @@ const AccountInfo = () => {
     navigate(-1); // Retour à la page précédente
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     // Logique de déconnexion ici
+    try {
+      const response = await fetchWrapper('http://localhost:5001/auth/logout', "POST", true);
+
+      const responseBody = await response.json();
+
+      if (response.ok) { 
+        if (responseBody.data.removeAccessToken && responseBody.redirectUrl) {
+          localStorage.removeItem('accessToken');
+          window.location.href = responseBody.redirectUrl;
+        }
+      }
+
+    } catch (e) {
+      console.error(e.message);
+    }
+
+
+
     console.log('Déconnecté');
   };
 

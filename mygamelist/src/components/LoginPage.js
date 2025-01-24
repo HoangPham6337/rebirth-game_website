@@ -22,11 +22,11 @@ function LoginPage() {
         // Mettre à jour accesToken
         localStorage.setItem('accesToken', data.newAccessToken);
         // Rediriger immédiatement si l'utilisateur est connecté
-        // window.location.href = data.redirectUrl;
+        window.location.href = data.redirectUrl;
       } 
 
-      else if (data.redirectUrl){
-        // window.location.href = data.redirectUrl;
+      else if (data.isConnected){
+        window.location.href = "/";
       }
 
     };
@@ -49,7 +49,7 @@ function LoginPage() {
     try {
       const response = await fetchWrapper("http://localhost:5001/login_process", "POST", false, data);
 
-      console.log(response)
+      console.log("Je suis ici: ",response)
       const responseBody = await response.json();
 
       if (!response.ok) {
@@ -61,6 +61,7 @@ function LoginPage() {
 
       setErrorMessage(""); // Réinitialise l'erreur
       console.log("Connexion réussie");
+      window.location.href = "/";
     } catch (e) {
       setErrorMessage(e.message);
     }

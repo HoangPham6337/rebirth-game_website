@@ -159,6 +159,7 @@ const genUser = async () => {
         tokens: [],
         game_list: [], 
         profile_picture: undefined,
+        bio: "",
       };
 
       await User.create(user); 

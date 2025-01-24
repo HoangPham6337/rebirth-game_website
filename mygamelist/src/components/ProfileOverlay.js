@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ProfileOverlay.css';
+import fetchWrapper from '../fetchWrapper.js';
+import { jwtDecode } from "jwt-decode";
+
 
 const ProfileOverlay = ({ gameList, loadingGames, error }) => {
-  const [username] = useState('MikyAT');
-  const [email] = useState('michaelatici9@email.com');
-  const [memberSince] = useState('Janvier 2025');
-  const [bio] = useState('Salut la team !');
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [memberSince, setMemberSince] = useState('');
+  const [bio, setBio] = useState('');
   const [avatar, setAvatar] = useState(null);
   const [selectedGames, setSelectedGames] = useState([]);
   const [currentColorIndex, setCurrentColorIndex] = useState(0);
@@ -36,6 +39,43 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
   const handleGameRemove = (gameTitle) => {
     setSelectedGames(selectedGames.filter((game) => game !== gameTitle));
   };
+
+  useEffect(() => {
+
+    // Récupère les données user stocké dans le token
+    const accessToken = localStorage.getItem('accessToken');
+    let userTokenInfos;
+
+    if (accessToken) {
+      userTokenInfos = jwtDecode(accessToken);
+
+      // Met à jour ces variables d'états via le token
+      setUsername(userTokenInfos.username);
+      setEmail(userTokenInfos.email);
+      setMemberSince(userTokenInfos.createdAt);
+    }
+
+
+    const fetchUserInfos = async () => {
+      try {
+      
+        const response = await fetchWrapper(`http://localhost:5001/user/account?user_id=${userTokenInfos.user_id || ""}`, "GET", true);
+
+    
+        const responseBody = await response.json();
+
+        console.log("Corps de la réponse: ",responseBody);
+
+
+        setBio(responseBody.data.bio);
+        setAvatar(responseBody.data.profile_picture);
+      } catch (e) {
+        console.error("An Error has occured during the fetching: ", e.message);
+      }
+    }
+
+    fetchUserInfos();
+  }, [])
 
   return (
     <div className="overlay-card">

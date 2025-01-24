@@ -8,7 +8,7 @@ const cookieParser = require('cookie-parser');
 const apiFunctions = require('./api_functions.js')
 const Filters = require("./models/filters");
 const { applyTimestamps } = require("./models/Game.js");
-const Filters = require("./models/filters");
+
 
 // Configuration
 const app = express();
@@ -62,8 +62,14 @@ const refreshAccesToken = (req, res, next) => {
 
               if (!user) return res.status(404).json({ message:'The information did not allow us to manage the request.' ,redirectUrl: '/login', removeAccessToken:true}); 
 
+              const userData = user._doc;
+
               const newAccessToken = jwt.sign({
-                  ...user, // Retrieve data from the old accessToken.
+                  ...{
+                    user_id: userData.user_id,
+                    username: userData.username, 
+                    email: userData.email, 
+                    createdAt: userData.createdAt}, // Retrieve data from the old accessToken.
 
               }, process.env.ACCES_JWT_SECRET, options);
 
@@ -123,6 +129,7 @@ const verifyToken = (req, res, next) => {
       // Check and decoded the accesToken
       const decoded_data = jwt.verify(accessToken, process.env.ACCES_JWT_SECRET);
       
+      console.log("Données decoded du jwt: ",decoded_data);
       // Add the user's datas in the request
       req.user =  decoded_data;
       next(); // Goes to the next middleware or route.
@@ -155,6 +162,8 @@ const checkIfNewAccessToken = (req) => {
   if (req.newAccesToken) {
       return {newAccessToken: req.newAccesToken}
   }
+
+  return {};
 }
 
 
@@ -477,9 +486,51 @@ app.get('/auth/status', verifyToken, (req, res) => {
     return res.status(200).json({newAccessToken: req.newAccesToken || null, isConnected: true})
   }
  
-  res.status(200);
+  res.status(200).json({isConnected: false});
   
 });
+
+app.post('/auth/logout', verifyToken, async (req,res) => {
+  const refreshToken = req.signedCookies.refreshToken;
+  const accessToken = req.headers.authorization.split(' ')[1];
+
+  try {
+      const response = await apiFunctions.logoutProcess(refreshToken, accessToken, req);
+
+      res.clearCookie('refreshToken', {
+          httpOnly: true,
+          secure: false,
+          sameSite: 'Lax',
+          signed: true,
+      });
+
+      res.status(200).json({data:response, redirectUrl: "/", ...checkIfNewAccessToken(req)});
+  } catch (e) {
+      res.status(500).json({ message: e.message || 'Internal server error', status: 500 });
+  }
+});
+
+app.get('/user/account', verifyToken, async (req, res) => {
+  const user_id = Number(req.query.user_id) || req.user.user_id;
+
+  console.log("user_id valeur:", user_id);
+  if (!user_id) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
+
+  try {
+    const user = await apiFunctions.getUser(user_id);
+    const data = {
+      bio: user.bio,
+      profile_picture: user.profile_picture,
+      // Soon last devices conneted
+    }
+
+    res.status(200).json({data, ...checkIfNewAccessToken(req)});
+  } catch (e) {
+    res.status(500).json({message: `Error occurred during data retrieval: ${e.message}`, status: 400, timestamp: new Date().toDateString()});
+  }
+});
+
+
 
 
 

@@ -297,7 +297,7 @@ const apiFunctions = {
     }
 
     try {
-        const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, profile_picture: 1, email: 1});
+        const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, username: 1, email: 1, createdAt: 1});
         if (!user) {
             throw new Error("The data entered did not allow you to be authenticated.");
         }
@@ -307,11 +307,14 @@ const apiFunctions = {
             throw new Error("The data entered did not allow you to be authenticated.");
         }
 
+        const createdAtDate = new Date(user.createdAt);
+
         const accessToken = jwt.sign(
             {
                 user_id: user.user_id,
+                username: user.username,
                 user_email: user.email,
-                photoprofil: user.profile_picture,
+                createdAt: new Intl.DateTimeFormat('en-US').format(createdAtDate),
             },
             process.env.ACCES_JWT_SECRET,
             { expiresIn: '15m', algorithm: 'HS256' }
@@ -336,6 +339,66 @@ const apiFunctions = {
   
   },
 
+  logoutProcess: async (refreshToken, accessToken, req) => {
+    if (!refreshToken || !accessToken) throw new ReferenceError('Both refreshToken and accessToken are required.');
+    if(typeof refreshToken !== "string" || typeof accessToken !== "string") throw new TypeError('Wrong type arguments.');
+
+    if (!req.headers['user-agent']) throw new Error("User-Agent header is missing.");
+      
+    if (!req.user) throw new ReferenceError("User infos are missing.");
+
+    const user = req.user;
+      
+    try {
+      const agent = useragent.parse(req.headers['user-agent']);
+
+      const tokens = [
+        {
+          token: accessToken,
+          type:"access",
+          user_id: user.user_id,
+          createdAt: new Date(),
+          expiredAt: new Date(Date.now() + 15 * 60 * 1000), // Expires in 15 minutes
+          ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+          deviceInfo: agent.device,
+          isRevoked: false,
+          revokedAt: null,
+        },
+
+        {
+          token: refreshToken,
+          type:"refresh",
+          user_id:  user.user_id,
+          createdAt: new Date(),
+          expiredAt: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000), // Expires in 5 days
+          ipAddress: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+          deviceInfo: agent.device,
+          isRevoked: false,
+          revokedAt: null,
+        }
+
+      ]
+      
+      const updatedUser = await User.findOneAndUpdate(
+        { user_id: user.user_id },
+        { $push: { tokens: {$each: tokens } } },
+        { new: true, upsert: false }
+      )
+
+      if (!updatedUser) {
+        throw new Error("User not found or update failed.", updatedUser);
+      }
+
+    } catch (e) {
+      throw new Error(` An error has occured: ${e.message}`);
+    }
+
+       
+    // have to return InsertMany value
+    return { message: 'Successful disconnection', removeAccessToken: true };
+},
+
+
   getUser: async (user_id) => {
     if (!user_id) throw new ReferenceError("No User Id specified.");
 
@@ -343,12 +406,14 @@ const apiFunctions = {
       user_id: 1,
       username: 1, 
       email: 1, 
-      profile_picture: 1});
+      profile_picture: 1,
+      bio: 1,
+      createdAt: 1
+    });
 
   }
     
   };
 
-  console.log("KEY AccesToken", process.env.ACCES_JWT_SECRET);
-  console.log("Key RefreshToken",process.env.REFRESH_JWT_SECRET);
+
   module.exports = apiFunctions;
