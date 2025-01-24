@@ -54,27 +54,6 @@ const apiFunctions = {
         const dbQuery = {};
         const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
 
-<<<<<<< HEAD
-        Object.keys(query).forEach((key) => {
-          if (query[key] && key !== "page_number" && key !== "dlcs") { 
-        
-            if (key !== "title") {
-              if (queryWithLanguage.includes(key)) {
-                dbQuery[`${key}.fr`] = { $all: query[key].split(",").map((value) => value.trim()) };
-              } else {
-                dbQuery[key] = { $all: query[key].split(",").map((value) => value.trim()) };
-              }
-            } else {
-              dbQuery[key] = { $regex: new RegExp(query[key], "i") };
-            }
-        
-          }
-        });
-        
-        
-
-        if (!query.dlcs) {
-=======
         if (query.title) {
           dbQuery.title = { $regex: new RegExp(query.title, "i") };
         }
@@ -98,7 +77,6 @@ const apiFunctions = {
         }
 
         if (query.dlcs === "false") {
->>>>>>> 5f158aa4bd025f358410bed946d6077c9ec69b27
           const allDLCs = await Game.distinct("dlcs");
           dbQuery.title = { $nin: allDLCs };
         }
@@ -294,8 +272,6 @@ app.get("/top_rated_by_field", async (req, res) => {
   }
 });
 
-<<<<<<< HEAD
-=======
 app.get("/filters", async (req, res) => {
   try {
     const filters = await apiFunctions.getFilters();
@@ -382,7 +358,6 @@ app.get("/top_rated_by_theme", async (req, res) => {
     res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le thème : ${error.message}` });
   }
 });
->>>>>>> 5f158aa4bd025f358410bed946d6077c9ec69b27
 
 app.get("/search_game", async (req, res) => {
   try {
