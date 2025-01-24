@@ -1,5 +1,5 @@
 {
-  
+
 
   "name": "mygamelist",
 
@@ -52,7 +52,7 @@
   },
 
   "scripts": {
-    "start": "concurrently \"react-scripts start\" \"node ../backend/api.js\"",
+    "start": "react-scripts start",
     "build": "react-scripts build",
 
     "test": "react-scripts test",

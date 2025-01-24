@@ -111,7 +111,7 @@
 }
 
 .filter-options label {
-  
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 5px; /* Espacement entre la case à cocher et le texte */
