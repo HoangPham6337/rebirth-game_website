@@ -48,44 +48,54 @@ const apiFunctions = {
       try {
         const maxGamesPerPage = 9;
         const skip = (page_number - 1) * maxGamesPerPage;
-
+  
         const dbQuery = {};
         const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
-
-        // Ajout des filtres supplémentaires pour developers, publishers, et engines
-        const simpleFilters = ["developers", "publishers", "game_engines"];
-
+        const simpleFilters = ["developers", "publishers", "game_engines", "platforms"];
+  
         Object.keys(query).forEach((key) => {
-          if (query[key] && key !== "page_number") {
+          const value = query[key]?.trim(); // Supprime les espaces inutiles et vérifie si vide
+          if (value && key !== "page_number") {
             // Gérer les filtres avec une structure multilingue
             if (queryWithLanguage.includes(key)) {
-              dbQuery[`${key}.fr`] = { $all: query[key].split(",").map((value) => value.trim()) };
+              dbQuery[`${key}.fr`] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
             }
-            // Gérer les filtres simples comme developers, publishers, game_engines
+            // Gérer les filtres simples (inclut maintenant "platforms")
             else if (simpleFilters.includes(key)) {
-              dbQuery[key] = { $all: query[key].split(",").map((value) => value.trim()) };
+              dbQuery[key] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
             }
             // Gérer les titres avec regex
             else if (key === "title") {
-              dbQuery[key] = { $regex: new RegExp(query[key], "i") };
+              dbQuery[key] = { $regex: new RegExp(value, "i") };
             }
           }
         });
-
+  
+        if (query.dlcs === "false") {
+          const allDLCs = await Game.distinct("dlcs");
+          dbQuery.title = { $nin: allDLCs };
+        }
+  
         const totalResults = await Game.countDocuments(dbQuery);
-
+  
         if (skip >= totalResults) {
           return resolve([]);
         }
-
+  
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
-
+  
         resolve(games.map(apiFunctions.transformToFrench));
       } catch (error) {
         reject(error);
       }
     });
   },
+   
+  
 
 
   getGameById: (game_id) => {
