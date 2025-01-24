@@ -3,6 +3,8 @@ import "./SearchBar.css";
 
 const SearchBar = ({ images, onGameSelect }) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [developerQuery, setDeveloperQuery] = useState("");
+  const [publisherQuery, setPublisherQuery] = useState("");
   const [filteredImages, setFilteredImages] = useState([]);
   const [filterOptions, setFilterOptions] = useState({
     genres: [],
@@ -65,16 +67,19 @@ const SearchBar = ({ images, onGameSelect }) => {
   };
 
   // Fetch des jeux
-  const fetchGames = async (title = "", page_number = 1, filters = {}) => {
+  const fetchGames = async (title = "", developers = "", publishers = "", page_number = 1, filters = {}) => {
     try {
       const params = new URLSearchParams({
         title,
+        developers,
+        publishers,
         page_number,
         ...filters,
       }).toString();
 
       const response = await fetch(`http://localhost:5001/search_game?${params}`);
       const data = await response.json();
+      console.log("Données récupérées :", data); // Debug
       return data;
     } catch (error) {
       console.error("Erreur lors de la récupération des jeux :", error);
@@ -88,6 +93,7 @@ const SearchBar = ({ images, onGameSelect }) => {
 
   useEffect(() => {
     const loadGames = async () => {
+      // Prépare les filtres actifs au format attendu
       const filters = {
         genres: activeFilters.genres.join(","),
         platforms: activeFilters.platforms.join(","),
@@ -96,25 +102,38 @@ const SearchBar = ({ images, onGameSelect }) => {
         game_engines: activeFilters.game_engines.join(","),
         themes: activeFilters.themes.join(","),
       };
-
-      const games = await fetchGames(searchQuery, currentPage, filters);
+      const games = await fetchGames(searchQuery, developerQuery, publisherQuery, currentPage, filters);
       setFilteredImages(games || []);
     };
 
     loadGames();
-  }, [searchQuery, currentPage, activeFilters]);
+  }, [searchQuery, developerQuery, publisherQuery, currentPage, activeFilters]);
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
 
+  const handleDeveloperSearch = (e) => {
+    setDeveloperQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const handlePublisherSearch = (e) => {
+    setPublisherQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
   const handleFilterChange = (key, value) => {
     setActiveFilters((prev) => {
-      const updatedFilter = prev[key].includes(value)
-        ? prev[key].filter((item) => item !== value)
-        : [...prev[key], value];
-      return { ...prev, [key]: updatedFilter };
+      if (typeof prev[key] === "boolean") {
+        return { ...prev, [key]: value };
+      } else {
+        const updatedFilter = prev[key].includes(value)
+          ? prev[key].filter((item) => item !== value)
+          : [...prev[key], value];
+        return { ...prev, [key]: updatedFilter };
+      }
     });
     setCurrentPage(1);
   };
@@ -137,6 +156,8 @@ const SearchBar = ({ images, onGameSelect }) => {
       themes: [],
     });
     setSearchQuery("");
+    setDeveloperQuery("");
+    setPublisherQuery("");
     setCurrentPage(1);
   };
 
@@ -146,7 +167,6 @@ const SearchBar = ({ images, onGameSelect }) => {
       [key]: !prev[key],
     }));
   };
-
   const renderFilterSection = (key, options) => (
     <div className="filter-section" key={key}>
       <h4>{key.charAt(0).toUpperCase() + key.slice(1)}</h4>
@@ -197,7 +217,6 @@ const SearchBar = ({ images, onGameSelect }) => {
           Réinitialiser les filtres
         </button>
       </div>
-
       <div className="results-container">
         <div className="search-bar">
           <input
@@ -205,6 +224,18 @@ const SearchBar = ({ images, onGameSelect }) => {
             placeholder="Rechercher des jeux..."
             value={searchQuery}
             onChange={handleSearch}
+          />
+          <input
+            type="text"
+            placeholder="Rechercher par développeur..."
+            value={developerQuery}
+            onChange={handleDeveloperSearch}
+          />
+          <input
+            type="text"
+            placeholder="Rechercher par éditeur..."
+            value={publisherQuery}
+            onChange={handlePublisherSearch}
           />
         </div>
         <div className="search-results">
