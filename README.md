@@ -103,13 +103,17 @@ npm install
 cd ../mygamelist
 npm install
 ```
+4. Lancer la construction de la base de données (Dans le dossier racine du projet):
+```bash
+npm run bdd
+```
 
-4. Lancer le projet (Dans le dossier racine du projet):
+5. Lancer le projet (Dans le dossier racine du projet):
 ```bash
 npm run start
 ```
 
-5. Ouvrir http://localhost:3000 pour voir l'application.
+5. Ouvrir http://localhost:3000 pour voir l'application(ce fait automatiquement normalement).
 
 ## Utilisation
 
