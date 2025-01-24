@@ -454,6 +454,7 @@ body.no-scroll {
 }
 
 
+
 /* Masquer le bloc filtre par défaut en mode paysage */
 @media screen and (max-width: 768px) {
   
