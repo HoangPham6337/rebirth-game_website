@@ -75,11 +75,6 @@ const apiFunctions = {
           }
         });
   
-        if (query.dlcs === "false") {
-          const allDLCs = await Game.distinct("dlcs");
-          dbQuery.title = { $nin: allDLCs };
-        }
-  
         const totalResults = await Game.countDocuments(dbQuery);
   
         if (skip >= totalResults) {
