@@ -149,8 +149,8 @@
   align-items: flex-start;
   background: #22262a;
   border-radius: 15px;
-  padding: 20px;
-  width: 90%;
+  padding-top: 20px;
+  width:100%;
   margin: 0 auto;
   gap: 20px; /* Ajoute de l'espace entre les blocs */
 }
@@ -254,8 +254,8 @@
   }
 
   .game-meta {
-    width: 90%;
-    padding: 15px;
+    width: 100%;
+    padding-top: 15px;
   }
 
 
@@ -283,8 +283,8 @@
   }
 
   .game-meta {
-    width: 90%;
-    padding: 10px;
+    width: 100%;
+    padding-top: 15px;
   }
 
   .data-block {
@@ -307,11 +307,11 @@
   .game-title {
     font-size: 1.8rem;
   }
-
   .game-meta {
-    width: 90%;
-    padding: 5px;
+    width: 100%;
+    padding-top: 15px;
   }
+
 
   .data-block {
     width: 50%;
