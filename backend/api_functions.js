@@ -71,97 +71,245 @@ const checkIfEmailIsValid = (email) => {
 
 // Objet regroupant les fonctions API
 const apiFunctions = {
-    transformToFrench: (game) => {
-      const transformedGame = { ...game._doc };
-  
-      // Formater la date de sortie
-      if (transformedGame.release_date) {
-        transformedGame.release_date = new Date(transformedGame.release_date).toISOString().split("T")[0];
+  transformToFrench: (game) => {
+    const transformedGame = { ...game._doc };
+
+    // Formater la date de sortie
+    if (transformedGame.release_date) {
+      transformedGame.release_date = new Date(transformedGame.release_date).toISOString().split("T")[0];
+    }
+
+    transformedGame.description = game.description?.fr || game.description?.en;
+    transformedGame.genres = game.genres?.fr || game.genres?.en;
+    transformedGame.game_modes = game.game_modes?.fr || game.game_modes?.en;
+    transformedGame.player_perspectives = game.player_perspectives?.fr || game.player_perspectives?.en;
+    transformedGame.themes = game.themes?.fr || game.themes?.en;
+    return transformedGame;
+  },
+  getFilters: async () => {
+    try {
+      const filters = await Filters.findOne({});
+      if (!filters) {
+        throw new Error("Filtres non trouvés");
       }
+      return filters;
+    } catch (error) {
+      throw new Error(`Erreur lors de la récupération des filtres : ${error.message}`);
+    }
+  },
   
-      transformedGame.description = game.description?.fr || game.description?.en;
-      transformedGame.genres = game.genres?.fr || game.genres?.en;
-      transformedGame.game_modes = game.game_modes?.fr || game.game_modes?.en;
-      transformedGame.player_perspectives = game.player_perspectives?.fr || game.player_perspectives?.en;
-      transformedGame.themes = game.themes?.fr || game.themes?.en;
-      return transformedGame;
-    },
-    getFilters: async () => {
+
+  searchGames: (query, page_number = 1) => {
+    return new Promise(async (resolve, reject) => {
       try {
-        const filters = await Filters.findOne({});
-        if (!filters) {
-          throw new Error("Filtres non trouvés");
-        }
-        return filters;
-      } catch (error) {
-        throw new Error(`Erreur lors de la récupération des filtres : ${error.message}`);
-      }
-    },
-    
+        const maxGamesPerPage = 9;
+        const skip = (page_number - 1) * maxGamesPerPage;
   
-    searchGames: (query, page_number = 1) => {
-      return new Promise(async (resolve, reject) => {
-        try {
+        const dbQuery = {};
+        const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
+        const simpleFilters = ["developers", "publishers", "game_engines", "platforms"];
   
-          const maxGamesPerPage = 9;
-  
-          const skip = (page_number - 1) * maxGamesPerPage;
-  
-          const dbQuery = {};
-          const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
-  
-          Object.keys(query).forEach((key) => {
-            if (query[key] && key !== "page_number" && key !== "dlcs") { 
-          
-              if (key !== "title") {
-                if (queryWithLanguage.includes(key)) {
-                  dbQuery[`${key}.fr`] = { $all: query[key].split(",").map((value) => value.trim()) };
-                } else {
-                  dbQuery[key] = { $all: query[key].split(",").map((value) => value.trim()) };
-                }
-              } else {
-                dbQuery[key] = { $regex: new RegExp(query[key], "i") };
-              }
-          
+        Object.keys(query).forEach((key) => {
+          const value = query[key]?.trim(); // Supprime les espaces inutiles et vérifie si vide
+          if (value && key !== "page_number") {
+            // Gérer les filtres avec une structure multilingue
+            if (queryWithLanguage.includes(key)) {
+              dbQuery[`${key}.fr`] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
             }
-          });
-          
-          
-  
-          if (!query.dlcs) {
-            const allDLCs = await Game.distinct("dlcs");
-            dbQuery.title = { $nin: allDLCs };
+            // Gérer les filtres simples (inclut maintenant "platforms")
+            else if (simpleFilters.includes(key)) {
+              dbQuery[key] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
+            }
+            // Gérer les titres avec regex
+            else if (key === "title") {
+              dbQuery[key] = { $regex: new RegExp(value, "i") };
+            }
           }
+        });
   
-          const totalResults = await Game.countDocuments(dbQuery)
+        const totalResults = await Game.countDocuments(dbQuery);
   
-          if (skip >= totalResults) {
-            return resolve([])
-          }
-  
-  
-          const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
-  
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
+        if (skip >= totalResults) {
+          return resolve([]);
         }
-      });
-    },
   
-    getGameById: (game_id) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const game = await Game.findOne({ game_id: Number(game_id) });
-          if (!game) {
-            return reject(new Error("Jeu non trouvé"));
-          }
-          resolve(apiFunctions.transformToFrench(game));
-        } catch (error) {
-          reject(error);
+        const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
+  
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+   
+  
+
+
+  getGameById: (game_id) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const game = await Game.findOne({ game_id: Number(game_id) });
+        if (!game) {
+          return reject(new Error("Jeu non trouvé"));
         }
-      });
-    },
+        resolve(apiFunctions.transformToFrench(game));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByField: (field, value, lang) => {
+    return new Promise(async (resolve, reject) => {
+      const fieldWithLanguage = ["genres", "game_modes", "themes_modes"];
+
+      const filter = fieldWithLanguage.includes(field) && lang ? { [`${field}.${lang}`] : value} : { [field]: value };
+      
+      try {
+        const games = await Game.find(filter).sort({ added: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le champ : ${field}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedGamesByGenre: (genre) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "genres.fr": { $regex: genre, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByPublisher: (publisher) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ publishers: { $regex: publisher, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour l'éditeur : ${publisher}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByPlatform: (platform) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ platforms: { $regex: platform, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour la plateforme : ${platform}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByGameMode: (game_mode) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "game_modes.fr": { $regex: game_mode, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le mode de jeu : ${game_mode}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByGameEngine: (game_engine) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ game_engines: { $regex: game_engine, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le moteur de jeu : ${game_engine}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByDeveloper: (developer) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ developers: { $regex: developer, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le studio développeur : ${developer}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByTheme: (theme) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "themes.fr": { $regex: theme, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le thème : ${theme}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getMostRecentGames: (page_number = 1) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const maxGamesPerPage = 10;
+        const skip = (page_number - 1) * maxGamesPerPage;
+
+        const games = await Game.find()
+          .sort({ release_date: -1 })
+          .skip(skip)
+          .limit(maxGamesPerPage);
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
   
     getTopRatedByField: (field, value, lang) => {
       return new Promise(async (resolve, reject) => {
@@ -181,132 +329,6 @@ const apiFunctions = {
       });
     },
   
-    getTopRatedGamesByGenre: (genre) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ "genres.fr": genre }).sort({ added: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-  
-    getTopRatedByPublisher: (publisher) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ publisher }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour l'éditeur : ${publisher}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-    getTopRatedByPlatform: (platform) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ platforms: platform }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour la plateforme : ${platform}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-    getTopRatedByGameMode: (game_mode) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ "game_modes.fr": game_mode }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le mode de jeu : ${game_mode}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-    getTopRatedByPublisher: (publisher) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ publisher }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour l'éditeur : ${publisher}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-    getTopRatedByGameEngine: (game_engine) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ game_engines: game_engine }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le moteur de jeu : ${game_engine}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-    getTopRatedByDeveloper: (developer) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ developer }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le studio développeur : ${developer}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-    getTopRatedByTheme: (theme) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const games = await Game.find({ "themes.fr": theme }).sort({ total_rating: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le thème : ${theme}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-  
-    getMostRecentGames: (page_number = 1) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          const maxGamesPerPage = 10;
-          const skip = (page_number - 1) * maxGamesPerPage;
-  
-          const games = await Game.find().sort({ release_date: -1 }).skip(skip).limit(maxGamesPerPage);
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
 
     processLogin: async (user_email, user_pass, req) => {
       if (!user_email) {
