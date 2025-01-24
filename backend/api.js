@@ -510,6 +510,64 @@ app.post('/auth/logout', verifyToken, async (req,res) => {
   }
 });
 
+app.post('/auth/change_password', verifyToken, async (req,res)=>{
+  const user_email = req.body.user_email;
+  const new_password = req.body.new_password;
+
+  try {
+      const response= await apiFunctions.changePassword(user_email, new_password);
+
+      res.clearCookie('refreshToken', {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'Lax',
+        signed: true,
+    });
+    
+      return res.status(200).json({data:response});
+  } catch (e) {
+      return res.status(500).json({ message:`Unexpected error has occured: ${e.message}`, status:500, timestamp: new Date().toString() });
+  }
+ 
+});
+
+app.post('/auth/del_account', verifyToken, async (req, res) => {
+  const user_id = Number(req.user.user_id);
+  const attempt_pass = req.user_pass;
+
+  if (!user_id) return res.status(400).json({message: 'No user id specified.', status: 400, timestamp: new Date().toString()});
+  if (!attempt_pass) return res.status(400).json({message: 'No password specified.', status: 400, timestamp: new Date().toString()});
+  if (attempt_pass.length > 128) return res.status(400).json({message: 'The information provided is incorrect.', status: 400, timestamp: new Date().toString()});
+
+  try {
+      // Call the delUser function to delete the user
+      const response = await utils.delUser(user_id, attempt_pass);
+
+      // Send a successful response
+      res.status(200).json({data:response});
+  } catch (e) {
+      // Determine the appropriate status code
+      let statusValue;
+
+      if (e.message.includes("specified") || e.message === "The information provided is incorrect.") {
+          statusValue = 400;
+      } else if (e.message.includes("found")) {
+          statusValue = 404;
+      } else {
+          statusValue = 500;
+      }
+
+      // Send the error response
+      res.status(statusValue).json({
+          message: e.message,
+          status: e.status,
+          timestamp: e.timestamp,
+      });
+  }
+})
+
+
+
 app.get('/user/account', verifyToken, async (req, res) => {
   const user_id = Number(req.query.user_id) || req.user.user_id;
 
@@ -555,5 +613,3 @@ const startServer = async () => {
 
 // Démarrer le serveur
 startServer();
-
-

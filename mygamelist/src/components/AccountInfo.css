@@ -8,9 +8,27 @@
   font-size: 1.5rem; /* Taille par défaut */
 }
 
+h4 {
+  font-size: 18px;
+}
+.alert{
+  color: #dc3545;
+}
 .account-actions {
   padding: 2%;
   margin-left: 23%;
+  font-size: 14px;
+}
+
+.password-change input {
+ 
+  padding: 10px; 
+  margin-right:10px;
+  color:white;
+  background-color: #191c1f;
+  border-radius: 5px;
+  border: none;
+  font-size: 14px;
 }
 
 .btn {
@@ -18,25 +36,26 @@
   padding: 10px;
   border-radius: 5px;
   cursor: pointer;
-  font-size: 1rem; /* Taille par défaut */
+  
 }
 
 /* Couleurs des boutons */
 .blue-outline {
   background-color: #007bff;
-  border: 1px solid #007bff;
+  border: none;
   color: white;
+  
 }
 
 .red-outline {
   background-color: #e96a77;
-  border: 1px solid #dc3545;
+  border: none;
   color: white;
 }
 
 .red {
   background-color: #dc3545;
-  border: 1px solid #dc3545;
+  border:none;
   color: white;
 }
 
@@ -82,7 +101,7 @@
   }
 
   .btn {
-    font-size: 1rem;
+    font-size: 14px;
     padding: 10px;
     width: 40%; /* Les boutons prennent plus d'espace */
     text-align: center;
@@ -106,7 +125,7 @@
   }
 
   .btn {
-    font-size: 1rem; /* Taille par défaut */
+    font-size: 14px; /* Taille par défaut */
     padding: 10px;
     width: auto; /* Taille normale des boutons */
   }

@@ -313,7 +313,7 @@ const apiFunctions = {
             {
                 user_id: user.user_id,
                 username: user.username,
-                user_email: user.email,
+                email: user.email,
                 createdAt: new Intl.DateTimeFormat('en-US').format(createdAtDate),
             },
             process.env.ACCES_JWT_SECRET,
@@ -397,6 +397,76 @@ const apiFunctions = {
     // have to return InsertMany value
     return { message: 'Successful disconnection', removeAccessToken: true };
 },
+  changePassword: async (user_email, new_password) => {
+
+    if (!user_email || !new_password) throw new Error("Arguments missing.");
+
+    try {
+        // Search the user in the database
+        const user = await User.findOne({ email: user_email }).select({ pass: 1});
+        if (!user) {
+            throw  new Error("No user was found with the specified email address.");
+        }
+
+        // Check the compliance of the password
+        if (!checkIfPassIsValid(new_password)) {
+            throw new Error("The password must contain at least 8 characters, 1 uppercase letter, and one special character.");
+        }
+
+        // Check if the new password is different from the old one
+        const isSamePassword = await bcrypt.compare(new_password, user.pass);
+        if (isSamePassword) {
+            throw  new Error("The new password must be different from the old one.");
+        }
+
+        // Hash the new password
+        const hashedPassword = await hashPassword(new_password);
+
+        // Update the user's password in the database
+        await User.updateOne(
+          { email: user_email },
+          { $set: { pass: hashedPassword } } 
+        );
+        
+        return {message: "The password has been changed successfully.", removeAccessToken: true, redirectUrl:'/login'};
+    } catch (e) {
+      throw new Error(` An error has occured: ${e.message}`);
+    }
+  }
+,
+  delUser: async (user_id, attempt_pass) => {
+  // Validate the input parameters
+    try {
+        if (!user_id) {
+            throw new Error("No user id specified.");
+        }
+        if (!attempt_pass) {
+            throw new Error("No password specified.");
+        }
+        if (attempt_pass.length > 128) {
+            throw new Error("The information provided is incorrect.");
+        }
+
+
+        // Retrieve the user from the database
+        const user = await User.findOne({ user_id }).select({ pass: 1 });
+        if (!user) {
+            throw new Error("No user has been found.");
+        }
+
+        // Compare the provided password with the stored password
+        const isSamePassword = await bcrypt.compare(attempt_pass, user.pass);
+        if (!isSamePassword) {
+            throw new Error("The information provided is incorrect.");
+        }
+
+        // Delete the user from the database
+        return await User.deleteOne({ user_id });
+    } catch(e) {
+          throw e;
+    }
+  },
+
 
 
   getUser: async (user_id) => {

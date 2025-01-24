@@ -82,7 +82,7 @@
   height: 50%; /* La hauteur du bloc s'ajuste automatiquement */
 }
 
-.filter-block h3 {
+.filter-block h3{
   text-align: center;
   margin-bottom: 15px;
   font-size: 20px;
@@ -452,6 +452,7 @@ body.no-scroll {
 .filter-block.hidden {
   display: none;
 }
+
 
 
 /* Masquer le bloc filtre par défaut en mode paysage */
