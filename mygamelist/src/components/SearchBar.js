@@ -3,6 +3,8 @@ import "./SearchBar.css";
 
 const SearchBar = ({ images, onGameSelect }) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [developerQuery, setDeveloperQuery] = useState("");
+  const [publisherQuery, setPublisherQuery] = useState("");
   const [filteredImages, setFilteredImages] = useState([]);
   const [filterOptions, setFilterOptions] = useState({
     genres: [],
@@ -65,10 +67,12 @@ const SearchBar = ({ images, onGameSelect }) => {
   };
 
   // Fetch des jeux
-  const fetchGames = async (title = "", page_number = 1, filters = {}) => {
+  const fetchGames = async (title = "", developers = "", publishers = "", page_number = 1, filters = {}) => {
     try {
       const params = new URLSearchParams({
         title,
+        developers,
+        publishers,
         page_number,
         ...filters,
       }).toString();
@@ -82,10 +86,6 @@ const SearchBar = ({ images, onGameSelect }) => {
       return [];
     }
   };
-  
-  
-  
-  
 
   useEffect(() => {
     fetchFilters();
@@ -102,18 +102,27 @@ const SearchBar = ({ images, onGameSelect }) => {
         game_engines: activeFilters.game_engines.join(","),
         themes: activeFilters.themes.join(","),
       };
-      const games = await fetchGames(searchQuery, currentPage, filters);
+      const games = await fetchGames(searchQuery, developerQuery, publisherQuery, currentPage, filters);
       setFilteredImages(games || []);
     };
-  
+
     loadGames();
-  }, [searchQuery, currentPage, activeFilters]);
+  }, [searchQuery, developerQuery, publisherQuery, currentPage, activeFilters]);
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
-  
+
+  const handleDeveloperSearch = (e) => {
+    setDeveloperQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const handlePublisherSearch = (e) => {
+    setPublisherQuery(e.target.value);
+    setCurrentPage(1);
+  };
 
   const handleFilterChange = (key, value) => {
     setActiveFilters((prev) => {
@@ -147,6 +156,8 @@ const SearchBar = ({ images, onGameSelect }) => {
       themes: [],
     });
     setSearchQuery("");
+    setDeveloperQuery("");
+    setPublisherQuery("");
     setCurrentPage(1);
   };
 
@@ -214,6 +225,18 @@ const SearchBar = ({ images, onGameSelect }) => {
             value={searchQuery}
             onChange={handleSearch}
           />
+          <input
+            type="text"
+            placeholder="Rechercher par développeur..."
+            value={developerQuery}
+            onChange={handleDeveloperSearch}
+          />
+          <input
+            type="text"
+            placeholder="Rechercher par éditeur..."
+            value={publisherQuery}
+            onChange={handlePublisherSearch}
+          />
         </div>
         <div className="search-results">
           {filteredImages.map((image) => (
@@ -249,4 +272,3 @@ const SearchBar = ({ images, onGameSelect }) => {
 };
 
 export default SearchBar;
-
