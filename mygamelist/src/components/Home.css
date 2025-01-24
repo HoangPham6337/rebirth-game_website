@@ -29,13 +29,15 @@ body {
 
 
 /* Alignement des icônes dans le header */
-.nav-icons {
-  display: flex;
+.nav-text {
+  display: flex; /* Affiche toujours le texte par défaut */
   align-items: center;
   gap: 50px; /* Espacement entre les icônes */
   margin-right: 2%;
- 
-}
+
+  font-family: 'Roboto', sans-serif;
+  }
+
 
 .nav-icons .icon:hover {
   transform: scale(1.1); /* Animation légère au survol */
@@ -58,10 +60,7 @@ body {
   color: #007bff; /* Changement de couleur au survol */
 }
 
-.nav-text {
-  display: inline-block; /* Affiche toujours le texte par défaut */
-  font-family: 'Roboto', sans-serif;
-}
+
 
 .responsive-only {
   display: none; /* Masque les icônes par défaut */
@@ -573,7 +572,8 @@ body {
   display: flex;
   justify-content: flex-end; /* Aligne les icônes à droite */
   align-items: center;
-  gap: 15px; /* Espacement entre les icônes */
+  gap: 50px; /* Espacement entre les icônes */
+  margin-right: 2%;
 }
 
 /* Mode responsive : écran moyen (tablettes) */
@@ -592,7 +592,8 @@ body {
   .nav-icons {
     flex-wrap: wrap; /* Permet un retour à la ligne si nécessaire */
     justify-content: flex-end;
-    gap: 10px; /* Ajuste l'espacement entre les icônes */
+    gap: 20px; /* Ajuste l'espacement entre les icônes */
+    
   }
 }
 .logo-container {
@@ -606,17 +607,19 @@ body {
   font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 1.5px;
   display: block; /* Assurez-vous qu'il est affiché */
+
 }
 
 @media (max-width: 768px) {
   .logo-text {
-    font-size: 18px; /* Ajustez la taille pour les écrans plus petits */
+    margin-left: -5%;
     display: block; /* Force l'affichage */
     margin-right: auto; /* Aligne le texte à gauche */
   }
 
   .nav-icons {
     justify-content: flex-end; /* Les icônes restent alignées à droite */
+    gap: 20px;
   }
 }
 
@@ -629,6 +632,6 @@ body {
   flex-shrink: 0; /* Les icônes ne rétrécissent pas */
   display: flex;
   justify-content: flex-end; /* Alignement à droite */
-  gap: 50px;
+
   font-family: 'Roboto', 'sans-serif';
 } 

@@ -86,68 +86,49 @@ const apiFunctions = {
     transformedGame.themes = game.themes?.fr || game.themes?.en;
     return transformedGame;
   },
-  getFilters: async () => {
-    try {
-      const filters = await Filters.findOne({});
-      if (!filters) {
-        throw new Error("Filtres non trouvés");
-      }
-      return filters;
-    } catch (error) {
-      throw new Error(`Erreur lors de la récupération des filtres : ${error.message}`);
-    }
-  },
-  
 
   searchGames: (query, page_number = 1) => {
     return new Promise(async (resolve, reject) => {
       try {
-        const maxGamesPerPage = 9;
+        const maxGamesPerPage = 100;
         const skip = (page_number - 1) * maxGamesPerPage;
-  
+
         const dbQuery = {};
-        const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
-        const simpleFilters = ["developers", "publishers", "game_engines", "platforms"];
-  
-        Object.keys(query).forEach((key) => {
-          const value = query[key]?.trim(); // Supprime les espaces inutiles et vérifie si vide
-          if (value && key !== "page_number") {
-            // Gérer les filtres avec une structure multilingue
-            if (queryWithLanguage.includes(key)) {
-              dbQuery[`${key}.fr`] = {
-                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
-              };
-            }
-            // Gérer les filtres simples (inclut maintenant "platforms")
-            else if (simpleFilters.includes(key)) {
-              dbQuery[key] = {
-                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
-              };
-            }
-            // Gérer les titres avec regex
-            else if (key === "title") {
-              dbQuery[key] = { $regex: new RegExp(value, "i") };
-            }
-          }
-        });
-  
-        const totalResults = await Game.countDocuments(dbQuery);
-  
-        if (skip >= totalResults) {
-          return resolve([]);
+
+        if (query.title) {
+          dbQuery.title = { $regex: new RegExp(query.title, "i") };
         }
-  
+        if (query.genres) {
+          dbQuery["genres.fr"] = { $all: query.genres.split(",").map((g) => g.trim()) };
+        }
+        if (query.platforms) {
+          dbQuery.platforms = { $all: query.platforms.split(",").map((p) => p.trim()) };
+        }
+        if (query.game_modes) {
+          dbQuery["game_modes.fr"] = { $all: query.game_modes.split(",").map((gm) => gm.trim()) };
+        }
+        if (query.player_perspectives) {
+          dbQuery["player_perspectives.fr"] = { $all: query.player_perspectives.split(",").map((pp) => pp.trim()) };
+        }
+        if (query.game_engines) {
+          dbQuery.game_engines = { $all: query.game_engines.split(",").map((ge) => ge.trim()) };
+        }
+        if (query.themes) {
+          dbQuery["themes.fr"] = { $all: query.themes.split(",").map((t) => t.trim()) };
+        }
+
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
-  
+
+        if (!games.length) {
+          return reject(new Error("Aucun jeu trouvé pour les critères spécifiés."));
+        }
+
         resolve(games.map(apiFunctions.transformToFrench));
       } catch (error) {
         reject(error);
       }
     });
   },
-   
-  
-
 
   getGameById: (game_id) => {
     return new Promise(async (resolve, reject) => {
@@ -157,6 +138,34 @@ const apiFunctions = {
           return reject(new Error("Jeu non trouvé"));
         }
         resolve(apiFunctions.transformToFrench(game));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedGamesByGenre: (genre) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "genres.fr": genre }).sort({ added: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getMostRecentGames: (page_number = 1) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const maxGamesPerPage = 10;
+        const skip = (page_number - 1) * maxGamesPerPage;
+
+        const games = await Game.find().sort({ release_date: -1 }).skip(skip).limit(maxGamesPerPage);
+        resolve(games.map(apiFunctions.transformToFrench));
       } catch (error) {
         reject(error);
       }
@@ -173,22 +182,6 @@ const apiFunctions = {
         const games = await Game.find(filter).sort({ added: -1 }).limit(10);
         if (!games.length) {
           return reject(new Error(`Aucun jeu trouvé pour le champ : ${field}`));
-        }
-        resolve(games.map(apiFunctions.transformToFrench));
-      } catch (error) {
-        reject(error);
-      }
-    });
-  },
-
-  getTopRatedGamesByGenre: (genre) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const games = await Game.find({ "genres.fr": { $regex: genre, $options: "i" } })
-          .sort({ total_rating: -1 })
-          .limit(10);
-        if (!games.length) {
-          return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
         }
         resolve(games.map(apiFunctions.transformToFrench));
       } catch (error) {
@@ -294,101 +287,65 @@ const apiFunctions = {
     });
   },
 
-  getMostRecentGames: (page_number = 1) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const maxGamesPerPage = 10;
-        const skip = (page_number - 1) * maxGamesPerPage;
-
-        const games = await Game.find()
-          .sort({ release_date: -1 })
-          .skip(skip)
-          .limit(maxGamesPerPage);
-        resolve(games.map(apiFunctions.transformToFrench));
-      } catch (error) {
-        reject(error);
-      }
-    });
-  },
-  
-    getTopRatedByField: (field, value, lang) => {
-      return new Promise(async (resolve, reject) => {
-        const fieldWithLanguage = ["genres", "game_modes", "themes_modes"];
-  
-        const filter = fieldWithLanguage.includes(field) && lang ? { [`${field}.${lang}`] : value} : { [field]: value };
-        
-        try {
-          const games = await Game.find(filter).sort({ added: -1 }).limit(10);
-          if (!games.length) {
-            return reject(new Error(`Aucun jeu trouvé pour le champ : ${field}`));
-          }
-          resolve(games.map(apiFunctions.transformToFrench));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    },
-  
-
-    processLogin: async (user_email, user_pass, req) => {
-      if (!user_email) {
-        throw new Error("No Email has been specified.");
-      }
-
-      if (!user_pass) {
-          throw new Error("No password has been specified.");
-      }
-  
-      try {
-          const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, profile_picture: 1, email: 1});
-          if (!user) {
-              throw new Error("The data entered did not allow you to be authenticated.");
-          }
-  
-          const isMatch = await bcrypt.compare(user_pass, user.pass);
-          if (!isMatch) {
-              throw new Error("The data entered did not allow you to be authenticated.");
-          }
-  
-          const accessToken = jwt.sign(
-              {
-                  user_id: user.user_id,
-                  user_email: user.email,
-                  photoprofil: user.profile_picture,
-              },
-              process.env.ACCES_JWT_SECRET,
-              { expiresIn: '15m', algorithm: 'HS256' }
-          );
-  
-          const refreshToken = jwt.sign({
-            user_id: user.user_id 
-            },
-            process.env.REFRESH_JWT_SECRET, 
-            {
-              expiresIn: '5d',
-              algorithm: 'HS256',
-            }
-          );
-  
-  
-  
-          return { accessToken, refreshToken };
-      } catch(e) {
-          throw e;
-      }
-    
-    },
-
-    getUser: async (user_id) => {
-      if (!user_id) throw new ReferenceError("No User Id specified.");
-
-      return await User.findOne({ user_id }).select({
-        user_id: 1,
-        username: 1, 
-        email: 1, 
-        profile_picture: 1});
-
+  processLogin: async (user_email, user_pass, req) => {
+    if (!user_email) {
+      throw new Error("No Email has been specified.");
     }
+
+    if (!user_pass) {
+        throw new Error("No password has been specified.");
+    }
+
+    try {
+        const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, profile_picture: 1, email: 1});
+        if (!user) {
+            throw new Error("The data entered did not allow you to be authenticated.");
+        }
+
+        const isMatch = await bcrypt.compare(user_pass, user.pass);
+        if (!isMatch) {
+            throw new Error("The data entered did not allow you to be authenticated.");
+        }
+
+        const accessToken = jwt.sign(
+            {
+                user_id: user.user_id,
+                user_email: user.email,
+                photoprofil: user.profile_picture,
+            },
+            process.env.ACCES_JWT_SECRET,
+            { expiresIn: '15m', algorithm: 'HS256' }
+        );
+
+        const refreshToken = jwt.sign({
+          user_id: user.user_id 
+          },
+          process.env.REFRESH_JWT_SECRET, 
+          {
+            expiresIn: '5d',
+            algorithm: 'HS256',
+          }
+        );
+
+
+
+        return { accessToken, refreshToken };
+    } catch(e) {
+        throw e;
+    }
+  
+  },
+
+  getUser: async (user_id) => {
+    if (!user_id) throw new ReferenceError("No User Id specified.");
+
+    return await User.findOne({ user_id }).select({
+      user_id: 1,
+      username: 1, 
+      email: 1, 
+      profile_picture: 1});
+
+  }
     
   };
 

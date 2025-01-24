@@ -8,6 +8,7 @@ const cookieParser = require('cookie-parser');
 const apiFunctions = require('./api_functions.js')
 const Filters = require("./models/filters");
 const { applyTimestamps } = require("./models/Game.js");
+const Filters = require("./models/filters");
 
 // Configuration
 const app = express();
@@ -259,6 +260,108 @@ app.get("/top_rated_by_theme", async (req, res) => {
   }
 });
 
+// Routes API
+
+app.get("/top_rated_by_field", async (req, res) => {
+  const { field, value, lang = "fr" } = req.query;
+  if (!publisher) {
+    return res.status(400).json({ error: "Un paramètre est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByField(field, value, lang);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux : ${error.message}` });
+  }
+});
+
+app.get("/filters", async (req, res) => {
+  try {
+    const filters = await apiFunctions.getFilters();
+    res.status(200).json(filters);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+
+app.get("/top_rated_by_platform", async (req, res) => {
+  const { platform } = req.query;
+  if (!platform) {
+    return res.status(400).json({ error: "Le paramètre platform est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByPlatform(platform);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour la plateforme : ${error.message}` });
+  }
+});
+
+app.get("/top_rated_by_game_mode", async (req, res) => {
+  const { game_mode } = req.query;
+  if (!game_mode) {
+    return res.status(400).json({ error: "Le paramètre game_mode est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByGameMode(game_mode);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le mode de jeu : ${error.message}` });
+  }
+});
+app.get("/top_rated_by_publisher", async (req, res) => {
+  const { publisher } = req.query;
+  if (!publisher) {
+    return res.status(400).json({ error: "Le paramètre publisher est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByPublisher(publisher);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour l'éditeur : ${error.message}` });
+  }
+});
+
+app.get("/top_rated_by_game_engine", async (req, res) => {
+  const { game_engine } = req.query;
+  if (!game_engine) {
+    return res.status(400).json({ error: "Le paramètre game_engine est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByGameEngine(game_engine);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le moteur de jeu : ${error.message}` });
+  }
+});
+
+app.get("/top_rated_by_developer", async (req, res) => {
+  const { developer } = req.query;
+  if (!developer) {
+    return res.status(400).json({ error: "Le paramètre developer est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByDeveloper(developer);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le studio développeur : ${error.message}` });
+  }
+});
+
+app.get("/top_rated_by_theme", async (req, res) => {
+  const { theme } = req.query;
+  if (!theme) {
+    return res.status(400).json({ error: "Le paramètre theme est requis." });
+  }
+  try {
+    const games = await apiFunctions.getTopRatedByTheme(theme);
+    res.status(200).json(games);
+  } catch (error) {
+    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le thème : ${error.message}` });
+  }
+});
+
 app.get("/search_game", async (req, res) => {
   try {
     const games = await apiFunctions.searchGames(req.query, req.query.page_number);
@@ -277,7 +380,7 @@ app.get("/game/:game_id", async (req, res) => {
   }
 });
 
-app.get("/top_rated_games_by_genre", async (req, res) => {
+app.get("/top_rated_by_genre", async (req, res) => {
   try {
     const games = await apiFunctions.getTopRatedGamesByGenre(req.query.genre);
     res.status(200).json(games);

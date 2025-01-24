@@ -10,7 +10,7 @@ import fetchWrapper from '../fetchWrapper.js'
 const fetchTopRatedGamesByGenre = async (genre) => {
   const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
   try {
-    const response = await fetch(`${BASE_URL}/top_rated_games_by_genre?genre=${genre}`);
+    const response = await fetch(`${BASE_URL}/top_rated_by_genre?genre=${genre}`);
     const data = await response.json();
     return data;
   } catch (error) {
@@ -45,7 +45,7 @@ function Home() {
   };
 
   const handleGenreClick = (genre) => {
-    navigate(`/classement/${genre}`);
+    navigate(`/classement/genre/${genre}`);
   };
 
   useEffect(() => {
@@ -170,7 +170,7 @@ function Home() {
                 <ul className="ranking-list">
                   {genresToShow.map((genre, index) => (
                     <li key={genre} onClick={() => handleGenreClick(genre)}>
-                      Les meilleurs jeux de {genre}
+                      Les meilleurs jeux du genre {genre}
                     </li>
                   ))}
                 </ul>

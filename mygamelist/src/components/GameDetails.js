@@ -135,6 +135,7 @@ function GameDetails({ game, onBack }) {
             <strong>Vidéo:</strong> Non disponible
           </div>
         )}
+        
       </div>
       <div className="comments-section">
    
