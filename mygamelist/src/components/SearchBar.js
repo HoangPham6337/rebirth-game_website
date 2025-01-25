@@ -292,9 +292,9 @@ useEffect(() => {
   }, []);
 
   const handleAddToFavorites = (game, event) => {
-    event.preventDefault(); // Empêche la redirection ou tout autre comportement par défaut
-    event.stopPropagation(); // Empêche la propagation de l'événement pour que le parent ne soit pas affecté
-    
+    event.preventDefault(); // Prevent default action (e.g., navigating)
+    event.stopPropagation(); // Stop the event from propagating to parent elements
+  
     const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
     if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
       const updatedFavorites = [...currentFavorites, game];
@@ -302,6 +302,7 @@ useEffect(() => {
       setFavorites(updatedFavorites);
     }
   };
+  
   
 
   const isFavorite = (gameId) => {
@@ -402,13 +403,16 @@ useEffect(() => {
       <img
         src={image.cover.original}
         alt={image.title}
-        onClick={(e) => e.stopPropagation()}  // Prevent game selection when clicking on the image
+        // No onClick here for the image, to allow game selection
       />
       {/* Add to favorites button */}
       {(isSearchActive || !isNoResults) && (
         <button
           className={`add-button ${isFavorite(image.game_id) ? 'added' : ''}`}
-          onClick={(e) => handleAddToFavorites(image, e)}  // Add to favorites
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent game selection when clicking on the favorite button
+            handleAddToFavorites(image, e); // Add to favorites
+          }}
           disabled={isFavorite(image.game_id)}
           type="button"
         >
@@ -433,6 +437,8 @@ useEffect(() => {
       )}
     </div>
   </div>
+  
+  
   ))}
 </div>
 
