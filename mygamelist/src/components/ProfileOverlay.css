@@ -24,6 +24,7 @@
  
 }
 
+
 .overlay-content {
   padding: 40px;
   margin-top: 100px; /* Décalage pour laisser la place à l'overlay header */
@@ -44,9 +45,7 @@
   resize: none;
 }
 
-.bio-textarea[readonly] {
-  cursor: not-allowed;
-}
+
 
 .avatar-section {
   display: flex;
@@ -71,7 +70,7 @@
 .edit-avatar-btn {
   border-radius: 10px;
   padding: 10px;
-  background-color: #1a1a1a;
+  background-color: #191c1f;
   color: #fff;
   cursor: pointer;
   margin-top: 10px;
@@ -123,7 +122,7 @@
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background-color: #1a1a1a;
+  background-color: #191c1f;
   color: #fff;
   border: none;
   padding: 10px 15px;
@@ -135,12 +134,16 @@
   background-color: #007bff;
 }
 
-select {
+select, .edit-bio-btn{
   color: #fff;
   border-radius: 5px;
   padding: 7px;
   background-color: #191c1f;
   border: none;
+}
+
+.edit-bio-btn{
+  margin-top: 2%;
 }
 
 /* ----------- Responsive Styles ----------- */

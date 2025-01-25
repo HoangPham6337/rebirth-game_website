@@ -95,6 +95,30 @@ const apiFunctions = {
     return transformedGame;
   },
 
+  getAutocomplete: async (query, limit = 10) => {
+    try {
+      if (!query || typeof query !== "string") {
+        throw new Error("Le paramètre 'query' doit être une chaîne de caractères non vide.");
+      }
+  
+      // La regex utilise "^" pour correspondre uniquement aux chaînes qui commencent par la requête
+      const regex = new RegExp(`^${escapeRegExp(query.trim())}`, "i");
+      const suggestions = await Game.find({
+        $or: [
+          { title: { $regex: regex } },
+          { developers: { $regex: regex } },
+          { publishers: { $regex: regex } },
+        ],
+      })
+        .limit(Number(limit))
+        .select("title developers publishers -_id");
+  
+      return suggestions.length > 0 ? suggestions : [];
+    } catch (error) {
+      throw new Error(`Erreur lors de l'autocomplétion : ${error.message}`);
+    }
+  },
+
   getFilters: async () => {
     try {
       const filters = await Filters.findOne({});

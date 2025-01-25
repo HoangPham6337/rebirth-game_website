@@ -10,6 +10,7 @@ import AboutPage from "./components/about.js";
 import TermsPage from "./components/terms.js";
 import PrivacyPage from "./components/privacy.js";
 import AccountInfo from "./components/AccountInfo.js";
+import Favorites from "./components/Favorites.js";
 
 function App() {
   useEffect(() => {
@@ -45,6 +46,7 @@ function App() {
 
           {/* Page des informations du compte */}
           <Route path="/account" element={<AccountInfo />} />
+          <Route path="/favorites" element={<Favorites />} />
 
           {/* Authentification */}
           <Route path="/login" element={<LoginPage />} />

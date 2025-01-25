@@ -35,6 +35,81 @@ const SearchBar = ({ images, onGameSelect }) => {
   });
   const filterRef = useRef(null);
   const imagesPerPage = 9;
+  const [autocompleteSuggestions, setAutocompleteSuggestions] = useState([]);
+const [developerSuggestions, setDeveloperSuggestions] = useState([]);
+const [publisherSuggestions, setPublisherSuggestions] = useState([]);
+const autocompleteRef = useRef(null);  // Reference for autocomplete lists
+const searchRef = useRef(null);  // Reference for search input fields
+const [isSearchActive, setIsSearchActive] = useState(false);
+const [isNoResults, setIsNoResults] = useState(false);
+
+
+const fetchAutocomplete = async (query, type) => {
+  const searchQuery = typeof query === "string" ? query.trim() : "";
+
+  if (!searchQuery) {
+    switch (type) {
+      case "game":
+        setAutocompleteSuggestions([]);
+        break;
+      case "developer":
+        setDeveloperSuggestions([]);
+        break;
+      case "publisher":
+        setPublisherSuggestions([]);
+        break;
+      default:
+        break;
+    }
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `http://localhost:5001/autocomplete?query=${encodeURIComponent(searchQuery)}&type=${type}`
+    );
+    const data = await response.json();
+    if (Array.isArray(data)) {
+      switch (type) {
+        case "game":
+          setAutocompleteSuggestions(data.slice(0, 10));
+          break;
+        case "developer":
+          setDeveloperSuggestions(data.slice(0, 10));
+          break;
+        case "publisher":
+          setPublisherSuggestions(data.slice(0, 10));
+          break;
+        default:
+          break;
+      }
+    } else {
+      console.warn("Données inattendues pour l'autocomplétion :", data);
+      setAutocompleteSuggestions([]);
+      setDeveloperSuggestions([]);
+      setPublisherSuggestions([]);
+    }
+  } catch (error) {
+    console.error("Erreur lors de l'autocomplétion :", error);
+    setAutocompleteSuggestions([]);
+    setDeveloperSuggestions([]);
+    setPublisherSuggestions([]);
+  }
+};
+
+
+useEffect(() => {
+  fetchAutocomplete(searchQuery, "game");
+}, [searchQuery]);
+
+useEffect(() => {
+  fetchAutocomplete(developerQuery, "developer");
+}, [developerQuery]);
+
+useEffect(() => {
+  fetchAutocomplete(publisherQuery, "publisher");
+}, [publisherQuery]);
+
 
   // Détecte si l'écran est mobile
   const checkIsMobile = () => {
@@ -93,7 +168,6 @@ const SearchBar = ({ images, onGameSelect }) => {
 
   useEffect(() => {
     const loadGames = async () => {
-      // Prépare les filtres actifs au format attendu
       const filters = {
         genres: activeFilters.genres.join(","),
         platforms: activeFilters.platforms.join(","),
@@ -104,10 +178,15 @@ const SearchBar = ({ images, onGameSelect }) => {
       };
       const games = await fetchGames(searchQuery, developerQuery, publisherQuery, currentPage, filters);
       setFilteredImages(games || []);
+      
+      // Vérifier si la recherche est active ou s'il n'y a pas de résultats
+      setIsSearchActive(!!searchQuery);
+      setIsNoResults(games.length === 0);
     };
-
+  
     loadGames();
   }, [searchQuery, developerQuery, publisherQuery, currentPage, activeFilters]);
+  
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value);
@@ -189,7 +268,46 @@ const SearchBar = ({ images, onGameSelect }) => {
       )}
     </div>
   );
+   // Function to handle clicks outside the search inputs or autocomplete list
+   const handleClickOutside = (event) => {
+    if (autocompleteRef.current && !autocompleteRef.current.contains(event.target) && searchRef.current && !searchRef.current.contains(event.target)) {
+      setAutocompleteSuggestions([]);
+      setDeveloperSuggestions([]);
+      setPublisherSuggestions([]);
+    }
+  };
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);  // Listen for clicks
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);  // Clean up on component unmount
+    };
+  }, []);
 
+  const [favorites, setFavorites] = useState([]);
+  
+  useEffect(() => {
+    // Load favorites from localStorage
+    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    setFavorites(currentFavorites);
+  }, []);
+
+  const handleAddToFavorites = (game, event) => {
+    event.preventDefault(); // Prevent default action (e.g., navigating)
+    event.stopPropagation(); // Stop the event from propagating to parent elements
+  
+    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
+      const updatedFavorites = [...currentFavorites, game];
+      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+      setFavorites(updatedFavorites);
+    }
+  };
+  
+  
+
+  const isFavorite = (gameId) => {
+    return favorites.some((fav) => fav.game_id === gameId);
+  };
   return (
     <div className="search-page">
       {isMobile && (
@@ -217,38 +335,114 @@ const SearchBar = ({ images, onGameSelect }) => {
           Réinitialiser les filtres
         </button>
       </div>
+      
       <div className="results-container">
         <div className="search-bar">
+        <div className="search-input-container" ref={searchRef}>
           <input
             type="text"
             placeholder="Rechercher des jeux..."
             value={searchQuery}
             onChange={handleSearch}
           />
+          {autocompleteSuggestions.length > 0 && (
+            <ul className="autocomplete-list" ref={autocompleteRef}>
+              {autocompleteSuggestions.map((suggestion, index) => (
+                <li key={index} onClick={() => setSearchQuery(suggestion.title)}>
+                  {suggestion.title}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="search-input-container" ref={searchRef}>
           <input
             type="text"
-            placeholder="Rechercher par développeur..."
+            placeholder="Rechercher des développeurs..."
             value={developerQuery}
             onChange={handleDeveloperSearch}
           />
+          {developerSuggestions.length > 0 && (
+            <ul className="autocomplete-list" ref={autocompleteRef}>
+              {developerSuggestions.map((suggestion, index) => (
+                <li key={index} onClick={() => setDeveloperQuery(suggestion.developers)}>
+                  {suggestion.developers}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="search-input-container" ref={searchRef}>
           <input
             type="text"
-            placeholder="Rechercher par éditeur..."
+            placeholder="Rechercher des éditeurs..."
             value={publisherQuery}
             onChange={handlePublisherSearch}
           />
+          {publisherSuggestions.length > 0 && (
+            <ul className="autocomplete-list" ref={autocompleteRef}>
+              {publisherSuggestions.map((suggestion, index) => (
+                <li key={index} onClick={() => setPublisherQuery(suggestion.publishers)}>
+                  {suggestion.publishers}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+        </div>
+
+
         <div className="search-results">
-          {filteredImages.map((image) => (
-            <div
-              key={image.title}
-              className="search-result-item"
-              onClick={() => onGameSelect(image)}
+  {filteredImages.map((image) => (
+    <div
+    key={image.title}
+    className="search-result-item"
+    onClick={() => onGameSelect(image)} // Event for game selection
+  >
+    <div className="game-cover-2">
+      <img
+        src={image.cover.original}
+        alt={image.title}
+        // No onClick here for the image, to allow game selection
+      />
+      {/* Add to favorites button */}
+      {(isSearchActive || !isNoResults) && (
+        <button
+          className={`add-button ${isFavorite(image.game_id) ? 'added' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent game selection when clicking on the favorite button
+            handleAddToFavorites(image, e); // Add to favorites
+          }}
+          disabled={isFavorite(image.game_id)}
+          type="button"
+        >
+          {isFavorite(image.game_id) ? 'Ajouté' : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30px"
+              height="30px"
+              viewBox="0 0 24 24"
+              className="icon"
             >
-              <img src={image.cover.original} alt={image.title} />
-            </div>
-          ))}
-        </div>
+              <path
+                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                strokeWidth="1.5"
+                fill="none"
+              ></path>
+              <path d="M8 12H16" strokeWidth="1.5" fill="none" stroke="white"></path>
+              <path d="M12 16V8" strokeWidth="1.5" fill="none" stroke="white"></path>
+            </svg>
+          )}
+        </button>
+      )}
+    </div>
+  </div>
+  
+  
+  ))}
+</div>
+
+
         <div className="pagination">
           <button
             className="pagination-button"
