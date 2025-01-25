@@ -1,6 +1,5 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const crypto = require('crypto');
 const useragent = require('useragent');
 const nodemailer = require('nodemailer');
 const mongoose = require('mongoose');
@@ -8,6 +7,14 @@ const Game = require("./models/Game");
 const User = require('./models/User.js')
 require('dotenv').config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' });
 
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: "gameverse.service@gmail.com",
+    pass: process.env.EMAIL_PASS
+  }
+})
 
 const checkIfEmailIsValid = (email) => {
     if (!email) throw new ReferenceError("Missing argument.");
@@ -297,9 +304,14 @@ const apiFunctions = {
     }
 
     try {
-        const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, username: 1, email: 1, createdAt: 1});
+        const user = await User.findOne({ email: user_email }).select({ user_id: 1, pass: 1, username: 1, email: 1, createdAt: 1, registrationToken: 1});
+
         if (!user) {
             throw new Error("The data entered did not allow you to be authenticated.");
+        }
+
+        if (user.registrationToken) {
+          throw new Error("The account is not activated.");
         }
 
         const isMatch = await bcrypt.compare(user_pass, user.pass);
@@ -463,9 +475,99 @@ const apiFunctions = {
         // Delete the user from the database
         return await User.deleteOne({ user_id });
     } catch(e) {
-          throw e;
+          throw new Error(`An error has occured: ${e.message}`);
     }
   },
+
+  addUser: async (user_email, user_pass, user_username, token) => {
+    if (!user_email || !user_pass || !user_username || !token) throw new Error("missing arguments.");
+    if (typeof user_email !== "string" || typeof user_pass !== "string" || typeof user_username !== "string") throw new Error("Wrong type arguments.");
+
+    try {
+
+        // Check if email / pass / username are valid.
+        if (!checkIfEmailIsValid(user_email)) throw new Error('Invalid email.');
+        if (!checkIfPassIsValid(user_pass)) throw new Error('Invalid password.');
+        if (!checkIfUserNameIsValid(user_username)) throw new Error('Invalid username.');
+
+        // Check if email or  username is already taken.
+        const  existingUser = await User.findOne({
+          $or: [
+            { email: user_email },
+            { username: user_username }
+          ]  
+        }).select({ email: 1, username: 1});
+
+        if (existingUser) {
+          if (existingUser.email === user_email) {
+            throw new Error('Email already taken.');
+
+          } else {
+            throw new Error(`Username already taken.`);
+          }
+        }
+
+        const hashPass= await hashPassword(user_pass);
+
+        const response = await User.create({ email:user_email, pass:hashPass, username:user_username, registrationToken: token });
+        return response
+    } catch (e) {
+        throw new Error(`An error has occured: ${e.message}`);
+    }
+}
+, 
+
+sendFinalisationMail: async (to, token) => {
+
+  if (!to || !token) throw new Error('Token or recipient is missing.');
+  
+  const html = `
+    <p>Hey !!!</p>
+    <p>Merci de t’être inscrit sur <strong>GameVerse</strong>, le paradis des gamers 🎉 !</p>
+    <p>Pour finaliser ton inscription et rejoindre notre communauté, clique sur le bouton ci-dessous :</p>
+    <p><a href="http://localhost:3000/login?token=${token}" style="padding: 10px 20px; color: white; background-color: #007bff; text-decoration: none; border-radius: 5px;">Valider mon inscription</a></p>
+    <p><strong>⚠️ Attention :</strong> Tu as 3 jours pour valider ton inscription. Après ce délai, ton inscription sera annulée et tu devras recommencer.</p>
+    <p>Si tu n’as pas demandé cette inscription, ignore simplement cet e-mail.</p>
+    <p>Merci de faire partie de l’aventure GameVerse 🎮 !</p>
+    <p>À très bientôt,<br>L’équipe <strong>GameVerse</strong></p>
+    <br>
+    <p style="text-align: center; color:black">
+      <img src="https://i.imgur.com/p0XpO6K.png" alt="Bannière GameVerse" style="max-width: 100%; height: auto; border-radius: 8px;">
+    </p>
+  `
+  const mailOptions = {
+    from: "gameverse.service@gmail.com",
+    to,
+    subject: "GameVerse finaliser ton inscription.",
+    html
+  }
+
+  try {
+    await transporter.sendMail(mailOptions);
+    return "Email sended.";
+  } catch (e) {
+    throw new Error(`An error has occured: ${e.message}`);
+  }
+},
+
+finalizeRegistration: async (registrationToken) => {
+  if (!registrationToken) throw new Error('Token is missing.');
+
+  try {
+    const updateUser = await User.findOneAndUpdate(
+      { registrationToken },
+      { $unset: { registrationToken: "" }},
+      { new: true }
+    );
+
+    if (!updateUser) throw new Error('User not found.');
+
+    return "Inscription finalisé.";
+  } catch (e) {
+    throw new Error(`An error has occured: ${e.message}`);
+  }
+},
+
 
 
 

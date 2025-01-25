@@ -8,6 +8,8 @@ const cookieParser = require('cookie-parser');
 const apiFunctions = require('./api_functions.js')
 const Filters = require("./models/filters");
 const { applyTimestamps } = require("./models/Game.js");
+const crypto = require('crypto');
+
 
 
 // Configuration
@@ -156,6 +158,10 @@ const checkCommentCompliance = (req, res, next) => {
   // Check that the comment is not an forbidden word (Collection of banwords ?)
 
   next(); // Go to the next path
+}
+
+const checkIfAccountIsActivated = (req, res, next) => {
+  
 }
 
 const checkIfNewAccessToken = (req) => {
@@ -443,12 +449,14 @@ app.post('/add_user', async (req,res)=>{
 
 });
 
-app.post('/login_process', async (req, res) => {
+app.post('/auth/login_process', async (req, res) => {
   const { user_email, user_pass } = req.body;
   
   try {
       const { accessToken, refreshToken } = await apiFunctions.processLogin(user_email, user_pass, req);
+
       console.log('Le refresh token gen:', refreshToken);
+
       res.cookie('refreshToken', refreshToken, {
           httpOnly: true, // The cookie will not be accessible from JS
           secure: false,   // The cookie will be only send with HTTPS protocol
@@ -460,13 +468,10 @@ app.post('/login_process', async (req, res) => {
 
       return res.status(200).json({ data:accessToken });
   } catch (e) {
-      let status = e.status || 500;
-
-      if(e.message.includes("specified")) status = 400;
-      
-      return res.status(status).json({
+    
+      return res.status(500).json({
           message: e.message || 'Internal server error',
-          status,
+          status: 500,
           timestamp: new Date().toISOString(),
       });
   }
@@ -526,7 +531,7 @@ app.post('/auth/change_password', verifyToken, async (req,res)=>{
     
       return res.status(200).json({data:response});
   } catch (e) {
-      return res.status(500).json({ message:`Unexpected error has occured: ${e.message}`, status:500, timestamp: new Date().toString() });
+      return res.status(500).json({ message: e.message, status:500, timestamp: new Date().toString() });
   }
  
 });
@@ -566,6 +571,33 @@ app.post('/auth/del_account', verifyToken, async (req, res) => {
   }
 })
 
+app.post('/auth/register', async (req,res)=>{
+
+  const {user_email, user_username, user_pass} = req.body;
+
+  if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`One or more parameters are missing.`, status:400, timestamp: new Date().toString()});
+  console.log("username:", user_username)
+  try {
+     
+      const token = crypto.randomBytes(32).toString("hex");
+
+      if (!token) return res.status(500).json({message:`Token is undefined.`, status:400, timestamp: new Date().toString()});
+
+      const user =  await apiFunctions.addUser(user_email, user_pass, user_username, token);
+
+      // Send finalization mail
+      const response = apiFunctions.sendFinalisationMail(user_email, token);
+
+      res.json({data:response});
+
+  } catch(e) {
+      res.status(500).json({message:e.message, status:500, timestamp:new Date().toString()});
+  }
+
+});
+
+
+
 
 
 app.get('/user/account', verifyToken, async (req, res) => {
@@ -587,6 +619,24 @@ app.get('/user/account', verifyToken, async (req, res) => {
     res.status(500).json({message: `Error occurred during data retrieval: ${e.message}`, status: 400, timestamp: new Date().toDateString()});
   }
 });
+
+app.post('/user/registration_finalization', async (req, res) =>{
+  const {registrationToken} = req.body;
+
+  if (!registrationToken) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
+
+  try {
+    console.log(registrationToken);
+
+     await apiFunctions.finalizeRegistration(registrationToken);
+
+ 
+     res.status(200).json("ok");
+    
+  } catch (e) {
+
+  }
+})
 
 
 

@@ -110,16 +110,16 @@ function Home() {
   useEffect (() => {
     const checkIfIsAuthenticated = async () => {
       const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
-      const responseBody = await response.json();
+      const responseBody = await response?.json();
       
-      if (responseBody.isConnected) {
+      if (responseBody?.isConnected) {
         setIsConnected(true);
       } else {
         setIsConnected(false);
       }
 
-      if (responseBody.newAccessToken) {
-        localStorage.setItem('accessToken', responseBody.newAccessToken);
+      if (responseBody?.newAccessToken) {
+        localStorage.setItem('accessToken', responseBody?.newAccessToken);
       }
     }
 

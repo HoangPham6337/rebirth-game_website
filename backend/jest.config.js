@@ -5,7 +5,7 @@ const config = {
   },
   moduleFileExtensions: ['js', 'jsx', 'json', 'node'],
 
-  collectCoverage: true,
+  collectCoverage: false,
   
 
   collectCoverageFrom: [
@@ -18,4 +18,4 @@ const config = {
 
   };
 
-  export default config;
+module.exports = config;

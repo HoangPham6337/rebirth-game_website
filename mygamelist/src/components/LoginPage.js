@@ -9,8 +9,8 @@ function LoginPage() {
   const [emailValue, setEmailValue] = useState("");
   const [passValue, setPasslValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-
   
+
   useEffect(() => {
     const checkAuthentication = async () => {
       const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
@@ -47,7 +47,7 @@ function LoginPage() {
     };
 
     try {
-      const response = await fetchWrapper("http://localhost:5001/login_process", "POST", false, data);
+      const response = await fetchWrapper("http://localhost:5001/auth/login_process", "POST", false, data);
 
       console.log("Je suis ici: ",response)
       const responseBody = await response.json();
@@ -60,14 +60,40 @@ function LoginPage() {
       localStorage.setItem("accessToken", accessToken);
 
       setErrorMessage(""); // Réinitialise l'erreur
+
       console.log("Connexion réussie");
       window.location.href = "/";
     } catch (e) {
-      setErrorMessage(e.message);
+      if (e.message.includes("The account is not activated")){
+        setErrorMessage("Your account is not activated. Please complete the registration.");
+
+      } else {
+        setErrorMessage(e.message);
+      }
+    
     }
   }, [emailValue, passValue]); // Redéfini uniquement si ces valeurs changent
 
   
+  const checkRegistrationFinalization = useCallback( async () => {
+    try {
+      const queryParams = new URLSearchParams(window.location.search);
+      const registrationToken = queryParams.get('registrationToken');
+
+      if (registrationToken) {
+        const response = await fetchWrapper("http://localhost:5001/user/registration_finalization", "POST", false, {registrationToken});
+
+        if (response.ok) {
+          localStorage.removeItem('registrationProcessus');
+          console.log("Inscription finalisée.");
+        }
+      }
+    } catch (e) {
+      console.error("An error has occured: ", e.message);
+    }
+  }, []);
+
+  checkRegistrationFinalization();
   return (
     <div className="auth-page">
       {/* Section gauche avec le texte d'accueil */}
