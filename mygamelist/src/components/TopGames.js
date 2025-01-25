@@ -11,14 +11,29 @@ const TopGames = () => {
   const [error, setError] = useState(null);
   const [selectedGame, setSelectedGame] = useState(null);
 
+  // Fonction pour mapper les champs du frontend vers les champs du backend
+  const mapFieldToBackend = (field) => {
+    const fieldMapping = {
+      genre: "genres", // Corrige "genre" en "genres"
+      theme: "themes",
+      platform: "platforms",
+      developer: "developers",
+      publisher: "publishers",
+    };
+    return fieldMapping[field] || field; // Retourne la valeur mappée ou le champ original
+  };
+
   useEffect(() => {
     const fetchGames = async () => {
       try {
         setLoading(true);
         setError(null);
 
-        // Construire dynamiquement l'URL basée sur `type` et `value`
-        const url = `http://localhost:5001/top_rated_by_${type}?${type}=${value}`;
+        // Utiliser la fonction de mappage pour corriger le champ
+        const mappedField = mapFieldToBackend(type);
+
+        // Construire dynamiquement l'URL basée sur le champ corrigé
+        const url = `http://localhost:5001/top_rated_by_field?field=${mappedField}&value=${value}`;
 
         console.log("Requête URL:", url);
 
@@ -29,7 +44,7 @@ const TopGames = () => {
         try {
           const data = JSON.parse(text); // Essayer de parser la réponse
           if (!response.ok) {
-            throw new Error(`Erreur de réponse: ${data.message || 'Erreur inconnue'}`);
+            throw new Error(`Erreur de réponse: ${data.message || "Erreur inconnue"}`);
           }
 
           setGames(data); // Si la réponse est valide, la mettre dans le state
@@ -141,7 +156,9 @@ const TopGames = () => {
           </div>
         </>
       ) : (
-        <p>Aucun jeu trouvé pour {getTypeLabel(type)} {value}.</p>
+        <p>
+          Aucun jeu trouvé pour {getTypeLabel(type)} {value}.
+        </p>
       )}
     </div>
   );
