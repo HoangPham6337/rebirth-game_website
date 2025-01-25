@@ -1,18 +1,27 @@
-import React, { useState } from 'react';
-import './ProfileOverlay.css';
+import React, { useState } from "react";
+import "./ProfileOverlay.css";
 
 const ProfileOverlay = ({ gameList, loadingGames, error }) => {
-  const [username] = useState('MikyAT');
-  const [email] = useState('michaelatici9@email.com');
-  const [memberSince] = useState('Janvier 2025');
-  const [bio] = useState('Salut la team !');
+  const [username] = useState("MikyAT");
+  const [email] = useState("michaelatici9@email.com");
+  const [memberSince] = useState("Janvier 2025");
+  const [bio, setBio] = useState("Salut la team !");
+  const [isEditingBio, setIsEditingBio] = useState(false);
   const [avatar, setAvatar] = useState(null);
   const [selectedGames, setSelectedGames] = useState([]);
   const [currentColorIndex, setCurrentColorIndex] = useState(0);
 
   const colors = [
-    "#ff5733", "#33ff57", "#3357ff", "#ff33a8", "#a833ff",
-    "#33ffe4", "#ffe433", "#ff8333", "#6eff33", "#ff3333"
+    "#ff5733",
+    "#33ff57",
+    "#3357ff",
+    "#ff33a8",
+    "#a833ff",
+    "#33ffe4",
+    "#ffe433",
+    "#ff8333",
+    "#6eff33",
+    "#ff3333",
   ];
 
   const changeColor = () => {
@@ -37,6 +46,14 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
     setSelectedGames(selectedGames.filter((game) => game !== gameTitle));
   };
 
+  const toggleBioEditing = () => {
+    setIsEditingBio(!isEditingBio);
+  };
+
+  const handleBioChange = (e) => {
+    setBio(e.target.value);
+  };
+
   return (
     <div className="overlay-card">
       <div
@@ -46,35 +63,44 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
         }}
       ></div>
       <div className="overlay-content">
-        
-
         <div className="avatar-section">
           <div className="avatar-container">
             <div
               className="avatar"
               style={{
-                backgroundImage: `url(${avatar || ''})`,
-                backgroundColor: avatar ? 'transparent' : '#191c1f',
+                backgroundImage: `url(${avatar || ""})`,
+                backgroundColor: avatar ? "transparent" : "#191c1f",
               }}
             ></div>
             <input
               type="file"
               id="avatar-upload"
-              style={{ display: 'none' }}
+              style={{ display: "none" }}
               onChange={handleAvatarChange}
             />
-            <label htmlFor="avatar-upload" className="edit-avatar-btn">Modifier l'avatar</label>
+            <label htmlFor="avatar-upload" className="edit-avatar-btn">
+              Modifier l'avatar
+            </label>
           </div>
         </div>
+
         <div className="bio-section">
-          <textarea
-            value={bio}
-            readOnly
-            className="bio-textarea"
-          />
+          {isEditingBio ? (
+            <textarea
+              value={bio}
+              onChange={handleBioChange}
+              className="bio-textarea editable"
+            />
+          ) : (
+            <p className="bio-text">{bio}</p>
+          )}
+          <button onClick={toggleBioEditing} className="edit-bio-btn">
+            {isEditingBio ? "Sauvegarder" : "Modifier la bio"}
+          </button>
         </div>
+
         <div className="account-info">
-          <h3 className="account-title">{username}</h3>
+          <h3 className="account-title_name">{username}</h3>
           <p className="account-details">{email}</p>
           <p className="account-details">Membre depuis: {memberSince}</p>
         </div>
@@ -92,7 +118,7 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
             ) : loadingGames ? (
               <option>Chargement...</option>
             ) : (
-              <option>{error || 'Aucun jeu disponible'}</option>
+              <option>{error || "Aucun jeu disponible"}</option>
             )}
           </select>
 
@@ -103,7 +129,10 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
               selectedGames.map((gameTitle, index) => (
                 <div key={index} className="game-item">
                   <p>{gameTitle}</p>
-                  <button onClick={() => handleGameRemove(gameTitle)} className="remove-game-btn">
+                  <button
+                    onClick={() => handleGameRemove(gameTitle)}
+                    className="remove-game-btn"
+                  >
                     Supprimer
                   </button>
                 </div>

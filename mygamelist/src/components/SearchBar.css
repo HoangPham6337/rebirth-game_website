@@ -150,7 +150,7 @@
 }
 
 .search-bar input {
-  width: 80%;
+  width: 90%;
   padding: 10px;
   border: 1px solid #22262a;
   border-radius: 35px;
@@ -292,6 +292,68 @@ body.no-scroll {
 
 
 
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 95%;
+  background-color: #22262a;
+  border: 1px solid #323941;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  max-height: 160px;
+  overflow-y: auto;
+  z-index: 1;
+  margin-top: 5px;
+}
+
+ul {
+  list-style: none;
+  padding: 0; /* Supprime le retrait interne par défaut */
+  margin: 0;  /* Supprime le retrait externe par défaut */
+}
+
+
+.autocomplete-list li {
+  padding: 8px 15px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.autocomplete-list li:hover {
+  background-color: #323941;
+  border-left: 3px solid #007bff;
+  padding-left: 20px;
+  color: #007bff;
+}
+
+/* Style de la barre de défilement */
+.autocomplete-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.autocomplete-list::-webkit-scrollbar-thumb {
+  background-color: #007bff;
+  border-radius: 3px;
+}
+
+.autocomplete-list::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.search-input-container {
+  position: relative;
+  width: 100%; /* Prend toute la largeur disponible */
+  max-width: 400px; /* Limite la largeur maximale */
+  margin-bottom: 1rem; /* Ajoute de l'espacement entre les éléments */
+  
+}
+
+
 
 
 /* Animation pour faire apparaître le filtre */
@@ -344,6 +406,24 @@ body.no-scroll {
   overflow-y: scroll; /* Permet au contenu de défiler sans barre de défilement */
 }
 
+
+.game-cover-2 {
+  position: relative;
+}
+
+
+
+
+
+.search-result-item:hover .add-button {
+  opacity: 1; /* Le bouton reste visible au survol */
+}
+
+.search-result-item .add-button {
+  opacity: 1; /* Toujours visible */
+}
+
+
 @media(max-width:900px){
   .search-bar{
     margin-top: 15%;
@@ -361,9 +441,7 @@ body.no-scroll {
   .filter-options{
     grid-template-columns: repeat(1,1fr);
   }
-  .search-page{
-    width: 100%;
-  }
+ 
 }
 @media (max-width: 768px) {
   .search-page {

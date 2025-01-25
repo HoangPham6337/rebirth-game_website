@@ -119,6 +119,32 @@ const apiFunctions = {
     }
   },
 
+  getAutocomplete: async (query, limit = 10) => {
+    try {
+      if (!query || typeof query !== "string") {
+        throw new Error("Le paramètre 'query' doit être une chaîne de caractères non vide.");
+      }
+  
+      // La regex utilise "^" pour correspondre uniquement aux chaînes qui commencent par la requête
+      const regex = new RegExp(`^${escapeRegExp(query.trim())}`, "i");
+      const suggestions = await Game.find({
+        $or: [
+          { title: { $regex: regex } },
+          { developers: { $regex: regex } },
+          { publishers: { $regex: regex } },
+        ],
+      })
+        .limit(Number(limit))
+        .select("title developers publishers -_id");
+  
+      return suggestions.length > 0 ? suggestions : [];
+    } catch (error) {
+      throw new Error(`Erreur lors de l'autocomplétion : ${error.message}`);
+    }
+  },
+  
+  
+  
   getTopRatedByField: async (field, value, lang) => {
     const fieldWithLanguage = ["genres", "game_modes", "themes"];
     const filter = fieldWithLanguage.includes(field) && lang
@@ -139,6 +165,25 @@ const apiFunctions = {
 };
 
 // Routes API
+app.get("/autocomplete", async (req, res) => {
+  const { query, limit = 10 } = req.query;
+
+  if (!query || typeof query !== "string" || query.trim() === "") {
+    return res
+      .status(400)
+      .json({ error: "Le paramètre 'query' est requis et doit être une chaîne de caractères non vide." });
+  }
+
+  try {
+    const suggestions = await apiFunctions.getAutocomplete(query, limit);
+    res.status(200).json(suggestions);
+  } catch (error) {
+    console.error(`Erreur lors de l'autocomplétion : ${error.message}`);
+    res.status(500).json({ error: "Erreur interne du serveur." });
+  }
+});
+
+
 
 app.get("/top_rated_by_field", async (req, res) => {
   const { field, value, lang = "fr" } = req.query;
@@ -162,6 +207,21 @@ app.get("/filters", async (req, res) => {
     res.status(200).json(filters);
   } catch (error) {
     res.status(500).json({ error: error.message });
+  }
+});
+app.get("/autocomplete", async (req, res) => {
+  const { query, limit = 10 } = req.query;
+
+  if (!query || query.trim() === "") {
+    return res.status(400).json({ error: "Le paramètre 'query' est requis." });
+  }
+
+  try {
+    const suggestions = await apiFunctions.getAutocomplete(query, limit);
+    res.status(200).json(suggestions || []); // Toujours retourner un tableau
+  } catch (error) {
+    console.error(`Erreur lors de l'autocomplétion : ${error.message}`);
+    res.status(500).json({ error: "Erreur interne du serveur." });
   }
 });
 

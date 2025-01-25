@@ -24,6 +24,8 @@ const AccountInfo = () => {
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteConfirmPassword, setDeleteConfirmPassword] = useState("");
 
   const genres = ["Aventure"];
 
@@ -59,8 +61,12 @@ const AccountInfo = () => {
   };
 
   const handleDeleteAccount = () => {
+    if (deletePassword !== deleteConfirmPassword) {
+      alert("Les mots de passe pour supprimer le compte ne correspondent pas.");
+      return;
+    }
     // Logique pour supprimer le compte
-    console.log('Compte supprimé');
+    console.log('Compte supprimé avec mot de passe validé');
   };
 
   const handleChangePassword = () => {
@@ -77,7 +83,6 @@ const AccountInfo = () => {
       <button className="back-button" onClick={handleBack}>Retour</button>
       <h2 className="account-title">Mon Compte</h2>
 
-      {/* ProfileOverlay avec les informations du compte, avatar, bio et sélection de jeux */}
       <ProfileOverlay 
         gameList={gameList}
         loadingGames={loadingGames}
@@ -86,10 +91,8 @@ const AccountInfo = () => {
       />
 
       <div className="account-actions">
-        {/* Section pour afficher les derniers appareils connectés */}
         <div className="action">
           <h4>Derniers Appareils Connectés</h4>
-          <p>Liste des appareils récemment utilisés pour accéder à votre compte </p>
           <ul>
             {connectedDevices.map((device, index) => (
               <li key={index}>{device}</li>
@@ -97,10 +100,8 @@ const AccountInfo = () => {
           </ul>
         </div>
 
-        {/* Section pour modifier le mot de passe */}
         <div className="action">
           <h4>Modifier le Mot de Passe</h4>
-          <p>Pour des raisons de sécurité, nous vous recommandons de modifier votre mot de passe régulièrement</p>
           <div className="password-change">
             <input
               type="password"
@@ -121,27 +122,43 @@ const AccountInfo = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
             <button className="btn blue-outline" onClick={handleChangePassword}>
-            Modifier le Mot de Passe
+              Modifier le Mot de Passe
             </button>
           </div>
         </div>
 
-        {/* Section pour se déconnecter */}
-        <div className="action">
+ {/* Section pour se déconnecter */}
+ <div className="action">
           <h4>Se Déconnecter</h4>
           <p>Terminez votre session actuelle en toute sécurité </p>
           <button onClick={handleLogout} className="btn red-outline">
             Se déconnecter
           </button>
         </div>
-
-        {/* Section pour supprimer le compte */}
+        
         <div className="action">
           <h4>Supprimer le Compte</h4>
           <p>Cette action est <span className='alert'>irréversible</span>. Supprimez votre compte et toutes les données associées </p>
-          <button onClick={handleDeleteAccount} className="btn red">
-            Supprimer mon compte
-          </button>
+          <div className="delete-account">
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+            />
+            <input
+              type="password"
+              placeholder="Confirmer le mot de passe"
+              value={deleteConfirmPassword}
+              onChange={(e) => setDeleteConfirmPassword(e.target.value)}
+            />
+            <button
+              onClick={handleDeleteAccount}
+              className="btn red"
+            >
+              Supprimer mon compte
+            </button>
+          </div>
         </div>
       </div>
     </div>

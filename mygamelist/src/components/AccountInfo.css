@@ -20,7 +20,7 @@ h4 {
   font-size: 14px;
 }
 
-.password-change input {
+.password-change input, .delete-account input {
  
   padding: 10px; 
   margin-right:10px;

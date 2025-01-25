@@ -124,6 +124,16 @@ function Home() {
     );
   }
 
+  const handleFavoritesClick = () => {
+    const isAuthenticated = localStorage.getItem("isAuthenticated");
+
+    if (isAuthenticated === "true") {
+      navigate("/favorites"); // Redirige vers la page des favoris si l'utilisateur est connecté
+    } else {
+      navigate("/register"); // Redirige vers la page d'inscription sinon
+    }
+  };
+
   return (
     <div className="home">
       <header className="header">
@@ -158,10 +168,10 @@ function Home() {
               </div>
             )}
           </div>
-          <Link to="/favorites" className="nav-item">
+           <button onClick={handleFavoritesClick} className="nav-item">
             <span className="nav-text">Favoris</span>
             <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
-          </Link>
+          </button>
           <Link to="/login" className="nav-item">
             <span className="nav-text">Compte</span>
             <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />

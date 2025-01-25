@@ -2,20 +2,29 @@ import React, { useEffect, useState } from "react";
 import "./GameDetails.css";
 import Commentaire from "./Commentaires.js";
 
-function GameDetails({ game, onBack }) {
-  const [artwork, setArtwork] = useState(null); // Utiliser une seule image d'artwork
+function GameDetails({ game, onBack, added: initiallyAdded }) {
+  const [artwork, setArtwork] = useState(null);
   const [video, setVideo] = useState(null);
-  const [added, setAdded] = useState(false); // État pour savoir si le jeu est ajouté
+  const [added, setAdded] = useState(initiallyAdded);
 
-  const handleAddClick = () => {
-    if (!added) {
+  useEffect(() => {
+    // Vérification si le jeu est déjà dans les favoris
+    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    const isGameInFavorites = currentFavorites.some((fav) => fav.game_id === game.game_id);
+    setAdded(isGameInFavorites);
+  }, [game]);
+
+  const handleAddToFavorites = () => {
+    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
+      const updatedFavorites = [...currentFavorites, game];
+      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
       setAdded(true);
     }
   };
 
   useEffect(() => {
     if (game.artworks && game.artworks.length > 0) {
-      // Récupérer uniquement le premier artwork
       setArtwork(game.artworks[0]?.original);
     }
 
@@ -55,10 +64,9 @@ function GameDetails({ game, onBack }) {
       </button>
 
       <div className="artwork-container">
-        {/* Afficher uniquement le premier artwork */}
         {artwork ? (
           <img
-            src={artwork} // Utilisation du premier artwork
+            src={artwork}
             alt="Artwork du jeu"
             className="game-artwork"
           />
@@ -75,7 +83,8 @@ function GameDetails({ game, onBack }) {
         />
         <button
           className={`add-button ${added ? 'added' : ''}`}
-          onClick={handleAddClick}
+          onClick={handleAddToFavorites}
+          disabled={added}
         >
           {added ? 'Ajouté' : (
             <svg
@@ -100,20 +109,14 @@ function GameDetails({ game, onBack }) {
       <h2 className="game-title">{game.title || "Titre indisponible"}</h2>
 
       <div className="game-meta">
-        {game.description && (
-          <div className="data-block description">
-            <strong>Description:</strong>
-            <span>{game.description || "Pas d'information"}</span>
-          </div>
-        )}
-
-        {renderDataArray("Genres", game.genres || [])}
+        {renderDataBlock("Description", game.description?.fr || game.description || "Pas d'information")}
+        {renderDataArray("Genres", game.genres?.fr || game.genres || [])}
         {renderDataArray("Plateformes", game.platforms || [])}
         {renderDataArray("Développeurs", game.developers || [])}
         {renderDataArray("Éditeurs", game.publishers || [])}
-        {renderDataArray("Modes de jeu", game.game_modes || [])}
-        {renderDataArray("Perspectives du joueur", game.player_perspectives || [])}
-        {renderDataArray("Thèmes", game.themes || [])}
+        {renderDataArray("Modes de jeu", game.game_modes?.fr || game.game_modes || [])}
+        {renderDataArray("Perspectives du joueur", game.player_perspectives?.fr || game.player_perspectives || [])}
+        {renderDataArray("Thèmes", game.themes?.fr || game.themes || [])}
         {renderDataBlock("Date de sortie", game.release_date || "Pas d'information")}
         {renderDataArray("Franchise", game.franchises || ["Pas d'information"])}
         {renderDataArray("DLC", game.dlcs?.length > 0 ? game.dlcs : ["Pas de DLC"])}
@@ -135,10 +138,9 @@ function GameDetails({ game, onBack }) {
             <strong>Vidéo:</strong> Non disponible
           </div>
         )}
-        
       </div>
+
       <div className="comments-section">
-   
         <Commentaire />
       </div>
     </div>
