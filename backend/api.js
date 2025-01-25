@@ -37,154 +37,265 @@ const options = {
 // Middleware
 app.use(cors(corsOptions));
 app.use(bodyParser.json());
-app.use(cookieParser("REMOVED")); // Makes it easier to handle cookies
 
+// Objet regroupant les fonctions API
+const apiFunctions = {
+  transformToFrench: (game) => {
+    const transformedGame = { ...game._doc };
 
+    // Formater la date de sortie
+    if (transformedGame.release_date) {
+      transformedGame.release_date = new Date(transformedGame.release_date).toISOString().split("T")[0];
+    }
 
-
-const refreshAccesToken = (req, res, next) => {
-  const refreshToken = req.signedCookies.refreshToken;
- 
-  console.log("Les cookies signé: ",req.signedCookies);
-  console.log("Les cookies non signés: ", req.cookie);
-
-  if (!refreshToken) return res.status(401).json({ message:'Refresh Token missing.' ,redirectUrl: '/login', removeAccessToken:true}); 
-
-  try {
-    
-    jwt.verify(refreshToken, process.env.REFRESH_JWT_SECRET, async (error, decoded) => {
-        if (error) {
-            return res.status(401).json({message:'Invalid refreshToken',redirectUrl: '/login'});  
-        } else {
-
-            try {
-              const user_id = decoded.user_id;
-
-              const user = await apiFunctions.getUser(user_id);
-
-              if (!user) return res.status(404).json({ message:'The information did not allow us to manage the request.' ,redirectUrl: '/login', removeAccessToken:true}); 
-
-              const userData = user._doc;
-
-              const newAccessToken = jwt.sign({
-                  ...{
-                    user_id: userData.user_id,
-                    username: userData.username, 
-                    email: userData.email, 
-                    createdAt: userData.createdAt}, // Retrieve data from the old accessToken.
-
-              }, process.env.ACCES_JWT_SECRET, options);
-
-              req.newAccesToken = newAccessToken;
-              next();
-
-            } catch (e) {
-                console.error('Error during the user fetching: ', e);
-                res.status(500).json({ message:'Error has occured during the process.' ,status: 500, timestamp: new Date().toString()}); 
-            }
-          } 
-    });
-
-  } catch (e) {
-    return res.status(500).json({ message:'Unexpected error as occured.' ,status: 500, timestamp: new Date().toString()}); 
-  }
-}
-
-const checkIfTokenRevoked = async (req, res, next) => {
-  const accessToken = req.headers.authorization.split(" ")[1];
-  const refreshToken = req.signedCookies.refreshToken;
-
-  // if (accessToken && refreshToken) {
-  //     try {
-  //         const accessTokenIsRevoked = await TokensCollection.findOne({token: accessToken, isRevoked: true});
-  //         const refreshTokenIsRevoked = await TokensCollection.findOne({token: refreshToken, isRevoked: true});
-
-  //         if (accessTokenIsRevoked || refreshTokenIsRevoked) {
-  //             return res.status(401).json({message:`Unauthorized: acces or refresh token are revoked.`});
-  //         }
-
-  //         next();
-  //     } catch(e) {
-  //         return res.status(500).json({message:`problem encountered during operation.`});
-  //     }
-      
-  // } else {
-  //     return res.status(401).json({message:`Unauthorized: one or several tokens token are missing .`});
-  // }
-
-}
-
-
-// Check the validity of the accessToken
-const verifyToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-
-  // Check for the presence of the Authorization header.
-  if (!authHeader){
-      return res.status(401).json({ message: `Unauthorized: The request does not contain an Authorization header.` }); // Returns a response with a 401 status and a non-authorization message.
-  }
-
-  // Extract the accesToken.
-  const accessToken = authHeader.split(' ')[1];
-
-  try {
-      // Check and decoded the accesToken
-      const decoded_data = jwt.verify(accessToken, process.env.ACCES_JWT_SECRET);
-      
-      console.log("Données decoded du jwt: ",decoded_data);
-      // Add the user's datas in the request
-      req.user =  decoded_data;
-      next(); // Goes to the next middleware or route.
-  } catch (e) {
-      if (e.name === 'TokenExpiredError' || e.name === 'JsonWebTokenError') {
-          return refreshAccesToken(req, res, next); // Call the refreshing middleware.
-      } else {
-          return res.status(401).json({ message: 'invalid Token', redirectUrl: '/login'});
+    transformedGame.description = game.description?.fr || game.description?.en;
+    transformedGame.genres = game.genres?.fr || game.genres?.en;
+    transformedGame.game_modes = game.game_modes?.fr || game.game_modes?.en;
+    transformedGame.player_perspectives = game.player_perspectives?.fr || game.player_perspectives?.en;
+    transformedGame.themes = game.themes?.fr || game.themes?.en;
+    return transformedGame;
+  },
+  getFilters: async () => {
+    try {
+      const filters = await Filters.findOne({});
+      if (!filters) {
+        throw new Error("Filtres non trouvés");
       }
-  }
+      return filters;
+    } catch (error) {
+      throw new Error(`Erreur lors de la récupération des filtres : ${error.message}`);
+    }
+  },
   
+
+  searchGames: (query, page_number = 1) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const maxGamesPerPage = 9;
+        const skip = (page_number - 1) * maxGamesPerPage;
   
-}
-
-const checkCommentCompliance = (req, res, next) => {
-  const comment = req.body.comment_content;
-
-  // Check that the comment_content parameter has been specified
-  if (!comment) return res.status(400).json({ message: 'No comment specified.', status: 400, timestamp: new Date().toString() });
-
-  // Check that the comment does not exceed 1000 characters
-  if (comment.length > 1000) return res.status(400).json({ message: 'The comment exceed thousand characters.', status: 400, timestamp: new Date().toString() });
-
-  // Check that the comment is not an forbidden word (Collection of banwords ?)
-
-  next(); // Go to the next path
-}
-
-const checkIfAccountIsActivated = (req, res, next) => {
+        const dbQuery = {};
+        const queryWithLanguage = ["genres", "game_modes", "player_perspectives", "themes"];
+        const simpleFilters = ["developers", "publishers", "game_engines", "platforms"];
   
-}
+        Object.keys(query).forEach((key) => {
+          const value = query[key]?.trim(); // Supprime les espaces inutiles et vérifie si vide
+          if (value && key !== "page_number") {
+            // Gérer les filtres avec une structure multilingue
+            if (queryWithLanguage.includes(key)) {
+              dbQuery[`${key}.fr`] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
+            }
+            // Gérer les filtres simples (inclut maintenant "platforms")
+            else if (simpleFilters.includes(key)) {
+              dbQuery[key] = {
+                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+              };
+            }
+            // Gérer les titres avec regex
+            else if (key === "title") {
+              dbQuery[key] = { $regex: new RegExp(value, "i") };
+            }
+          }
+        });
+  
+        const totalResults = await Game.countDocuments(dbQuery);
+  
+        if (skip >= totalResults) {
+          return resolve([]);
+        }
+  
+        const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
+  
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+   
+  
 
-const checkIfNewAccessToken = (req) => {
-  if (req.newAccesToken) {
-      return {newAccessToken: req.newAccesToken}
-  }
 
-  return {};
-}
+  getGameById: (game_id) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const game = await Game.findOne({ game_id: Number(game_id) });
+        if (!game) {
+          return reject(new Error("Jeu non trouvé"));
+        }
+        resolve(apiFunctions.transformToFrench(game));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
 
+  getTopRatedByField: (field, value, lang) => {
+    return new Promise(async (resolve, reject) => {
+      const fieldWithLanguage = ["genres", "game_modes", "themes_modes"];
+
+      const filter = fieldWithLanguage.includes(field) && lang ? { [`${field}.${lang}`] : value} : { [field]: value };
+      
+      try {
+        const games = await Game.find(filter).sort({ added: -1 }).limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le champ : ${field}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedGamesByGenre: (genre) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "genres.fr": { $regex: genre, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le genre : ${genre}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByPublisher: (publisher) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ publishers: { $regex: publisher, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour l'éditeur : ${publisher}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByPlatform: (platform) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ platforms: { $regex: platform, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour la plateforme : ${platform}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByGameMode: (game_mode) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "game_modes.fr": { $regex: game_mode, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le mode de jeu : ${game_mode}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByGameEngine: (game_engine) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ game_engines: { $regex: game_engine, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le moteur de jeu : ${game_engine}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByDeveloper: (developer) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ developers: { $regex: developer, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le studio développeur : ${developer}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getTopRatedByTheme: (theme) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const games = await Game.find({ "themes.fr": { $regex: theme, $options: "i" } })
+          .sort({ total_rating: -1 })
+          .limit(10);
+        if (!games.length) {
+          return reject(new Error(`Aucun jeu trouvé pour le thème : ${theme}`));
+        }
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+
+  getMostRecentGames: (page_number = 1) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const maxGamesPerPage = 10;
+        const skip = (page_number - 1) * maxGamesPerPage;
+
+        const games = await Game.find()
+          .sort({ release_date: -1 })
+          .skip(skip)
+          .limit(maxGamesPerPage);
+        resolve(games.map(apiFunctions.transformToFrench));
+      } catch (error) {
+        reject(error);
+      }
+    });
+  },
+};
 
 // Routes API
 
 app.get("/top_rated_by_field", async (req, res) => {
   const { field, value, lang = "fr" } = req.query;
-  if (!publisher) {
-    return res.status(400).json({ error: "Un paramètre est requis." });
+
+  if (!field || !value) {
+    return res.status(400).json({ error: "Les paramètres 'field' et 'value' sont requis." });
   }
+
   try {
     const games = await apiFunctions.getTopRatedByField(field, value, lang);
     res.status(200).json(games);
   } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux : ${error.message}` });
+    console.error(`Erreur lors de la récupération des jeux pour ${field}=${value}:`, error);
+    res.status(500).json({ error: error.message || "Erreur interne du serveur" });
   }
 });
 
@@ -194,186 +305,6 @@ app.get("/filters", async (req, res) => {
     res.status(200).json(filters);
   } catch (error) {
     res.status(500).json({ error: error.message });
-  }
-});
-
-
-app.get("/top_rated_by_platform", async (req, res) => {
-  const { platform } = req.query;
-  if (!platform) {
-    return res.status(400).json({ error: "Le paramètre platform est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByPlatform(platform);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour la plateforme : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_game_mode", async (req, res) => {
-  const { game_mode } = req.query;
-  if (!game_mode) {
-    return res.status(400).json({ error: "Le paramètre game_mode est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByGameMode(game_mode);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le mode de jeu : ${error.message}` });
-  }
-});
-app.get("/top_rated_by_publisher", async (req, res) => {
-  const { publisher } = req.query;
-  if (!publisher) {
-    return res.status(400).json({ error: "Le paramètre publisher est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByPublisher(publisher);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour l'éditeur : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_game_engine", async (req, res) => {
-  const { game_engine } = req.query;
-  if (!game_engine) {
-    return res.status(400).json({ error: "Le paramètre game_engine est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByGameEngine(game_engine);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le moteur de jeu : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_developer", async (req, res) => {
-  const { developer } = req.query;
-  if (!developer) {
-    return res.status(400).json({ error: "Le paramètre developer est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByDeveloper(developer);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le studio développeur : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_theme", async (req, res) => {
-  const { theme } = req.query;
-  if (!theme) {
-    return res.status(400).json({ error: "Le paramètre theme est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByTheme(theme);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le thème : ${error.message}` });
-  }
-});
-
-// Routes API
-
-app.get("/top_rated_by_field", async (req, res) => {
-  const { field, value, lang = "fr" } = req.query;
-  if (!publisher) {
-    return res.status(400).json({ error: "Un paramètre est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByField(field, value, lang);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux : ${error.message}` });
-  }
-});
-
-app.get("/filters", async (req, res) => {
-  try {
-    const filters = await apiFunctions.getFilters();
-    res.status(200).json(filters);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-
-app.get("/top_rated_by_platform", async (req, res) => {
-  const { platform } = req.query;
-  if (!platform) {
-    return res.status(400).json({ error: "Le paramètre platform est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByPlatform(platform);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour la plateforme : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_game_mode", async (req, res) => {
-  const { game_mode } = req.query;
-  if (!game_mode) {
-    return res.status(400).json({ error: "Le paramètre game_mode est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByGameMode(game_mode);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le mode de jeu : ${error.message}` });
-  }
-});
-app.get("/top_rated_by_publisher", async (req, res) => {
-  const { publisher } = req.query;
-  if (!publisher) {
-    return res.status(400).json({ error: "Le paramètre publisher est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByPublisher(publisher);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour l'éditeur : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_game_engine", async (req, res) => {
-  const { game_engine } = req.query;
-  if (!game_engine) {
-    return res.status(400).json({ error: "Le paramètre game_engine est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByGameEngine(game_engine);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le moteur de jeu : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_developer", async (req, res) => {
-  const { developer } = req.query;
-  if (!developer) {
-    return res.status(400).json({ error: "Le paramètre developer est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByDeveloper(developer);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le studio développeur : ${error.message}` });
-  }
-});
-
-app.get("/top_rated_by_theme", async (req, res) => {
-  const { theme } = req.query;
-  if (!theme) {
-    return res.status(400).json({ error: "Le paramètre theme est requis." });
-  }
-  try {
-    const games = await apiFunctions.getTopRatedByTheme(theme);
-    res.status(200).json(games);
-  } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux pour le thème : ${error.message}` });
   }
 });
 
@@ -412,237 +343,6 @@ app.get("/most_recent_games", async (req, res) => {
     res.status(500).json({ error: `Erreur lors de la récupération des jeux récents : ${error.message}` });
   }
 });
-
-
-app.post('/add_user', async (req,res)=>{
-
-  const {user_email, user_username, user_pass} = req.body;
-
-  if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`One or more parameters are missing.`, status:400, timestamp: new Date().toString()});
-
-  try {
-     
-      const response = await apiFunctions.addUser(user_email, user_pass, user_username);
-
-      // Have to send verification mail
-
-
-      res.json({data:response});
-
-  } catch(e) {
-      let statusValue;
-
-      if (e.message === 'Email or username already taken.'){
-          statusValue=409;
-      }
-      else if (e.message === "missing arguments." || e.message === "Wrong type arguments." || e.message.includes("Invalid")){
-          statusValue=400;
-      }
-      else{
-          statusValue=500;
-      }
-
-      res.status(statusValue).json({message:e.message, status:e.status, timestamp:e.timestamp});
-  }
-
-  
-
-});
-
-app.post('/auth/login_process', async (req, res) => {
-  const { user_email, user_pass } = req.body;
-  
-  try {
-      const { accessToken, refreshToken } = await apiFunctions.processLogin(user_email, user_pass, req);
-
-      console.log('Le refresh token gen:', refreshToken);
-
-      res.cookie('refreshToken', refreshToken, {
-          httpOnly: true, // The cookie will not be accessible from JS
-          secure: false,   // The cookie will be only send with HTTPS protocol
-          sameSite: 'Lax',    // accept only cookies who are from same domain
-          maxAge: 5 * 24 * 60 * 60 * 1000,
-          signed: true,
-          credentials: true,
-      });
-
-      return res.status(200).json({ data:accessToken });
-  } catch (e) {
-    
-      return res.status(500).json({
-          message: e.message || 'Internal server error',
-          status: 500,
-          timestamp: new Date().toISOString(),
-      });
-  }
-});
-
-
-app.get('/auth/status', verifyToken, (req, res) => {
-  const response = {};
-  console.log("Cookies signés (route auth) :", req.signedCookies.refreshToken);
-  // Si l'utilisateur est déjà connecté, redirige-le ailleurs
-  if(req.user) {
-     return res.status(200).json({isConnected: true});
-  }
-
-  else if (req.newAccesToken) {
-    console.log(req.newAccesToken);
-    return res.status(200).json({newAccessToken: req.newAccesToken || null, isConnected: true})
-  }
- 
-  res.status(200).json({isConnected: false});
-  
-});
-
-app.post('/auth/logout', verifyToken, async (req,res) => {
-  const refreshToken = req.signedCookies.refreshToken;
-  const accessToken = req.headers.authorization.split(' ')[1];
-
-  try {
-      const response = await apiFunctions.logoutProcess(refreshToken, accessToken, req);
-
-      res.clearCookie('refreshToken', {
-          httpOnly: true,
-          secure: false,
-          sameSite: 'Lax',
-          signed: true,
-      });
-
-      res.status(200).json({data:response, redirectUrl: "/", ...checkIfNewAccessToken(req)});
-  } catch (e) {
-      res.status(500).json({ message: e.message || 'Internal server error', status: 500 });
-  }
-});
-
-app.post('/auth/change_password', verifyToken, async (req,res)=>{
-  const user_email = req.body.user_email;
-  const new_password = req.body.new_password;
-
-  try {
-      const response= await apiFunctions.changePassword(user_email, new_password);
-
-      res.clearCookie('refreshToken', {
-        httpOnly: true,
-        secure: false,
-        sameSite: 'Lax',
-        signed: true,
-    });
-    
-      return res.status(200).json({data:response});
-  } catch (e) {
-      return res.status(500).json({ message: e.message, status:500, timestamp: new Date().toString() });
-  }
- 
-});
-
-app.post('/auth/del_account', verifyToken, async (req, res) => {
-  const user_id = Number(req.user.user_id);
-  const attempt_pass = req.user_pass;
-
-  if (!user_id) return res.status(400).json({message: 'No user id specified.', status: 400, timestamp: new Date().toString()});
-  if (!attempt_pass) return res.status(400).json({message: 'No password specified.', status: 400, timestamp: new Date().toString()});
-  if (attempt_pass.length > 128) return res.status(400).json({message: 'The information provided is incorrect.', status: 400, timestamp: new Date().toString()});
-
-  try {
-      // Call the delUser function to delete the user
-      const response = await utils.delUser(user_id, attempt_pass);
-
-      // Send a successful response
-      res.status(200).json({data:response});
-  } catch (e) {
-      // Determine the appropriate status code
-      let statusValue;
-
-      if (e.message.includes("specified") || e.message === "The information provided is incorrect.") {
-          statusValue = 400;
-      } else if (e.message.includes("found")) {
-          statusValue = 404;
-      } else {
-          statusValue = 500;
-      }
-
-      // Send the error response
-      res.status(statusValue).json({
-          message: e.message,
-          status: e.status,
-          timestamp: e.timestamp,
-      });
-  }
-})
-
-app.post('/auth/register', async (req,res)=>{
-
-  const {user_email, user_username, user_pass} = req.body;
-
-  if(!user_email || !user_username || !user_pass) return res.status(400).json({message:`One or more parameters are missing.`, status:400, timestamp: new Date().toString()});
-  console.log("username:", user_username)
-  try {
-     
-      const token = crypto.randomBytes(32).toString("hex");
-
-      if (!token) return res.status(500).json({message:`Token is undefined.`, status:400, timestamp: new Date().toString()});
-
-      const user =  await apiFunctions.addUser(user_email, user_pass, user_username, token);
-
-      // Send finalization mail
-      const response = apiFunctions.sendFinalisationMail(user_email, token);
-
-      res.json({data:response});
-
-  } catch(e) {
-      res.status(500).json({message:e.message, status:500, timestamp:new Date().toString()});
-  }
-
-});
-
-
-
-
-
-app.get('/user/account', verifyToken, async (req, res) => {
-  const user_id = Number(req.query.user_id) || req.user.user_id;
-
-  console.log("user_id valeur:", user_id);
-  if (!user_id) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
-
-  try {
-    const user = await apiFunctions.getUser(user_id);
-    const data = {
-      bio: user.bio,
-      profile_picture: user.profile_picture,
-      // Soon last devices conneted
-    }
-
-    res.status(200).json({data, ...checkIfNewAccessToken(req)});
-  } catch (e) {
-    res.status(500).json({message: `Error occurred during data retrieval: ${e.message}`, status: 400, timestamp: new Date().toDateString()});
-  }
-});
-
-app.post('/user/registration_finalization', async (req, res) =>{
-  const {registrationToken} = req.body;
-
-  if (!registrationToken) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
-
-  try {
-    console.log(registrationToken);
-
-     await apiFunctions.finalizeRegistration(registrationToken);
-
- 
-     res.status(200).json("ok");
-    
-  } catch (e) {
-
-  }
-})
-
-
-
-
-
-
 
 // Démarrage du serveur uniquement après la connexion à MongoDB
 const startServer = async () => {

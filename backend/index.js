@@ -102,9 +102,11 @@ async function importData() {
       };
     });
 
+    // Ajouter le champ `added` basé sur la position dans la liste
     const dataWithIds = cleanedData.map((game, index) => ({
       ...game,
       game_id: index + 1,
+      added: Math.floor(1000 - index * (1000 / cleanedData.length)), // Génère une valeur dégressive
     }));
 
     console.log("🗄️ Insertion des jeux dans la base de données...");
