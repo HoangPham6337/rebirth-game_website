@@ -15,17 +15,17 @@ function LoginPage() {
     const checkAuthentication = async () => {
       const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
       
-      const data = await response.json();
+      const data = await response?.json();
       
 
-      if (data.redirectUrl && data.newAccessToken){
+      if (data?.redirectUrl && data?.newAccessToken){
         // Mettre à jour accesToken
-        localStorage.setItem('accesToken', data.newAccessToken);
+        localStorage.setItem('accesToken', data?.newAccessToken);
         // Rediriger immédiatement si l'utilisateur est connecté
         window.location.href = data.redirectUrl;
       } 
 
-      else if (data.isConnected){
+      else if (data?.isConnected){
         window.location.href = "/";
       }
 
@@ -50,13 +50,13 @@ function LoginPage() {
       const response = await fetchWrapper("http://localhost:5001/auth/login_process", "POST", false, data);
 
       console.log("Je suis ici: ",response)
-      const responseBody = await response.json();
+      const responseBody = await response?.json();
 
       if (!response.ok) {
-        throw new Error(responseBody.message || "An error has occurred.");
+        throw new Error(responseBody?.message || "An error has occurred.");
       }
 
-      const accessToken = responseBody.data;
+      const accessToken = responseBody?.data;
       localStorage.setItem("accessToken", accessToken);
 
       setErrorMessage(""); // Réinitialise l'erreur

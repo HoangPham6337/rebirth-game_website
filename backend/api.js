@@ -177,16 +177,21 @@ const checkIfNewAccessToken = (req) => {
 
 app.get("/top_rated_by_field", async (req, res) => {
   const { field, value, lang = "fr" } = req.query;
-  if (!publisher) {
-    return res.status(400).json({ error: "Un paramètre est requis." });
+
+  if (!field || !value) {
+    return res.status(400).json({ error: "Les paramètres 'field' et 'value' sont requis." });
   }
+
   try {
     const games = await apiFunctions.getTopRatedByField(field, value, lang);
     res.status(200).json(games);
   } catch (error) {
-    res.status(500).json({ error: `Erreur lors de la récupération des jeux : ${error.message}` });
+    console.error(`Erreur lors de la récupération des jeux pour ${field}=${value}:`, error);
+    res.status(500).json({ error: error.message || "Erreur interne du serveur" });
   }
 });
+
+
 
 app.get("/filters", async (req, res) => {
   try {
