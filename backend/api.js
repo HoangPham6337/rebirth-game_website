@@ -311,7 +311,6 @@ app.get("/search_game", async (req, res) => {
   }
 });
 
-<<<<<<< HEAD
 app.get("/game/:game_id", async (req, res) => {
   try {
     const game = await apiFunctions.getGameById(req.params.game_id);
@@ -570,8 +569,6 @@ app.post('/user/registration_finalization', async (req, res) =>{
 
 
 
-=======
->>>>>>> a7140b9f7339b6590cc7c3c5fe37ecb4d38c154c
 // Démarrage du serveur uniquement après la connexion à MongoDB
 const startServer = async () => {
   try {
