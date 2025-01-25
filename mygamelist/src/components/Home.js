@@ -6,17 +6,18 @@ import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
-const fetchTopRatedGamesByGenre = async (genre) => {
+const fetchTopRatedGamesByField = async (field, value) => {
   const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
   try {
-    const response = await fetch(`${BASE_URL}/top_rated_by_genre?genre=${genre}`);
+    const response = await fetch(`${BASE_URL}/top_rated_by_field?field=${field}&value=${value}`);
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error("Erreur lors de la récupération des jeux par genre :", error);
+    console.error(`Erreur lors de la récupération des jeux pour ${field}=${value} :`, error);
     return [];
   }
 };
+
 
 function Home() {
   const [isSearching, setIsSearching] = useState(false);
@@ -49,10 +50,10 @@ function Home() {
   useEffect(() => {
     const loadGamesByGenre = async () => {
       try {
-        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme");
-        const aventureGames = await fetchTopRatedGamesByGenre("Aventure");
-        const independantGames = await fetchTopRatedGamesByGenre("Indépendant");
-
+        const plateformeGames = await fetchTopRatedGamesByField("genres.fr", "Plateforme");
+        const aventureGames = await fetchTopRatedGamesByField("genres.fr", "Aventure");
+        const independantGames = await fetchTopRatedGamesByField("genres.fr", "Indépendant");
+        
         setGamesByGenre({
           Plateforme: plateformeGames || [],
           Aventure: aventureGames || [],
