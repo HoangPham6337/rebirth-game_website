@@ -13,7 +13,13 @@ const PORT = 5001;
 app.use(cors());
 app.use(bodyParser.json());
 
+
+function escapeRegExp(string) {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+};
+
 // Objet regroupant les fonctions API
+
 const apiFunctions = {
   transformToFrench: (game) => {
     const transformedGame = { ...game._doc };
@@ -41,7 +47,8 @@ const apiFunctions = {
       throw new Error(`Erreur lors de la récupération des filtres : ${error.message}`);
     }
   },
-  
+ 
+
 
   searchGames: (query, page_number = 1) => {
     return new Promise(async (resolve, reject) => {
@@ -59,18 +66,22 @@ const apiFunctions = {
             // Gérer les filtres avec une structure multilingue
             if (queryWithLanguage.includes(key)) {
               dbQuery[`${key}.fr`] = {
-                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+                $all: value
+                  .split(",")
+                  .map((v) => new RegExp(escapeRegExp(v.trim()), "i")), // Échappe les caractères spéciaux
               };
             }
-            // Gérer les filtres simples (inclut maintenant "platforms")
+            // Gérer les filtres simples
             else if (simpleFilters.includes(key)) {
               dbQuery[key] = {
-                $all: value.split(",").map((v) => new RegExp(v.trim(), "i")),
+                $all: value
+                  .split(",")
+                  .map((v) => new RegExp(escapeRegExp(v.trim()), "i")), // Échappe les caractères spéciaux
               };
             }
             // Gérer les titres avec regex
             else if (key === "title") {
-              dbQuery[key] = { $regex: new RegExp(value, "i") };
+              dbQuery[key] = { $regex: new RegExp(escapeRegExp(value), "i") }; // Échappe les caractères spéciaux
             }
           }
         });
@@ -80,27 +91,28 @@ const apiFunctions = {
         if (skip >= totalResults) {
           return resolve([]);
         }
-
+  
         // Mesurer le temps MongoDB
         const startMongoTime = Date.now();
         const games = await Game.find(dbQuery).skip(skip).limit(maxGamesPerPage);
         const mongoDuration = Date.now() - startMongoTime;
-
+  
         // Mesurer le temps de traitement
         const startProcessingTime = Date.now();
         const transformedGames = games.map(apiFunctions.transformToFrench);
         const processingDuration = Date.now() - startProcessingTime;
-
+  
         console.log(`⏱️ Temps de recherche MongoDB : ${mongoDuration} ms`);
         console.log(`⏱️ Temps de traitement côté serveur : ${processingDuration} ms`);
         console.log(`⏱️ Temps total de la requête : ${mongoDuration + processingDuration} ms`);
-
-        resolve(games.map(apiFunctions.transformToFrench));
+  
+        resolve(transformedGames);
       } catch (error) {
         reject(error);
       }
     });
   },
+  
    
   
 
