@@ -49,7 +49,8 @@ body {
   gap: 5px; /* Espacement entre l'icône et le texte */
   font-family: 'Roboto', 'sans-serif';
   font-size: 14px; /* Taille ajustée */
-  
+  background-color: transparent;
+  border: none;
   color: white;
   text-decoration: none;
   cursor: pointer;

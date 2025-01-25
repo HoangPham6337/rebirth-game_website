@@ -6,17 +6,18 @@ import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
 
 // Fonction pour récupérer les jeux par genre depuis l'API
-const fetchTopRatedGamesByGenre = async (genre) => {
+const fetchTopRatedGamesByField = async (field, value) => {
   const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
   try {
-    const response = await fetch(`${BASE_URL}/top_rated_by_genre?genre=${genre}`);
+    const response = await fetch(`${BASE_URL}/top_rated_by_field?field=${field}&value=${value}`);
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error("Erreur lors de la récupération des jeux par genre :", error);
+    console.error(`Erreur lors de la récupération des jeux pour ${field}=${value} :`, error);
     return [];
   }
 };
+
 
 function Home() {
   const [isSearching, setIsSearching] = useState(false);
@@ -49,10 +50,10 @@ function Home() {
   useEffect(() => {
     const loadGamesByGenre = async () => {
       try {
-        const plateformeGames = await fetchTopRatedGamesByGenre("Plateforme");
-        const aventureGames = await fetchTopRatedGamesByGenre("Aventure");
-        const independantGames = await fetchTopRatedGamesByGenre("Indépendant");
-
+        const plateformeGames = await fetchTopRatedGamesByField("genres.fr", "Plateforme");
+        const aventureGames = await fetchTopRatedGamesByField("genres.fr", "Aventure");
+        const independantGames = await fetchTopRatedGamesByField("genres.fr", "Indépendant");
+        
         setGamesByGenre({
           Plateforme: plateformeGames || [],
           Aventure: aventureGames || [],
@@ -123,6 +124,16 @@ function Home() {
     );
   }
 
+  const handleFavoritesClick = () => {
+    const isAuthenticated = localStorage.getItem("isAuthenticated");
+
+    if (isAuthenticated === "true") {
+      navigate("/favorites"); // Redirige vers la page des favoris si l'utilisateur est connecté
+    } else {
+      navigate("/register"); // Redirige vers la page d'inscription sinon
+    }
+  };
+
   return (
     <div className="home">
       <header className="header">
@@ -157,10 +168,10 @@ function Home() {
               </div>
             )}
           </div>
-          <Link to="/favorites" className="nav-item">
+           <button onClick={handleFavoritesClick} className="nav-item">
             <span className="nav-text">Favoris</span>
             <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
-          </Link>
+          </button>
           <Link to="/login" className="nav-item">
             <span className="nav-text">Compte</span>
             <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
