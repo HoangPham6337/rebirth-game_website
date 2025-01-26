@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const Game = require("./models/Game");
 const User = require('./models/User.js')
 const Comment = require('./models/Comment.js');
+const Filters = require("./models/filters");;
 require('dotenv').config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' });
 
 

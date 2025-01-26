@@ -6,7 +6,6 @@ const jwt = require('jsonwebtoken');
 const dotenv =  require('dotenv');
 const cookieParser = require('cookie-parser');
 const apiFunctions = require('./api_functions.js')
-const Filters = require("./models/filters");
 const { applyTimestamps } = require("./models/Game.js");
 const crypto = require('crypto');
 
