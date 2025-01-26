@@ -11,8 +11,11 @@ const Favorites = () => {
   const navigate = useNavigate();
 
   const accessToken = localStorage.getItem('accessToken');
-  const accesTokenData = jwtDecode(accessToken);
-  const user_id = accesTokenData.user_id;
+    let accesTokenData;
+    if (accessToken) {
+      accesTokenData = jwtDecode(accessToken);
+    }
+    const user_id = accesTokenData?.user_id;
 
 
   useEffect(() => {

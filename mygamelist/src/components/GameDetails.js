@@ -10,26 +10,29 @@ function GameDetails({ game, onBack, added: initiallyAdded }) {
   const [added, setAdded] = useState(initiallyAdded);
 
   const accessToken = localStorage.getItem('accessToken');
-  const accesTokenData = jwtDecode(accessToken);
-  const user_id = accesTokenData.user_id;
+  let accesTokenData;
+  if (accessToken) {
+    accesTokenData = jwtDecode(accessToken);
+  }
+  const user_id = accesTokenData?.user_id;
 
 
    useEffect(() => {
      const checkIfGameInFavorites = async () => {
-    try {
-     
-      const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
-  
-      if (response.ok) {
-        const responseBody = await response?.json();
-        const currentFavorites = responseBody?.data;
-        const isGameInFavorites = currentFavorites.some((fav) => fav.game_id === game.game_id);
-        setAdded(isGameInFavorites);
+      try {
+      
+        const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
+    
+        if (response.ok) {
+          const responseBody = await response?.json();
+          const currentFavorites = responseBody?.data;
+          const isGameInFavorites = currentFavorites.some((fav) => fav.game_id === game.game_id);
+          setAdded(isGameInFavorites);
+        }
+    
+      } catch (e) {
+          console.error("An error has occured: ",e.message);
       }
-  
-    } catch (e) {
-        console.error("An error has occured: ",e.message);
-    }
   
      }
   
