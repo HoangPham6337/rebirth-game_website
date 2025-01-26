@@ -5,6 +5,7 @@ const nodemailer = require('nodemailer');
 const mongoose = require('mongoose');
 const Game = require("./models/Game");
 const User = require('./models/User.js')
+const Comment = require('./models/Comment.js');
 require('dotenv').config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' });
 
 
@@ -320,7 +321,7 @@ const apiFunctions = {
       const updatedUser = await User.findOneAndUpdate(
         { user_id: user.user_id },
         { $push: { tokens: {$each: tokens } } },
-        { new: true, upsert: false }
+        { new: true }
       )
 
       if (!updatedUser) {
@@ -495,23 +496,224 @@ finalizeRegistration: async (registrationToken) => {
 },
 
 
-
-
   getUser: async (user_id) => {
     if (!user_id) throw new ReferenceError("No User Id specified.");
 
-    return await User.findOne({ user_id }).select({
-      user_id: 1,
-      username: 1, 
-      email: 1, 
-      profile_picture: 1,
-      bio: 1,
-      createdAt: 1
-    });
+    try {
+      const user = await User.findOne({ user_id }).select({
+        user_id: 1,
+        username: 1, 
+        email: 1, 
+        profile_picture: 1,
+        bio: 1,
+        createdAt: 1,
+        
+      });
 
-  }
-    
-  };
+      if (!user) throw new Error(`User not found.`);
+
+      return user;
+    } catch (e) {
+      throw new Error(`An error has occured: ${e.message}`);
+    }
+
+  },
+
+  getUserGameList: async (user_id) => {
+    // If no user_id is provided, throw an error
+    if (!user_id) {
+        throw new Error("The user_id has not been specified.");
+    }
+
+    if (typeof user_id !== "number") {
+        throw new Error("Wrong type argument.");
+    }
+
+    try {
+         // Get the user from the database
+        const user = await User.findOne({ user_id }).select({ game_list: 1});
+        
+        // If the user does not exist, throw an error
+        if (!user) {
+            throw new Error("Your request could not be processed, please check again.");
+        }
+
+        // Get the user's game list from the database
+        const gameList = await Game.find({ game_id: { $in: user.game_list } }).select({ game_id: 1, cover: 1, title: 1 });
+
+        // Return the game list along with any other additional information
+        return gameList;
+
+    } catch(e) {
+        throw new Error(`An error has occured: ${e.message}`);
+    }
+  },
+
+  addGameToList: async (user_id, game_id) => {
+    if (!user_id) {
+        throw new Error("No user_id specified.");
+    }
+
+    if (!game_id) {
+        throw new Error("No game_id specified.");
+    }
+
+    if (typeof game_id != "number" || typeof user_id !== "number") {
+        throw new Error("Arguments must be number.");
+    }
+   
+    try {
+        // Check if the game exist
+        const game = await Game.findOne({ game_id});
+        if (!game) {
+            throw new Error("The game has not been found.");
+        }
+
+        // Update the userGameList
+        const user = await User.findOneAndUpdate( 
+          {user_id},
+          { $addToSet: { game_list: game.game_id } } ,
+          { returnDocument: "after" }
+        );
+
+        if (!user) {
+            throw new Error("The user has not been found.");
+        }
+
+       
+       return "Game added.";
+        
+    } catch(e) {
+      throw new Error(`An error has occured: ${e.message}`);
+    }
+  },
+
+  removeGameToList: async (user_id, game_id) => {
+    if (!user_id) {
+        throw new Error("No user_id specified.");
+    }
+
+    if (!game_id) {
+        throw new Error("No game_id specified.");
+    }
+
+    if (typeof game_id !== "number" || typeof user_id !== "number") {
+        throw new Error("Arguments must be numbers.");
+    }
+
+    try {
+        
+        const game = await Game.findOne({ game_id });
+        if (!game) {
+            throw new Error("The game has not been found.");
+        }
+
+        // Del the game from the list
+        const user = await User.findOneAndUpdate(
+            { user_id }, 
+            { $pull: { game_list: game_id } },
+            { returnDocument: "after" }
+        );
+
+        if (!user) {
+            throw new Error("The user has not been found.");
+        }
+
+        return user.game_list;
+    } catch (e) {
+        throw new Error(`An error has occurred: ${e.message}`);
+    }
+  },
+
+  addComment: async (user_id, comment_content, game_id, parent_id) => {
+    try {
+        // Verifying the user's existence
+        const user = await User.findOne(user_id).selec({ user_id: 1});
+        if (!user) {
+            throw new Error('User not found.');
+        }
+
+        // Verifying the game's existence
+        const game = await Game.findOne({ game_id }).select({ game_id: 1 });
+        if (!game) {
+            throw new Error('Game not found.');
+        }
+
+        // Create a new comment
+        const newComment = {
+            user_id,
+            content: comment_content,
+            game_id,
+            parent_id,
+        };
+
+        // Save it in the bd
+        const response = await Comment.create(newComment);
+
+        // Return the response
+        return "Comment has been created";
+    } catch(e) {
+      throw new Error(`An error has occurred: ${e.message}`);
+    }
+  },
+
+  delComment: async (user_id, game_id, comment_id) => {
+
+   try {
+      if (!user_id || !game_id || !comment_id) throw new Error("Arguments missing.");
+
+      // Check if the user exists in the database
+      const user = await User.findOne(user_id).selec({ user_id: 1});
+      if (!user) {
+          throw new Error("Resource not found.");
+      }
+
+      // Check if the game exists in the database
+      const game = await Game.findOne({ game_id }).select({ game_id: 1 });
+      if (!game) {
+          throw new Error("Game not found.");
+      }
+
+      // Fetch all comments of the game and verify the comment exists
+      await Comment.findOneAndUpdate({comment_id});
+
+      return "Comment has been deleted."
+
+   } catch(e) {
+      throw new Error(`An error has occurred: ${e.message}`);
+   }
+
+  },
+
+  fetchGameComments: async (game_id, page_number) => {
+    // Vérification que les paramètres sont définis
+    if (!game_id) {
+        throw new Error("Game Id not specified.");
+    }
+
+    if (!page_number) {
+        throw new Error("Page number not specified.");
+    }
+
+
+    try {
+        // Check if game exist
+        const game = await Game.findOne({game_id}).select({ game_id: 1 });
+        if (!game) {
+            throw new Error(`Game not found.`);
+        }
+
+        const gameComments = await Comment.find({ game_id }).skip( ( page_number - 1) * 10 ).limit(10);
+
+        return gameComments;
+    } catch (e) {
+      throw new Error(`An error has occurred: ${e.message}`);
+    }
+}
+
+}
+
+  
 
 
   module.exports = apiFunctions;

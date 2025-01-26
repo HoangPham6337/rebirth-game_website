@@ -45,9 +45,6 @@ app.use(cookieParser("REMOVED")); // Makes it easier to handle cookies
 const refreshAccesToken = (req, res, next) => {
   const refreshToken = req.signedCookies.refreshToken;
  
-  console.log("Les cookies signé: ",req.signedCookies);
-  console.log("Les cookies non signés: ", req.cookie);
-
   if (!refreshToken) return res.status(401).json({ message:'Refresh Token missing.' ,redirectUrl: '/login', removeAccessToken:true}); 
 
   try {
@@ -79,7 +76,6 @@ const refreshAccesToken = (req, res, next) => {
               next();
 
             } catch (e) {
-                console.error('Error during the user fetching: ', e);
                 res.status(500).json({ message:'Error has occured during the process.' ,status: 500, timestamp: new Date().toString()}); 
             }
           } 
@@ -131,7 +127,6 @@ const verifyToken = (req, res, next) => {
       // Check and decoded the accesToken
       const decoded_data = jwt.verify(accessToken, process.env.ACCES_JWT_SECRET);
       
-      console.log("Données decoded du jwt: ",decoded_data);
       // Add the user's datas in the request
       req.user =  decoded_data;
       next(); // Goes to the next middleware or route.
@@ -467,7 +462,7 @@ app.post('/auth/change_password', verifyToken, async (req,res)=>{
 });
 
 app.post('/auth/del_account', verifyToken, async (req, res) => {
-  const user_id = Number(req.user.user_id);
+  const user_id = Number(req.user?.user_id);
   const attempt_pass = req.user_pass;
 
   if (!user_id) return res.status(400).json({message: 'No user id specified.', status: 400, timestamp: new Date().toString()});
@@ -476,7 +471,7 @@ app.post('/auth/del_account', verifyToken, async (req, res) => {
 
   try {
       // Call the delUser function to delete the user
-      const response = await utils.delUser(user_id, attempt_pass);
+      const response = await apiFunctions.delUser(user_id, attempt_pass);
 
       // Send a successful response
       res.status(200).json({data:response});
@@ -531,7 +526,7 @@ app.post('/auth/register', async (req,res)=>{
 
 
 app.get('/user/account', verifyToken, async (req, res) => {
-  const user_id = Number(req.query.user_id) || req.user.user_id;
+  const user_id = Number(req.query.user_id) || req.user?.user_id;
 
   console.log("user_id valeur:", user_id);
   if (!user_id) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
@@ -566,9 +561,118 @@ app.post('/user/registration_finalization', async (req, res) =>{
   } catch (e) {
 
   }
-})
+});
+
+app.get('/gamelist/:user_id?', verifyToken, async (req, res) => {
+  let user_id = Number(req.params.user_id);  // Retrieving user_id from the route parameters
+
+  // If user_id is not provided in the parameters, use the user_id from the token
+  if (!user_id) user_id = req.user?.user_id;
+
+  try {
+      // Call the getUserGameList function
+      const userGameList = await apiFunctions.getUserGameList(user_id);   
+
+      // Send the response back with the game list
+      res.status(200).json({data: userGameList, ...checkIfNewAccessToken(req)});
+
+  } catch (e) {
+      // Send the error response
+      res.status(500).json({
+          message: e.message,
+          status: 500,
+          timestamp: new Date().toString(),
+      });
+  }
+
+});
 
 
+app.post('/gamelist/add_game', verifyToken, async (req,res)=>{
+  const user_id = req.user?.user_id;
+  const game_id = Number(req.body.game_id);
+
+  if (!user_id || !game_id) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
+
+  try {
+      const response = await apiFunctions.addGameToList(user_id, game_id);
+      res.json({data:response, ...checkIfNewAccessToken(req)});
+  } catch (e) {
+      res.status(500).json({ message: e.message, status: 500, timestamp:new Date().toString() });
+  }
+ 
+});
+
+app.post('/gamelist/del_game', verifyToken, async (req,res)=>{
+  const user_id = req.user?.user_id;
+  const game_id = Number(req.body.game_id);
+
+  if (!user_id || !game_id) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
+
+  try {
+      const response = await apiFunctions.removeGameToList(user_id, game_id);
+      res.status(200).json({data:response, ...checkIfNewAccessToken(req)});
+  } catch (e) {
+      res.status(500).json({ message: e.message, status: 500, timestamp:new Date().toString() });
+  }
+ 
+});
+
+app.post('/game/add_comment', verifyToken, checkCommentCompliance, async (req,res)=>{
+  const user_id = req.user.user_id;
+  const comment_content = String(req.body.comment_content);
+  const game_id=Number(req.body.game_id);
+  const parent_id = Number(req.body.parent_id) || 0; // 0 if parent_id is undefined.
+
+  try {
+      const response = await apiFunctions.addComment(user_id, comment_content, game_id, parent_id);
+      res.json(response);
+  } catch (e) {
+      res.status(500).json({
+          message: e.message,
+          status: 500,
+          timestamp: new Date().toString(),
+      });
+  }
+  
+});
+
+app.post('/game/del_comment', verifyToken, async (req,res)=>{
+  const user_id = req.user.user_id;
+  const comment_id = Number(req.body.comment_id);
+  const game_id=Number(req.body.game_id);
+
+  if (!user_id || !comment_id || !game_id) return  res.status(400).json({message: "Some arguments are missing.", status:400, timestamp: new Date().toString()});
+
+  try {
+      const response = await apiFunctions.delComment(user_id, game_id, comment_id);
+      return res.status(200).json({data:response, ...checkIfNewAccessToken(req)});
+  } catch (e) {
+    res.status(500).json({
+      message: e.message,
+      status: 500,
+      timestamp: new Date().toString(),
+  });
+  }
+  
+});
+
+app.get('/game/fetch_comments', async (req,res)=>{
+  const game_id = Number(req.query.game_id);
+  const page_number = Number(req.query.page_number || 1);
+  
+  try {
+      const response = await apiFunctions.fetchGameComments(game_id, page_number);
+      res.json({data:response, ...checkIfNewAccessToken(req)});
+  } catch (e) {
+    res.status(500).json({
+      message: e.message,
+      status: 500,
+      timestamp: new Date().toString(),
+  });
+  }
+
+});
 
 
 

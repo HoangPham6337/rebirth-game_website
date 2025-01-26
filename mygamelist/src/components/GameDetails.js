@@ -1,21 +1,64 @@
 import React, { useEffect, useState } from "react";
 import "./GameDetails.css";
 import Commentaire from "./Commentaires.js";
+import fetchWrapper from "../fetchWrapper.js";
+import { jwtDecode } from "jwt-decode";
 
 function GameDetails({ game, onBack, added: initiallyAdded }) {
   const [artwork, setArtwork] = useState(null);
   const [video, setVideo] = useState(null);
   const [added, setAdded] = useState(initiallyAdded);
 
-  useEffect(() => {
-    // Vérification si le jeu est déjà dans les favoris
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    const isGameInFavorites = currentFavorites.some((fav) => fav.game_id === game.game_id);
-    setAdded(isGameInFavorites);
-  }, [game]);
+  const accessToken = localStorage.getItem('accessToken');
+  const accesTokenData = jwtDecode(accessToken);
+  const user_id = accesTokenData.user_id;
 
-  const handleAddToFavorites = () => {
+
+   useEffect(() => {
+     const checkIfGameInFavorites = async () => {
+    try {
+     
+      const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
+  
+      if (response.ok) {
+        const responseBody = await response?.json();
+        const currentFavorites = responseBody?.data;
+        const isGameInFavorites = currentFavorites.some((fav) => fav.game_id === game.game_id);
+        setAdded(isGameInFavorites);
+      }
+  
+    } catch (e) {
+        console.error("An error has occured: ",e.message);
+    }
+  
+     }
+  
+     checkIfGameInFavorites();
+    }, [game]);
+
+  const handleAddToFavorites = async () => {
+    
     const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      const data = { 
+        user_id,
+        game_id:game.game_id 
+      } 
+    
+      
+       try {
+          const response = await fetchWrapper("http://localhost:5001/gamelist/add_game", "POST", true, data);
+    
+          if (response.ok) {
+            console.log("jeu ajouté.");
+          } else {
+            throw new Error("Problem encountered during list update");
+          }
+          
+    
+       } catch (e) {
+          console.error("An error has occured: ",e.message);
+       }
     if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
       const updatedFavorites = [...currentFavorites, game];
       localStorage.setItem("favorites", JSON.stringify(updatedFavorites));

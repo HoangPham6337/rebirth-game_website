@@ -149,7 +149,7 @@ function Home() {
   const handleFavoritesClick = () => {
     const isAuthenticated = localStorage.getItem("isAuthenticated");
 
-    if (isAuthenticated === "true") {
+    if (isConnected) {
       navigate("/favorites"); // Redirige vers la page des favoris si l'utilisateur est connecté
     } else {
       navigate("/register"); // Redirige vers la page d'inscription sinon
