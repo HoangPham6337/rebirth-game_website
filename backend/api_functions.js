@@ -97,6 +97,8 @@ const apiFunctions = {
     return transformedGame;
   },
 
+
+
   getAutocomplete: async (query, limit = 10) => {
     try {
       if (!query || typeof query !== "string") {
@@ -112,14 +114,54 @@ const apiFunctions = {
           { publishers: { $regex: regex } },
         ],
       })
-        .limit(Number(limit))
+        .limit(Number(limit) * 5) // On récupère plus de résultats pour avoir des choix après filtrage
         .select("title developers publishers -_id");
   
-      return suggestions.length > 0 ? suggestions : [];
+      if (!suggestions.length) {
+        return [];
+      }
+  
+      // Crée un tableau avec les éditeurs et développeurs uniques par combinaison (titre + éditeur/développeur)
+      const seenCombinations = new Set();
+  
+      const filteredSuggestions = suggestions.filter((suggestion) => {
+        const firstDeveloper = Array.isArray(suggestion.developers) && suggestion.developers.length > 0
+          ? suggestion.developers[0]
+          : null;
+  
+        const firstPublisher = Array.isArray(suggestion.publishers) && suggestion.publishers.length > 0
+          ? suggestion.publishers[0]
+          : null;
+  
+        // Génère une clé unique basée sur le titre, le développeur et l'éditeur
+        const combinationKey = `${suggestion.title}_${firstDeveloper || ""}_${firstPublisher || ""}`;
+  
+        // Vérifie si la combinaison a déjà été vue
+        if (seenCombinations.has(combinationKey)) {
+          return false; // Exclut cet élément
+        }
+  
+        // Ajoute la combinaison au set des éléments vus
+        seenCombinations.add(combinationKey);
+  
+        // Conserve cet élément dans les résultats
+        return true;
+      });
+  
+      // Retourne uniquement jusqu'à `limit` résultats après le filtrage
+      return filteredSuggestions.slice(0, limit).map((suggestion) => ({
+        title: suggestion.title,
+        developers: Array.isArray(suggestion.developers) ? suggestion.developers[0] : suggestion.developers,
+        publishers: Array.isArray(suggestion.publishers) ? suggestion.publishers[0] : suggestion.publishers,
+      }));
     } catch (error) {
       throw new Error(`Erreur lors de l'autocomplétion : ${error.message}`);
     }
   },
+  
+  
+
+  
 
   getFilters: async () => {
     try {

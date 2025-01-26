@@ -27,15 +27,26 @@ Rebirth/
 │   ├── Aperçu : Contient des scripts avancés pour la collecte de données, incluant le support multilingue et la traduction des données.
 │   └── Inclut des outils pour nettoyer, traduire et traiter les données de jeux à partir de l'API IGDB.
 ├── backend/                         
+│   ├── .gitignore                   # Fichier pour exclure des fichiers/dossiers du contrôle de version Git
 │   ├── GamesDATA.json               # Fichier JSON contenant les données des jeux
 │   ├── api.js                       # Fichier principal pour les routes API
+│   ├── api_functions.js             # Fichier contenant les fonctions principales utilisées par l'API
+│   ├── genUser.js                   # Script pour générer des utilisateurs fictifs
 │   ├── index.js                     # Script pour importer des données JSON dans MongoDB
+│   ├── jest.config.js               # Configuration de Jest pour les tests
 │   ├── package.json                 # Fichier de configuration des dépendances backend
-│   ├── package-lock.json            
-│   ├── .gitignore                   
-│   └── models/                      # Modèles Mongoose pour MongoDB
-│       ├── Game.js                  # Schéma pour les données de jeux
-│       └── filters.js               # Schéma pour les filtres de recherche
+│   ├── package-lock.json            # Fichier de verrouillage des dépendances backend
+│   ├── secret_keys.env              # Fichier contenant les clés secrètes (JWT, etc.)
+│   ├── models/                      # Modèles Mongoose pour MongoDB
+│   │   ├── Comment.js               # Schéma pour les commentaires
+│   │   ├── Game.js                  # Schéma pour les données de jeux
+│   │   ├── User.js                  # Schéma pour les utilisateurs
+│   │   └── filters.js               # Schéma pour les filtres de recherche
+│   ├── _tests_/                     # Dossier contenant les tests
+│   │   ├── integration/             
+│   │   │   └── app.test.js          # Tests d'intégration pour les fonctionnalités globales
+│   │   └── unit/                    
+│   │       └── unit_test.test.js    # Tests unitaires pour des fonctions spécifiques                
 ├── mygamelist
 │   ├── README.
 │   ├── babel.config.
