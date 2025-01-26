@@ -23,7 +23,7 @@ const corsOptions = {
 };
 
 //  Load the environment file containing the secret keys.
-dotenv.config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
+dotenv.config({ path: './rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
 
 // JWT Config
 const options = {
@@ -185,6 +185,8 @@ app.get("/top_rated_by_field", async (req, res) => {
   }
 });
 
+
+
 app.get("/filters", async (req, res) => {
   try {
     const filters = await apiFunctions.getFilters();
@@ -193,6 +195,7 @@ app.get("/filters", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
+
 
 app.get("/search_game", async (req, res) => {
   try {
@@ -212,12 +215,29 @@ app.get("/game/:game_id", async (req, res) => {
   }
 });
 
+
 app.get("/most_recent_games", async (req, res) => {
   try {
     const games = await apiFunctions.getMostRecentGames(req.query.page_number);
     res.status(200).json(games);
   } catch (error) {
     res.status(500).json({ error: `Erreur lors de la récupération des jeux récents : ${error.message}` });
+  }
+});
+
+app.get("/autocomplete", async (req, res) => {
+  const { query, limit = 10 } = req.query;
+
+  if (!query || query.trim() === "") {
+    return res.status(400).json({ error: "Le paramètre 'query' est requis." });
+  }
+
+  try {
+    const suggestions = await apiFunctions.getAutocomplete(query, limit);
+    res.status(200).json(suggestions || []); // Toujours retourner un tableau
+  } catch (error) {
+    console.error(`Erreur lors de l'autocomplétion : ${error.message}`);
+    res.status(500).json({ error: "Erreur interne du serveur." });
   }
 });
 
@@ -556,8 +576,6 @@ app.get('/game/fetch_comments', async (req,res)=>{
   }
 
 });
-
-
 
 
 
