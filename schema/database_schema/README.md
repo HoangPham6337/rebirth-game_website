@@ -1,15 +1,15 @@
-# Database Schema
+# Schéma de Base de Données
 
-This folder contains the database design files for the project. The database schema defines the structure and relationships between the entities used in the system.
+Ce dossier contient les fichiers de conception de la base de données pour le projet. Le schéma de base de données définit la structure et les relations entre les entités utilisées dans le système.
 
-## Files
+## Fichiers
 
 1. **`database_schema.drawio`**  
-   The editable schema file created with [Draw.io](https://app.diagrams.net/). Use this file for any updates or modifications to the database schema.
+   Le fichier de schéma modifiable créé avec [Draw.io](https://app.diagrams.net/). Utilisez ce fichier pour effectuer des mises à jour ou des modifications au schéma de base de données.
 
 2. **`database_schema.png`**  
-   A PNG image rendering of the database schema for quick reference or review.
+   Une version rendue en image PNG du schéma de base de données pour une consultation rapide ou une révision.
 
-## How to Use
-- **View**: Open `database_schema.png` to quickly understand the structure of the database.
-- **Edit**: Use a compatible tool like Draw.io or diagrams.net to open and modify `database_schema.drawio`.
+## Comment Utiliser
+- **Consulter** : Ouvrez `database_schema.png` pour comprendre rapidement la structure de la base de données.
+- **Modifier** : Utilisez un outil compatible comme Draw.io ou diagrams.net pour ouvrir et modifier `database_schema.drawio`.

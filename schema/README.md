@@ -1,23 +1,23 @@
-# Project Documentation
+# Documentation du Projet
 
-This repository contains the core schemas and diagrams for the project, covering both database structures and sequence flows. These assets are organized into dedicated folders for easy navigation.
+Ce dépôt contient les schémas principaux et les diagrammes du projet, couvrant à la fois les structures de base de données et les flux de séquence. Ces ressources sont organisées dans des dossiers dédiés pour une navigation facile.
 
-## Folder Structure
+## Structure des Dossiers
 
 ### 1. `database_schema`
-This folder contains the database design for the project. It includes:
-- **`database_schema.drawio`**: The editable Draw.io file for the database schema.
-- **`database_schema.png`**: The rendered PNG image of the database schema.
+Ce dossier contient la conception de la base de données pour le projet. Il inclut :
+- **`database_schema.drawio`** : Le fichier modifiable Draw.io pour le schéma de la base de données.
+- **`database_schema.png`** : L'image PNG rendue du schéma de la base de données.
 
 ### 2. `sequence_schema`
-This folder includes the source code and images for sequence diagrams created using [SequenceDiagram.org](https://sequencediagram.org/). It contains:
-- `.txt` files: Source code for the sequence diagrams.
-- `.png` files: Rendered images of the sequence diagrams.
+Ce dossier inclut le code source et les images pour les diagrammes de séquence créés avec [SequenceDiagram.org](https://sequencediagram.org/). Il contient :
+- Fichiers `.txt` : Code source des diagrammes de séquence.
+- Fichiers `.png` : Images rendues des diagrammes de séquence.
 
-### How to Use
-1. For database editing or viewing:
-   - Use the Draw.io file in the `database_schema` folder for modifications.
-   - Refer to the PNG file for a quick view of the schema.
-2. For sequence diagrams:
-   - Use the `.txt` files in the `sequence_schema` folder to update or recreate diagrams on SequenceDiagram.org.
-   - Check the `.png` files for the rendered diagrams.
+### Comment Utiliser
+1. Pour éditer ou consulter la base de données :
+   - Utilisez le fichier Draw.io dans le dossier `database_schema` pour les modifications.
+   - Référez-vous au fichier PNG pour une vue rapide du schéma.
+2. Pour les diagrammes de séquence :
+   - Utilisez les fichiers `.txt` dans le dossier `sequence_schema` pour mettre à jour ou recréer les diagrammes sur SequenceDiagram.org.
+   - Consultez les fichiers `.png` pour les diagrammes rendus.
