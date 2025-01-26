@@ -430,11 +430,10 @@ app.get('/user/account', verifyToken, async (req, res) => {
 
 app.post('/user/registration_finalization', async (req, res) =>{
   const {registrationToken} = req.body;
-
+ 
   if (!registrationToken) return res.status(400).json({message: "Argument missing.", status: 400, timestamp: new Date().toDateString()});
 
   try {
-    console.log(registrationToken);
 
      await apiFunctions.finalizeRegistration(registrationToken);
 

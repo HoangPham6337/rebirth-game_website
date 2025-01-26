@@ -484,7 +484,10 @@ finalizeRegistration: async (registrationToken) => {
   try {
     const updateUser = await User.findOneAndUpdate(
       { registrationToken },
-      { $unset: { registrationToken: "" }},
+      { $unset: {
+          registrationToken: "",
+          deletionDate: ""
+       }},
       { new: true }
     );
 

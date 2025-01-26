@@ -78,8 +78,8 @@ function LoginPage() {
   const checkRegistrationFinalization = useCallback( async () => {
     try {
       const queryParams = new URLSearchParams(window.location.search);
-      const registrationToken = queryParams.get('registrationToken');
-
+      const registrationToken = queryParams.get('token');
+      
       if (registrationToken) {
         const response = await fetchWrapper("http://localhost:5001/user/registration_finalization", "POST", false, {registrationToken});
 
