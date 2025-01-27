@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./SearchBar.css";
+import fetchWrapper from "../fetchWrapper.js";
+import { jwtDecode } from "jwt-decode";
 
 const SearchBar = ({ images, onGameSelect }) => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -284,29 +286,75 @@ useEffect(() => {
   }, []);
 
   const [favorites, setFavorites] = useState([]);
+
+  const accessToken = localStorage.getItem('accessToken');
+  let accesTokenData;
+  if (accessToken) {
+    accesTokenData = jwtDecode(accessToken);
+  }
+  const user_id = accesTokenData?.user_id;
   
   useEffect(() => {
-    // Load favorites from localStorage
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    setFavorites(currentFavorites);
+      const checkIfGameInFavorites = async () => {
+        try {
+        
+          const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
+      
+          if (response.ok) {
+            const responseBody = await response?.json();
+            const currentFavorites = responseBody?.data;
+            setFavorites(currentFavorites);
+          }
+        } catch (e) {
+            console.error("An error has occured: ",e.message);
+        }
+    
+      }
+    
+       checkIfGameInFavorites();
   }, []);
 
-  const handleAddToFavorites = (game, event) => {
-    event.preventDefault(); // Empêche la redirection ou tout autre comportement par défaut
-    event.stopPropagation(); // Empêche la propagation de l'événement pour que le parent ne soit pas affecté
-    
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
-      const updatedFavorites = [...currentFavorites, game];
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
-      setFavorites(updatedFavorites);
+
+
+  const handleAddToFavorites = async (game, event) => {
+    event.preventDefault(); // Empêche l'action par défaut (ex. navigation)
+    event.stopPropagation(); // Empêche la propagation de l'événement aux éléments parents
+  
+    try {
+      const data = {
+        game_id: game.game_id,
+        user_id
+        // Ajoutez d'autres propriétés nécessaires si besoin
+      };
+  
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/add_game",
+        "POST",
+        true,
+        data
+      );
+  
+      if (response.ok) {
+        const updatedFavorites = [...favorites, game];
+        setFavorites(updatedFavorites);
+        localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+      } else {
+        console.error("Erreur lors de l'ajout du jeu aux favoris");
+      }
+    } catch (error) {
+      console.error("Erreur lors de la gestion des favoris :", error);
     }
   };
   
+  
+  
+
 
   const isFavorite = (gameId) => {
     return favorites.some((fav) => fav.game_id === gameId);
   };
+  
+
   return (
     <div className="search-page">
       {isMobile && (
@@ -402,13 +450,16 @@ useEffect(() => {
       <img
         src={image.cover.original}
         alt={image.title}
-        onClick={(e) => e.stopPropagation()}  // Prevent game selection when clicking on the image
+        // No onClick here for the image, to allow game selection
       />
       {/* Add to favorites button */}
       {(isSearchActive || !isNoResults) && (
         <button
           className={`add-button ${isFavorite(image.game_id) ? 'added' : ''}`}
-          onClick={(e) => handleAddToFavorites(image, e)}  // Add to favorites
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent game selection when clicking on the favorite button
+            handleAddToFavorites(image, e); // Add to favorites
+          }}
           disabled={isFavorite(image.game_id)}
           type="button"
         >
@@ -433,6 +484,8 @@ useEffect(() => {
       )}
     </div>
   </div>
+  
+  
   ))}
 </div>
 

@@ -4,6 +4,7 @@ import "./Home.css";
 import SearchBar from "./SearchBar.js";
 import Carousel from "./Carousel.js";
 import GameDetails from "./GameDetails.js";
+import fetchWrapper from '../fetchWrapper.js'
 
 // Fonction pour récupérer les jeux par genre depuis l'API
 const fetchTopRatedGamesByField = async (field, value) => {
@@ -32,7 +33,8 @@ function Home() {
   const logoRef = useRef(null);
   const navigate = useNavigate();
   const timeoutId = useRef(null);
-
+  
+  
   // Fonction pour afficher ou cacher le pop-up
   const handleMouseToggle = (visible) => {
     if (visible) {
@@ -103,7 +105,27 @@ function Home() {
   ];
 
   const genresToShow = showAllRankings ? genresList : genresList.slice(0, 3);
+  
+  const [isConnected, setIsConnected] = useState(false);
 
+  useEffect (() => {
+    const checkIfIsAuthenticated = async () => {
+      const response = await fetchWrapper("http://localhost:5001/auth/status", "GET", true);
+      const responseBody = await response?.json();
+      
+      if (responseBody?.isConnected) {
+        setIsConnected(true);
+      } else {
+        setIsConnected(false);
+      }
+
+      if (responseBody?.newAccessToken) {
+        localStorage.setItem('accessToken', responseBody?.newAccessToken);
+      }
+    }
+
+    checkIfIsAuthenticated();
+  }, [])
   if (selectedGame) {
     return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
@@ -127,7 +149,7 @@ function Home() {
   const handleFavoritesClick = () => {
     const isAuthenticated = localStorage.getItem("isAuthenticated");
 
-    if (isAuthenticated === "true") {
+    if (isConnected) {
       navigate("/favorites"); // Redirige vers la page des favoris si l'utilisateur est connecté
     } else {
       navigate("/register"); // Redirige vers la page d'inscription sinon
@@ -172,7 +194,7 @@ function Home() {
             <span className="nav-text">Favoris</span>
             <img src="/images/favorite.svg" alt="Favoris" className="icon responsive-only" />
           </button>
-          <Link to="/login" className="nav-item">
+          <Link to={isConnected ? "/account" : "/login"} className="nav-item">
             <span className="nav-text">Compte</span>
             <img src="/images/profile.svg" alt="Compte" className="icon responsive-only" />
           </Link>
@@ -230,9 +252,8 @@ function Home() {
             </ul>
           </div>
           <div className="footer-socials">
-            <a href="https://facebook.com" target="_blank" className="social-icon">Facebook</a>
-            <a href="https://twitter.com" target="_blank" className="social-icon">Twitter</a>
-            <a href="https://instagram.com" target="_blank" className="social-icon">Instagram</a>
+            <a href="mailto:gameverse.service@gmail.com" className="social-icon">gameverse.service@gmail.com</a>
+            
           </div>
         </div>
         <div className="footer-bottom">

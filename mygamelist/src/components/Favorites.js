@@ -2,40 +2,122 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "./Favorites.css";
 import GameDetails from "./GameDetails.js";
+import fetchWrapper from "../fetchWrapper.js";
+import { jwtDecode } from "jwt-decode";
 
 const Favorites = () => {
   const [favorites, setFavorites] = useState([]);
   const [selectedGame, setSelectedGame] = useState(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    const favoritesWithIds = storedFavorites.map((game, index) => ({
-      ...game,
-      id: game.id || `temp-id-${index}`,
-    }));
-    setFavorites(favoritesWithIds);
-  }, []);
+  // Décodage du token pour récupérer l'utilisateur connecté
+  const accessToken = localStorage.getItem("accessToken");
+  let accesTokenData = null;
+  if (accessToken) {
+    try {
+      accesTokenData = jwtDecode(accessToken);
+    } catch (e) {
+      console.error("Erreur de décodage du token:", e.message);
+    }
+  }
+  const user_id = accesTokenData?.user_id;
 
-  const handleRemoveFavorite = (gameId) => {
-    const updatedFavorites = favorites.filter((game) => game.id !== gameId);
-    setFavorites(updatedFavorites);
-    localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+  
+  // Récupérer les favoris depuis l'API
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      if (!user_id) {
+        console.error("L'identifiant utilisateur n'est pas défini.");
+        return;
+      }
+
+      try {
+        const response = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          { user_id } // Passer le user_id en paramètre
+        );
+
+        if (response.ok) {
+          const responseBody = await response.json();
+          setFavorites(responseBody?.data || []);
+        } else {
+          console.error(
+            `Erreur lors de la récupération des favoris: ${response.statusText}`
+          );
+        }
+      } catch (e) {
+        console.error("Une erreur est survenue :", e.message);
+      }
+    };
+
+    fetchFavorites();
+  }, [user_id]);
+
+  
+
+  // Suppression d'un favori
+  const handleRemoveFavorite = async (gameId) => {
+    if (!user_id) {
+      console.error("L'identifiant utilisateur n'est pas défini.");
+      return;
+    }
+
+    const data = {
+      user_id,
+      game_id: gameId,
+    };
+
+    try {
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/del_game",
+        "POST",
+        true,
+        data
+      );
+
+      if (response.ok) {
+        const requestForData = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          {user_id}
+        );
+
+        if(requestForData.ok) {
+          const requestBody = await requestForData?.json();
+          setFavorites(requestBody?.data || []); // Mettre à jour la liste locale
+        }
+        
+      } else {
+        console.error(
+          `Erreur lors de la suppression du favori: ${response.statusText}`
+        );
+      }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
+    }
   };
 
+  // Sélection d'un jeu pour afficher ses détails
   const handleGameSelect = (game) => {
     setSelectedGame(game);
     window.scrollTo(0, 0);
   };
 
+  // Retour à la liste des favoris
   const handleBack = () => {
     setSelectedGame(null);
   };
 
+  // Rendu des détails d'un jeu si sélectionné
   if (selectedGame) {
     return <GameDetails game={selectedGame} onBack={handleBack} added />;
   }
+  
 
+  // Rendu principal
   return (
     <div className="favorites">
       <button className="back-button" onClick={() => navigate(-1)}>
@@ -63,8 +145,8 @@ const Favorites = () => {
               <p className="favorite-title">{game.title}</p>
               <button
                 onClick={(e) => {
-                  e.stopPropagation(); // Prevent triggering the click event for opening details
-                  handleRemoveFavorite(game.id);
+                  e.stopPropagation(); // Empêche l'ouverture des détails
+                  handleRemoveFavorite(game.game_id);
                 }}
                 className="remove-button"
               >

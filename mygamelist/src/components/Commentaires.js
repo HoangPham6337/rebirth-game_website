@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ProfileOverlay from "./ProfileOverlay.js";
 import "./Commentaires.css";
+import fetchWrapper from "../fetchWrapper.js";
 
 const Commentaires = ({ commentaires, user, onAddComment, onReply, onLike }) => {
   const [newComment, setNewComment] = useState("");
@@ -9,15 +10,39 @@ const Commentaires = ({ commentaires, user, onAddComment, onReply, onLike }) => 
   const [visibleReplies, setVisibleReplies] = useState({});
   const [replyText, setReplyText] = useState({});
 
-  const handleAddComment = () => {
-    if (!user) {
-      alert("Vous devez être connecté pour ajouter un commentaire.");
-      return;
-    }
-    if (newComment.trim() !== "") {
-      onAddComment(newComment);
-      setNewComment("");
-    }
+  const handleAddComment = async () => {
+    // if (!user) {
+    //   alert("Vous devez être connecté pour ajouter un commentaire.");
+    //   return;
+    // }
+  
+    // if (newComment.trim() === "") {
+    //   alert("Le commentaire ne peut pas être vide.");
+    //   return;
+    // }
+  
+    // const data = {
+    //   user_id: user.user_id,
+    //   comment_content: newComment,
+    //   game_id: game.game_id,
+    //   parent_id: 0,
+    // };
+  
+    // try {
+    //   const response = await fetchWrapper("http://localhost:5001/game/add_comment", "POST", true, data);
+  
+    //   if (response.ok) {
+    //     console.log("Commentaire ajouté avec succès.");
+    //     const responseBody = await response.json();
+    //     onAddComment(responseBody.data); 
+    //     setNewComment(""); 
+    //   } else {
+    //     throw new Error("Problème rencontré lors de l'ajout du commentaire.");
+    //   }
+    // } catch (e) {
+    //   console.error("Une erreur est survenue : ", e.message);
+    //   alert("Impossible d'ajouter le commentaire. Veuillez réessayer.");
+    // }
   };
 
   const handleReply = (commentId) => {

@@ -1,5 +1,7 @@
 const mongoose = require("mongoose");
 const fs = require("fs");
+const User = require('./models/User');
+const bcrypt = require('bcrypt');
 
 // Chemin vers ton fichier JSON
 const jsonFilePath = "./GamesDATA.json";
@@ -145,6 +147,32 @@ function isValidDate(date) {
   return !isNaN(Date.parse(date));
 }
 
+const genUser = async () => {
+  try {
+    for (let i = 0; i < 10; i++) {
+      const username = `user_${Math.random().toString(36).substring(7)}`;
+      const hashedPassword = await bcrypt.hash(username, 10);
+
+      const user = {
+        user_id: i + 1, 
+        username,
+        pass: hashedPassword,
+        email: `${username}@gmail.com`,
+        tokens: [],
+        game_list: [], 
+        profile_picture: undefined,
+        bio: "",
+      };
+
+      await User.create(user); 
+      console.log(`${username} créé`);
+    }
+  } catch (e) {
+    console.error("error has occured :", e.message);
+  }
+};
+
+
 // Connexion à MongoDB et exécution
 mongoose
   .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
@@ -154,6 +182,7 @@ mongoose
     await mongoose.connection.db.dropDatabase(); // Suppression de la base
     console.log("📦 Recréation de la base de données...");
     await importData(); // Importer les données JSON et générer les filtres
+    await genUser();
     process.exit(0); // Terminer après le traitement
   })
   .catch((error) => {
