@@ -42,6 +42,9 @@ const Favorites = () => {
         if (response.ok) {
           const responseBody = await response.json();
           setFavorites(responseBody?.data || []);
+          if (responseBody?.newAccessToken) {
+            localStorage.setItem("accessToken", responseBody?.newAccessToken);
+          }
         } else {
           console.error(
             `Erreur lors de la récupération des favoris: ${response.statusText}`
@@ -88,6 +91,9 @@ const Favorites = () => {
         if(requestForData.ok) {
           const requestBody = await requestForData?.json();
           setFavorites(requestBody?.data || []); // Mettre à jour la liste locale
+          if (requestBody.data?.newAccessToken) {
+            localStorage.setItem("accessToken", requestBody.data?.newAccessToken);
+          }
         }
         
       } else {
@@ -101,8 +107,27 @@ const Favorites = () => {
   };
 
   // Sélection d'un jeu pour afficher ses détails
-  const handleGameSelect = (game) => {
-    setSelectedGame(game);
+  const handleGameSelect = async (game) => {
+    // setSelectedGame(game);
+    try {
+      // Fetch game details using the game_id from the backend
+      const response = await fetchWrapper(
+        `http://localhost:5001/game/${game.game_id}`,
+        "GET",
+        true
+      );
+  
+      if (response.ok) {
+        const detailedGame = await response.json();
+        setSelectedGame(detailedGame); // Set the detailed game in state
+      } else {
+        console.error(
+          `Erreur lors de la récupération des détails du jeu: ${response.statusText}`
+        );
+      }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
+    }
     window.scrollTo(0, 0);
   };
 
@@ -113,6 +138,7 @@ const Favorites = () => {
 
   // Rendu des détails d'un jeu si sélectionné
   if (selectedGame) {
+    console.log(selectedGame)
     return <GameDetails game={selectedGame} onBack={handleBack} added />;
   }
   

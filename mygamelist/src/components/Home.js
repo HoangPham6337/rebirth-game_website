@@ -127,6 +127,7 @@ function Home() {
     checkIfIsAuthenticated();
   }, [])
   if (selectedGame) {
+    console.log(selectedGame);
     return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
 

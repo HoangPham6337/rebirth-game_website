@@ -85,6 +85,11 @@ function LoginPage() {
         if (response.ok) {
           localStorage.removeItem('registrationProcessus');
           console.log("Inscription finalisée.");
+
+          queryParams.delete('token');
+          // const newUrl = `${window.location.pathname}?${queryParams.toString()}`;
+          const newUrl = '/login';
+          window.history.replaceState(null, '', newUrl);
         }
       }
     } catch (e) {

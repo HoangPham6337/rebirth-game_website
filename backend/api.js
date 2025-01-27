@@ -23,7 +23,7 @@ const corsOptions = {
 };
 
 //  Load the environment file containing the secret keys.
-dotenv.config({ path: '/Users/MikaAT/Desktop/rebirth/rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
+dotenv.config({ path: '/home/tom-maverick/Documents/03_GitHub/USPN/sae_autonomous/group-project/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
 
 // JWT Config
 const options = {
