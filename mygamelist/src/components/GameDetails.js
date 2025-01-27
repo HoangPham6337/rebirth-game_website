@@ -58,6 +58,39 @@ function GameDetails({ game, onBack, added: initiallyAdded }) {
         console.error("An error has occurred: ", e.message);
       }
     };
+
+     const handleRemoveFavorites = async () => {
+        if (!user_id) {
+          console.error("L'identifiant utilisateur n'est pas défini.");
+          return;
+        }
+    
+        const data = {
+          user_id,
+          game_id: game.game_id
+        };
+    
+        try {
+          const response = await fetchWrapper(
+            "http://localhost:5001/gamelist/del_game",
+            "POST",
+            true,
+            data
+          );
+    
+          if (response.ok) {
+
+            setAdded(false);
+            
+          } else {
+            console.error(
+              `Erreur lors de la suppression du favori: ${response.statusText}`
+            );
+          }
+        } catch (e) {
+          console.error("Une erreur est survenue :", e.message);
+        }
+      };
     
 
   useEffect(() => {
@@ -120,8 +153,8 @@ function GameDetails({ game, onBack, added: initiallyAdded }) {
         />
         <button
           className={`add-button ${added ? 'added' : ''}`}
-          onClick={handleAddToFavorites}
-          disabled={added}
+          onClick={added ? handleRemoveFavorites : handleAddToFavorites}
+          
         >
           {added ? 'Ajouté' : (
             <svg
