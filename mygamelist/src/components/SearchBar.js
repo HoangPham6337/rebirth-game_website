@@ -345,8 +345,52 @@ useEffect(() => {
       console.error("Erreur lors de la gestion des favoris :", error);
     }
   };
-  
-  
+
+  const handleRemoveFavorites = async (game) => {
+    if (!user_id) {
+      console.error("L'identifiant utilisateur n'est pas défini.");
+      return;
+    }
+
+    const data = {
+      user_id,
+      game_id: game.game_id
+    };
+
+    try {
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/del_game",
+        "POST",
+        true,
+        data
+      );
+
+      if (response.ok) {
+        const requestForData = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          {user_id}
+        );
+
+
+        if(requestForData.ok) {
+          const requestBody = await requestForData?.json();
+          setFavorites(requestBody?.data || []); // Mettre à jour la liste locale
+          if (requestBody.data?.newAccessToken) {
+            localStorage.setItem("accessToken", requestBody.data?.newAccessToken);
+          }
+        }
+        
+      } else {
+        console.error(
+          `Erreur lors de la suppression du favori: ${response.statusText}`
+        );
+      }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
+    }
+  };
   
 
 
@@ -458,9 +502,8 @@ useEffect(() => {
           className={`add-button ${isFavorite(image.game_id) ? 'added' : ''}`}
           onClick={(e) => {
             e.stopPropagation(); // Prevent game selection when clicking on the favorite button
-            handleAddToFavorites(image, e); // Add to favorites
+            isFavorite(image.game_id) ? handleRemoveFavorites(image, e) : handleAddToFavorites(image, e); // Add to favorites
           }}
-          disabled={isFavorite(image.game_id)}
           type="button"
         >
           {isFavorite(image.game_id) ? 'Ajouté' : (
