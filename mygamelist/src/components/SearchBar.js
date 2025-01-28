@@ -392,6 +392,7 @@ useEffect(() => {
     }
   };
   
+  
 
 
   const isFavorite = (gameId) => {

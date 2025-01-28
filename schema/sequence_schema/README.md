@@ -1,24 +1,23 @@
-# Sequence Diagram Source Code
+# Code Source des Diagrammes de Séquence
 
-This repository contains the source code files used for creating sequence diagrams using the online tool [SequenceDiagram.org](https://sequencediagram.org/). 
+Ce dépôt contient les fichiers source utilisés pour créer des diagrammes de séquence avec l'outil en ligne [SequenceDiagram.org](https://sequencediagram.org/).
 
-These files describe the interactions and flows in the application for specific functionalities.
+Ces fichiers décrivent les interactions et les flux dans l'application pour des fonctionnalités spécifiques.
 
-## Files Overview
+## Aperçu des Fichiers
 
 1. **Game Search.txt**  
-   Contains the sequence diagram source code for the game search functionality, illustrating the flow between the user and the system during the search process.
+   Contient le code source du diagramme de séquence pour la fonctionnalité de recherche de jeux, illustrant le flux entre l'utilisateur et le système pendant le processus de recherche.
 
 2. **User Interaction.txt**  
-   Details the sequence of interactions between the user and the application for various user-facing features like comments and game to list.
+   Détaille la séquence des interactions entre l'utilisateur et l'application pour diverses fonctionnalités destinées aux utilisateurs, comme les commentaires et l'ajout de jeux à une liste.
 
 3. **User Management.txt**  
-   Focuses on account-related functionalities, such as login and registration.
+   Se concentre sur les fonctionnalités liées à la gestion des comptes, telles que la connexion et l'inscription.
 
-## How to Use
+## Comment Utiliser
 
-1. Visit [SequenceDiagram.org](https://sequencediagram.org/).
-2. Open any `.txt` file in a text editor to copy its contents.
-3. Paste the content into the input area of the SequenceDiagram.org editor.
-4. The tool will render the corresponding sequence diagram based on the code provided.
-
+1. Visitez [SequenceDiagram.org](https://sequencediagram.org/).
+2. Ouvrez un fichier `.txt` dans un éditeur de texte pour copier son contenu.
+3. Collez le contenu dans la zone d'entrée de l'éditeur SequenceDiagram.org.
+4. L'outil générera le diagramme de séquence correspondant à partir du code fourni.
