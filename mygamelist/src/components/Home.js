@@ -127,6 +127,7 @@ function Home() {
     checkIfIsAuthenticated();
   }, [])
   if (selectedGame) {
+    console.log(selectedGame);
     return <GameDetails game={selectedGame} onBack={handleBack} />;
   }
 
@@ -252,9 +253,8 @@ function Home() {
             </ul>
           </div>
           <div className="footer-socials">
-            <a href="https://facebook.com" target="_blank" className="social-icon">Facebook</a>
-            <a href="https://twitter.com" target="_blank" className="social-icon">Twitter</a>
-            <a href="https://instagram.com" target="_blank" className="social-icon">Instagram</a>
+            <a href="mailto:gameverse.service@gmail.com" className="social-icon">gameverse.service@gmail.com</a>
+            
           </div>
         </div>
         <div className="footer-bottom">

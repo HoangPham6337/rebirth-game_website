@@ -4,7 +4,7 @@ import fetchWrapper from '../fetchWrapper.js';
 import { jwtDecode } from "jwt-decode";
 
 
-const ProfileOverlay = ({ gameList, loadingGames, error }) => {
+const ProfileOverlay = ({ gameList, loadingGames, error, transferDataFunction }) => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [memberSince, setMemberSince] = useState('');
@@ -78,6 +78,7 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
 
         setBio(responseBody.data.bio);
         setAvatar(responseBody.data.profile_picture);
+        transferDataFunction(responseBody.data.devices.distinctDevices);
       } catch (e) {
         console.error("An Error has occured during the fetching: ", e.message);
       }
@@ -123,61 +124,12 @@ const ProfileOverlay = ({ gameList, loadingGames, error }) => {
           </div>
         </div>
 
-        <div className="bio-section">
-          {isEditingBio ? (
-            <textarea
-              value={bio}
-              onChange={handleBioChange}
-              className="bio-textarea editable"
-            />
-          ) : (
-            <p className="bio-text">{bio}</p>
-          )}
-          <button onClick={toggleBioEditing} className="edit-bio-btn">
-            {isEditingBio ? "Sauvegarder" : "Modifier la bio"}
-          </button>
-        </div>
+        
 
         <div className="account-info">
           <h3 className="account-title_name">{username}</h3>
           <p className="account-details">{email}</p>
           <p className="account-details">Membre depuis: {memberSince}</p>
-        </div>
-
-        <div className="account-actions-game">
-          <h4>Choisir vos jeux</h4>
-          <select onChange={handleGameSelection} value="">
-            <option value="">Choisir un jeu</option>
-            {gameList.length > 0 ? (
-              gameList.map((game, index) => (
-                <option key={index} value={game.title}>
-                  {game.title}
-                </option>
-              ))
-            ) : loadingGames ? (
-              <option>Chargement...</option>
-            ) : (
-              <option>{error || "Aucun jeu disponible"}</option>
-            )}
-          </select>
-
-          <div className="selected-games">
-            {selectedGames.length === 0 ? (
-              <p>Aucun jeu sélectionné</p>
-            ) : (
-              selectedGames.map((gameTitle, index) => (
-                <div key={index} className="game-item">
-                  <p>{gameTitle}</p>
-                  <button
-                    onClick={() => handleGameRemove(gameTitle)}
-                    className="remove-game-btn"
-                  >
-                    Supprimer
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
         </div>
       </div>
       <button onClick={changeColor} className="change-color-btn">

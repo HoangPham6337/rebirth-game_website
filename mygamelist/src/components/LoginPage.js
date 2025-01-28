@@ -49,7 +49,6 @@ function LoginPage() {
     try {
       const response = await fetchWrapper("http://localhost:5001/auth/login_process", "POST", false, data);
 
-      console.log("Je suis ici: ",response)
       const responseBody = await response?.json();
 
       if (!response.ok) {
@@ -79,13 +78,18 @@ function LoginPage() {
     try {
       const queryParams = new URLSearchParams(window.location.search);
       const registrationToken = queryParams.get('token');
-      
+
       if (registrationToken) {
         const response = await fetchWrapper("http://localhost:5001/user/registration_finalization", "POST", false, {registrationToken});
 
         if (response.ok) {
           localStorage.removeItem('registrationProcessus');
           console.log("Inscription finalisée.");
+
+          queryParams.delete('token');
+          // const newUrl = `${window.location.pathname}?${queryParams.toString()}`;
+          const newUrl = '/login';
+          window.history.replaceState(null, '', newUrl);
         }
       }
     } catch (e) {

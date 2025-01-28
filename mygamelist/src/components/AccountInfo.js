@@ -27,12 +27,18 @@ const AccountInfo = () => {
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
+  const [dataTransfered, setDataTransfered] = useState([]);
   const genres = ["Aventure"];
 
+  const transferData = (data) => {
+    setDataTransfered(data);
+  }
+
+  
   useEffect(() => {
     const loadGamesByGenre = async () => {
       setLoadingGames(true);
+      setConnectedDevices(dataTransfered);
       try {
         const promises = genres.map((genre) => fetchTopRatedGamesByGenre(genre));
         const results = await Promise.all(promises);
@@ -164,6 +170,7 @@ const AccountInfo = () => {
         loadingGames={loadingGames}
         error={error}
         connectedDevices={connectedDevices}
+        transferDataFunction={transferData}
       />
 
       <div className="account-actions">

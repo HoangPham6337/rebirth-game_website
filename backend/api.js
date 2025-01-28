@@ -23,7 +23,7 @@ const corsOptions = {
 };
 
 //  Load the environment file containing the secret keys.
-dotenv.config({ path: './rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
+dotenv.config({ path: 'C:/Users/Test/Desktop/rebirth/rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
 
 // JWT Config
 const options = {
@@ -439,7 +439,7 @@ app.get('/user/account', verifyToken, async (req, res) => {
     const data = {
       bio: user.bio,
       profile_picture: user.profile_picture,
-      // Soon last devices conneted
+      devices: await apiFunctions.fetchUserDevices(user_id)
     }
 
     res.status(200).json({data, ...checkIfNewAccessToken(req)});
@@ -466,11 +466,13 @@ app.post('/user/registration_finalization', async (req, res) =>{
 });
 
 app.get('/gamelist/:user_id?', verifyToken, async (req, res) => {
-  let user_id = Number(req.params.user_id);  // Retrieving user_id from the route parameters
+  let user_id = Number(req.query.user_id);  // Retrieving user_id from the route parameters
 
+  
   // If user_id is not provided in the parameters, use the user_id from the token
   if (!user_id) user_id = req.user?.user_id;
 
+  
   try {
       // Call the getUserGameList function
       const userGameList = await apiFunctions.getUserGameList(user_id);   

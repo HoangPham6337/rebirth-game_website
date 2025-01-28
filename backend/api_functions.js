@@ -7,7 +7,7 @@ const Game = require("./models/Game");
 const User = require('./models/User.js')
 const Comment = require('./models/Comment.js');
 const Filters = require("./models/filters");;
-require('dotenv').config({ path: '/home/rds/Desktop/rebirth/backend/secret_keys.env' });
+require('dotenv').config({ path: 'C:/Users/Test/Desktop/rebirth/rebirth/backend/secret_keys.env' });
 
 
 const transporter = nodemailer.createTransport({
@@ -626,8 +626,13 @@ finalizeRegistration: async (registrationToken) => {
             throw new Error("The user has not been found.");
         }
 
-       
-       return "Game added.";
+        
+        await Game.findOneAndUpdate(
+          { game_id },
+          { $inc: { added: 1 } },
+        );
+
+       return user.game_list;
         
     } catch(e) {
       throw new Error(`An error has occured: ${e.message}`);
@@ -664,6 +669,11 @@ finalizeRegistration: async (registrationToken) => {
         if (!user) {
             throw new Error("The user has not been found.");
         }
+
+        await Game.findOneAndUpdate(
+          { game_id },
+          { $inc: { added: -1 } },
+        );
 
         return user.game_list;
     } catch (e) {
@@ -755,7 +765,27 @@ finalizeRegistration: async (registrationToken) => {
     } catch (e) {
       throw new Error(`An error has occurred: ${e.message}`);
     }
-}
+  },
+
+
+  fetchUserDevices: async (user_id) => {
+    if (!user_id) throw new Error("User no specified.");
+
+    try {
+
+      const devices = await User.aggregate([ 
+        { $match: { user_id } },
+        { $unwind: "$tokens" },
+        { $group: { _id: null, distinctDevices: { $addToSet: "$tokens.deviceInfo" } } },
+        { $project: { _id: 0, distinctDevices: 1 } }
+      ]);
+
+      return devices[0];
+
+    } catch (e) {
+      throw new Error(`An error has occured: ${e.message}`);
+    }
+  }
 
 }
 

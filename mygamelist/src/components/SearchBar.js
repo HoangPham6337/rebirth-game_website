@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./SearchBar.css";
+import fetchWrapper from "../fetchWrapper.js";
+import { jwtDecode } from "jwt-decode";
 
 const SearchBar = ({ images, onGameSelect }) => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -284,30 +286,120 @@ useEffect(() => {
   }, []);
 
   const [favorites, setFavorites] = useState([]);
+
+  const accessToken = localStorage.getItem('accessToken');
+  let accesTokenData;
+  if (accessToken) {
+    accesTokenData = jwtDecode(accessToken);
+  }
+  const user_id = accesTokenData?.user_id;
   
   useEffect(() => {
-    // Load favorites from localStorage
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    setFavorites(currentFavorites);
+      const checkIfGameInFavorites = async () => {
+        try {
+        
+          const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
+      
+          if (response.ok) {
+            const responseBody = await response?.json();
+            const currentFavorites = responseBody?.data;
+            setFavorites(currentFavorites);
+          }
+        } catch (e) {
+            console.error("An error has occured: ",e.message);
+        }
+    
+      }
+    
+       checkIfGameInFavorites();
   }, []);
 
-  const handleAddToFavorites = (game, event) => {
-    event.preventDefault(); // Prevent default action (e.g., navigating)
-    event.stopPropagation(); // Stop the event from propagating to parent elements
+
+
+  const handleAddToFavorites = async (game, event) => {
+    event.preventDefault(); // Empêche l'action par défaut (ex. navigation)
+    event.stopPropagation(); // Empêche la propagation de l'événement aux éléments parents
   
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
-      const updatedFavorites = [...currentFavorites, game];
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
-      setFavorites(updatedFavorites);
+    try {
+      const data = {
+        game_id: game.game_id,
+        user_id
+        // Ajoutez d'autres propriétés nécessaires si besoin
+      };
+  
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/add_game",
+        "POST",
+        true,
+        data
+      );
+  
+      if (response.ok) {
+        const updatedFavorites = [...favorites, game];
+        setFavorites(updatedFavorites);
+        localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+      } else {
+        console.error("Erreur lors de l'ajout du jeu aux favoris");
+      }
+    } catch (error) {
+      console.error("Erreur lors de la gestion des favoris :", error);
+    }
+  };
+
+  const handleRemoveFavorites = async (game) => {
+    if (!user_id) {
+      console.error("L'identifiant utilisateur n'est pas défini.");
+      return;
+    }
+
+    const data = {
+      user_id,
+      game_id: game.game_id
+    };
+
+    try {
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/del_game",
+        "POST",
+        true,
+        data
+      );
+
+      if (response.ok) {
+        const requestForData = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          {user_id}
+        );
+
+
+        if(requestForData.ok) {
+          const requestBody = await requestForData?.json();
+          setFavorites(requestBody?.data || []); // Mettre à jour la liste locale
+          if (requestBody.data?.newAccessToken) {
+            localStorage.setItem("accessToken", requestBody.data?.newAccessToken);
+          }
+        }
+        
+      } else {
+        console.error(
+          `Erreur lors de la suppression du favori: ${response.statusText}`
+        );
+      }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
     }
   };
   
   
 
+
   const isFavorite = (gameId) => {
     return favorites.some((fav) => fav.game_id === gameId);
   };
+  
+
   return (
     <div className="search-page">
       {isMobile && (
@@ -411,9 +503,8 @@ useEffect(() => {
           className={`add-button ${isFavorite(image.game_id) ? 'added' : ''}`}
           onClick={(e) => {
             e.stopPropagation(); // Prevent game selection when clicking on the favorite button
-            handleAddToFavorites(image, e); // Add to favorites
+            isFavorite(image.game_id) ? handleRemoveFavorites(image, e) : handleAddToFavorites(image, e); // Add to favorites
           }}
-          disabled={isFavorite(image.game_id)}
           type="button"
         >
           {isFavorite(image.game_id) ? 'Ajouté' : (

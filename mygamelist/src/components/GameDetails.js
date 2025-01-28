@@ -39,35 +39,59 @@ function GameDetails({ game, onBack, added: initiallyAdded }) {
      checkIfGameInFavorites();
     }, [game]);
 
-  const handleAddToFavorites = async () => {
-    
-    const currentFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-
+    const handleAddToFavorites = async () => {
       const data = { 
         user_id,
-        game_id:game.game_id 
-      } 
+        game_id: game.game_id 
+      };
     
-      
-       try {
-          const response = await fetchWrapper("http://localhost:5001/gamelist/add_game", "POST", true, data);
+      try {
+        const response = await fetchWrapper("http://localhost:5001/gamelist/add_game", "POST", true, data);
+    
+        if (response.ok) {
+          console.log("Jeu ajouté.");
+          setAdded(true); // Mise à jour immédiate de l'état
+        } else {
+          throw new Error("Problem encountered during list update");
+        }
+      } catch (e) {
+        console.error("An error has occurred: ", e.message);
+      }
+    };
+
+     const handleRemoveFavorites = async () => {
+        if (!user_id) {
+          console.error("L'identifiant utilisateur n'est pas défini.");
+          return;
+        }
+    
+        const data = {
+          user_id,
+          game_id: game.game_id
+        };
+    
+        try {
+          const response = await fetchWrapper(
+            "http://localhost:5001/gamelist/del_game",
+            "POST",
+            true,
+            data
+          );
     
           if (response.ok) {
-            console.log("jeu ajouté.");
+
+            setAdded(false);
+            
           } else {
-            throw new Error("Problem encountered during list update");
+            console.error(
+              `Erreur lors de la suppression du favori: ${response.statusText}`
+            );
           }
-          
+        } catch (e) {
+          console.error("Une erreur est survenue :", e.message);
+        }
+      };
     
-       } catch (e) {
-          console.error("An error has occured: ",e.message);
-       }
-    if (!currentFavorites.some((fav) => fav.game_id === game.game_id)) {
-      const updatedFavorites = [...currentFavorites, game];
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
-      setAdded(true);
-    }
-  };
 
   useEffect(() => {
     if (game.artworks && game.artworks.length > 0) {
@@ -129,8 +153,8 @@ function GameDetails({ game, onBack, added: initiallyAdded }) {
         />
         <button
           className={`add-button ${added ? 'added' : ''}`}
-          onClick={handleAddToFavorites}
-          disabled={added}
+          onClick={added ? handleRemoveFavorites : handleAddToFavorites}
+          
         >
           {added ? 'Ajouté' : (
             <svg

@@ -10,77 +10,140 @@ const Favorites = () => {
   const [selectedGame, setSelectedGame] = useState(null);
   const navigate = useNavigate();
 
-  const accessToken = localStorage.getItem('accessToken');
-    let accesTokenData;
-    if (accessToken) {
+  // Décodage du token pour récupérer l'utilisateur connecté
+  const accessToken = localStorage.getItem("accessToken");
+  let accesTokenData = null;
+  if (accessToken) {
+    try {
       accesTokenData = jwtDecode(accessToken);
+    } catch (e) {
+      console.error("Erreur de décodage du token:", e.message);
     }
-    const user_id = accesTokenData?.user_id;
-
-
-  useEffect(() => {
-   const fetchUserList = async () => {
-  try {
-   
-    const response = await fetchWrapper("http://localhost:5001/gamelist/", "GET", true, { user_id } );
-
-    if (response.ok) {
-      const responseBody = await response?.json();
-      const userGameList = responseBody?.data;
-      console.log(userGameList)
-      setFavorites(userGameList);
-    }
-
-  } catch (e) {
-      console.error("An error has occured: ",e.message);
   }
+  const user_id = accesTokenData?.user_id;
 
-   }
-
-   fetchUserList();
-  }, [favorites]);
-
-  const handleRemoveFavorite = async (gameId) => {
-    
-    const data = { 
-      user_id,
-      game_id:gameId 
-    } 
   
-   try {
-    console.log("clique");
-      const response = await fetchWrapper("http://localhost:5001/gamelist/del_game", "POST", true, data);
+  // Récupérer les favoris depuis l'API
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      if (!user_id) {
+        console.error("L'identifiant utilisateur n'est pas défini.");
+        return;
+      }
+
+      try {
+        const response = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          { user_id } // Passer le user_id en paramètre
+        );
+
+        if (response.ok) {
+          const responseBody = await response.json();
+          setFavorites(responseBody?.data || []);
+          if (responseBody?.newAccessToken) {
+            localStorage.setItem("accessToken", responseBody?.newAccessToken);
+          }
+        } else {
+          console.error(
+            `Erreur lors de la récupération des favoris: ${response.statusText}`
+          );
+        }
+      } catch (e) {
+        console.error("Une erreur est survenue :", e.message);
+      }
+    };
+
+    fetchFavorites();
+  }, [user_id]);
+
+  
+
+  // Suppression d'un favori
+  const handleRemoveFavorite = async (gameId) => {
+    if (!user_id) {
+      console.error("L'identifiant utilisateur n'est pas défini.");
+      return;
+    }
+
+    const data = {
+      user_id,
+      game_id: gameId,
+    };
+
+    try {
+      const response = await fetchWrapper(
+        "http://localhost:5001/gamelist/del_game",
+        "POST",
+        true,
+        data
+      );
 
       if (response.ok) {
-        const responseBody = await response?.json();
-        console.log("Valeur du corps de la response:",responseBody)
-        const updatedFavorites =  responseBody?.data;
-        setFavorites(updatedFavorites);
-        console.log("Jeu supprimé", gameId)
+        const requestForData = await fetchWrapper(
+          "http://localhost:5001/gamelist/",
+          "GET",
+          true,
+          {user_id}
+        );
+
+        if(requestForData.ok) {
+          const requestBody = await requestForData?.json();
+          setFavorites(requestBody?.data || []); // Mettre à jour la liste locale
+          if (requestBody.data?.newAccessToken) {
+            localStorage.setItem("accessToken", requestBody.data?.newAccessToken);
+          }
+        }
         
       } else {
-        throw new Error("Problem encountered during list update");
+        console.error(
+          `Erreur lors de la suppression du favori: ${response.statusText}`
+        );
       }
-      
-
-   } catch (e) {
-      console.error("An error has occured: ",e.message);
-   }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
+    }
   };
 
-  const handleGameSelect = (game) => {
-    setSelectedGame(game);
+  // Sélection d'un jeu pour afficher ses détails
+  const handleGameSelect = async (game) => {
+    // setSelectedGame(game);
+    try {
+      // Fetch game details using the game_id from the backend
+      const response = await fetchWrapper(
+        `http://localhost:5001/game/${game.game_id}`,
+        "GET",
+        true
+      );
+  
+      if (response.ok) {
+        const detailedGame = await response.json();
+        setSelectedGame(detailedGame); // Set the detailed game in state
+      } else {
+        console.error(
+          `Erreur lors de la récupération des détails du jeu: ${response.statusText}`
+        );
+      }
+    } catch (e) {
+      console.error("Une erreur est survenue :", e.message);
+    }
     window.scrollTo(0, 0);
   };
 
+  // Retour à la liste des favoris
   const handleBack = () => {
     setSelectedGame(null);
   };
 
+  // Rendu des détails d'un jeu si sélectionné
   if (selectedGame) {
+    console.log(selectedGame)
     return <GameDetails game={selectedGame} onBack={handleBack} added />;
   }
+  
 
+  // Rendu principal
   return (
     <div className="favorites">
       <button className="back-button" onClick={() => navigate(-1)}>
@@ -108,7 +171,7 @@ const Favorites = () => {
               <p className="favorite-title">{game.title}</p>
               <button
                 onClick={(e) => {
-                  e.stopPropagation(); // Prevent triggering the click event for opening details
+                  e.stopPropagation(); // Empêche l'ouverture des détails
                   handleRemoveFavorite(game.game_id);
                 }}
                 className="remove-button"
