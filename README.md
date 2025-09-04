@@ -1,76 +1,77 @@
-# Projet Rebirth
+# Project Rebirth
+**Original project link in French**: https://gitlab.sorbonne-paris-nord.fr/12201950/rebirth
 
-Rebirth est une plateforme complète de gestion et d'affichage de données sur les jeux vidéo. Elle collecte, traite et visualise des données sur les jeux pour offrir une expérience web interactive et dynamique aux utilisateurs. Ce projet combine un backend robuste avec un frontend riche en fonctionnalités.
+Rebirth is a comprehensive platform for managing and displaying video game data. It collects, processes, and visualizes game data to offer an interactive and dynamic web experience for users. This project combines a robust backend with a feature-rich frontend.
 
-## Fonctionnalités
+## Features
 
 ### Backend
-- **Collecte de données** : Récupération des données via des API telles que RAWG et IGDB, garantissant des informations actualisées et détaillées.
-- **Gestion de base de données** : Intégration avec MongoDB et schémas de données pour les jeux et les filtres.
-- **Services API** :
-  - Recherche de jeux selon différents attributs (titre, genre, développeur, etc.).
-  - Récupération des jeux les mieux notés, des nouvelles sorties ou des jeux basés sur des filtres comme les thèmes ou les plateformes.
+- **Data Collection**: Retrieves data via APIs such as RAWG and IGDB, ensuring up-to-date and detailed information.
+- **Database Management**: Integration with MongoDB and data schemas for games and filters.
+- **API Services**:
+        - Search for games based on various attributes (title, genre, developer, etc.).
+        - Retrieve top-rated games, new releases, or games based on filters such as themes or platforms.
   
 ### Frontend
-- **Design responsive** : Développé avec React pour des interactions dynamiques et conviviales.
-- **Recherche et filtres** : Fonctionnalité de recherche complète avec des filtres avancés (genres, thèmes, etc.).
-- **Détails des jeux** : Pages d'informations détaillées pour chaque jeu, incluant notes, descriptions et contenu multimédia.
-- **Authentification** : Gestion des utilisateurs avec des fonctionnalités comme la connexion, l'inscription et les paramètres de compte.
+- **Responsive Design**: Developed with React for dynamic and user-friendly interactions.
+- **Search and Filters**: Comprehensive search functionality with advanced filters (genres, themes, etc.).
+- **Game Details**: Detailed information pages for each game, including ratings, descriptions, and multimedia content.
+- **Authentication**: User management with features such as login, registration, and account settings.
 
-## Structure du projet
+## Project Structure 
 ```
 Rebirth/
-├── GenerateDATA1.0/      
-│   ├── Aperçu : Contient des scripts et des fichiers JSON pour la collecte initiale de données via l'API RAWG.
-│   └── Suit la progression à l'aide d'un fichier de suivi et stocke les données des jeux au format JSON.
-├── GenerateDATA2.0/      
-│   ├── Aperçu : Contient des scripts avancés pour la collecte de données, incluant le support multilingue et la traduction des données.
-│   └── Inclut des outils pour nettoyer, traduire et traiter les données de jeux à partir de l'API IGDB.
-├── backend/                         
-│   ├── .gitignore                   # Fichier pour exclure des fichiers/dossiers du contrôle de version Git
-│   ├── GamesDATA.json               # Fichier JSON contenant les données des jeux
-│   ├── api.js                       # Fichier principal pour les routes API
-│   ├── api_functions.js             # Fichier contenant les fonctions principales utilisées par l'API
-│   ├── genUser.js                   # Script pour générer des utilisateurs fictifs
-│   ├── index.js                     # Script pour importer des données JSON dans MongoDB
-│   ├── jest.config.js               # Configuration de Jest pour les tests
-│   ├── package.json                 # Fichier de configuration des dépendances backend
-│   ├── package-lock.json            # Fichier de verrouillage des dépendances backend
-│   ├── secret_keys.env              # Fichier contenant les clés secrètes (JWT, etc.)
-│   ├── models/                      # Modèles Mongoose pour MongoDB
-│   │   ├── Comment.js               # Schéma pour les commentaires
-│   │   ├── Game.js                  # Schéma pour les données de jeux
-│   │   ├── User.js                  # Schéma pour les utilisateurs
-│   │   └── filters.js               # Schéma pour les filtres de recherche
-│   ├── _tests_/                     # Dossier contenant les tests
-│   │   ├── integration/             
-│   │   │   └── app.test.js          # Tests d'intégration pour les fonctionnalités globales
-│   │   └── unit/                    
-│   │       └── unit_test.test.js    # Tests unitaires pour des fonctions spécifiques                
+├── GenerateDATA1.0/
+│   ├── Overview: Contains scripts and JSON files for initial data collection via the RAWG API.
+│   └── Tracks progress using a tracking file and stores game data in JSON format.
+├── GenerateDATA2.0/
+│   ├── Overview: Contains advanced scripts for data collection, including multilingual support and data translation.
+│   └── Includes tools for cleaning, translating, and processing game data from the IGDB API.
+├── backend/
+│   ├── .gitignore                   # File to exclude files/folders from Git version control
+│   ├── GamesDATA.json               # JSON file containing game data
+│   ├── api.js                       # Main file for API routes
+│   ├── api_functions.js             # File containing the main functions used by the API
+│   ├── genUser.js                   # Script to generate dummy users
+│   ├── index.js                     # Script to import JSON data into MongoDB
+│   ├── jest.config.js               # Jest configuration for tests
+│   ├── package.json                 # Backend dependencies configuration file
+│   ├── package-lock.json            # Backend dependencies lock file
+│   ├── secret_keys.env              # File containing secret keys (JWT, etc.)
+│   ├── models/                      # Mongoose models for MongoDB
+│   │   ├── Comment.js               # Schema for comments
+│   │   ├── Game.js                  # Schema for game data
+│   │   ├── User.js                  # Schema for users
+│   │   └── filters.js               # Schema for search filters
+│   ├── _tests_/                     # Folder containing tests
+│   │   ├── integration/
+│   │   │   └── app.test.js          # Integration tests for global functionalities
+│   │   └── unit/
+│   │       └── unit_test.test.js    # Unit tests for specific functions
 ├── mygamelist
 │   ├── README.
 │   ├── babel.config.
 │   ├── cookies.
 │   ├── jest.config.
 │   ├── vite.config.
-│   ├── package.json                 # Dépendances et scripts pour le frontend
+│   ├── package.json                 # Frontend dependencies and scripts
 │   ├── public
 │   │   ├── index.
-│   │   ├── manifest.json            # Fichier de configuration pour PWA
-│   │   ├── robots.txt               # Directives pour les robots de moteurs de recherche
+│   │   ├── manifest.json            # Configuration file for PWA
+│   │   ├── robots.txt               # Directives for search engine robots
 │   │   └── images
 │   ├── server
 │   │   ├── API_Documentation.docx
-│   │   ├── app.js                   # Script Node.js serveur
-│   │   ├── Schemas/                 # Contient les schémas utilisés pour MongoDB
-│   │   └── __tests__/               # Dossier pour les tests d'intégration et unitaires
+│   │   ├── app.js                   # Node.js server script
+│   │   ├── Schemas/                 # Contains schemas used for MongoDB
+│   │   └── __tests__/               # Folder for integration and unit tests
 │   └── src
 │       ├── App.js
-│       ├── components/              # Dossier pour les composants React
+│       ├── components/              # Folder for React components
 ├── schema/
-│   ├── database_schema/             # Schémas de la base de données
-│   │   └── database_schema.drawio   # Diagramme du schéma de la base
-│   ├── sequence_schema/             # Diagrammes de séquence
+│   ├── database_schema/             # Database schemas
+│   │   └── database_schema.drawio   # Database schema diagram
+│   ├── sequence_schema/             # Sequence diagrams
 │       ├── Game Search.txt
 │       ├── User Interaction.txt
 │       └── User Management.txt
@@ -79,59 +80,57 @@ Rebirth/
 ├── README.md
 ```
 
-## Technologies utilisées
+## Technologies Used
 
 ### Backend
-- **Node.js** : Serveur API et logique métier.
-- **Express.js** : Middleware pour les points de terminaison API.
-- **MongoDB** : Base de données NoSQL pour les données des jeux et des filtres.
-- **Mongoose** : Object-Document Mapping pour MongoDB.
+- **Node.js**: API server and business logic.
+- **Express.js**: Middleware for API endpoints.
+- **MongoDB**: NoSQL database for game and filter data.
+- **Mongoose**: Object-Document Mapping for MongoDB.
 
 ### Frontend
-- **React** : Développement de l'interface utilisateur.
-- **CSS** : Style des composants et des pages.
+- **React**: User interface development.
+- **CSS**: Styling for components and pages.
 
-### Outils supplémentaires
-- **Jest** : Framework de tests.
-- **Concurrently** : Exécution simultanée de plusieurs scripts pendant le développement.
+### Additional Tools
+- **Jest** : Testing framework.
+- **Concurrently** : Simultaneous execution of multiple scripts during development.
 
 ## Installation
 
-1. Cloner le dépôt :
+1. Clone the repository:
 ```bash
 git clone https://gitlab.sorbonne-paris-nord.fr/12201950/rebirth.git
 cd rebirth
 ```
 
-2. Installer les dépendances pour le backend :
+2. Install backend dependencies:
 ```bash
 cd backend
 npm install
 ```
 
-3. Installer les dépendances pour le frontend :
+3. Install frontend dependencies:
 ```bash
 cd ../mygamelist
 npm install
 ```
-4. Lancer la construction de la base de données (Dans le dossier racine du projet):
+4. Start database (in the project root folder):
 ```bash
 npm run bdd
 ```
 
-5. Lancer le projet (Dans le dossier racine du projet):
+5. Start the project (in the project root folder):
 ```bash
 npm run start
 ```
 
-5. Ouvrir http://localhost:3000 pour voir l'application(ce fait automatiquement normalement).
+5. Open http://localhost:3000 to view the application (this usually happens automatically).
 
-## Utilisation
+## Usage
+- Search for games by title, genre, publisher, and other attributes.
+- View detailed information about specific games.
+- Manage user accounts and personalized game lists.
 
-- Rechercher des jeux par titre, genre, éditeur et autres attributs.
-- Consulter des informations détaillées sur des jeux spécifiques.
-- Gérer les comptes utilisateurs et les listes de jeux personnalisées.
-
-## Licence
-Ce projet est sous licence MIT. 
-
+## License
+This project is licensed under MIT.
