@@ -37,7 +37,7 @@ Rebirth/
 │   ├── jest.config.js               # Jest configuration for tests
 │   ├── package.json                 # Backend dependencies configuration file
 │   ├── package-lock.json            # Backend dependencies lock file
-│   ├── secret_keys.env              # File containing secret keys (JWT, etc.)
+│   ├── .env.example                 # Copy to .env and fill in the secret keys (JWT, etc.)
 │   ├── models/                      # Mongoose models for MongoDB
 │   │   ├── Comment.js               # Schema for comments
 │   │   ├── Game.js                  # Schema for game data

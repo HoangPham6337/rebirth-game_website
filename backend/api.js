@@ -23,7 +23,7 @@ const corsOptions = {
 };
 
 //  Load the environment file containing the secret keys.
-dotenv.config({ path: 'C:/Users/Test/Desktop/rebirth/rebirth/backend/secret_keys.env' }); // Didn't work with a relative path, so you'll have to adapt it to your system.
+dotenv.config({ path: `${__dirname}/.env` }); // Copy .env.example to .env and fill it in.
 
 // JWT Config
 const options = {
@@ -36,7 +36,7 @@ const options = {
 // Middleware
 app.use(cors(corsOptions));
 app.use(bodyParser.json());
-app.use(cookieParser("REMOVED")); // Makes it easier to handle cookies
+app.use(cookieParser(process.env.COOKIE_SECRET)); // Makes it easier to handle cookies
 
 
 

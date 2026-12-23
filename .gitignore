@@ -14,6 +14,9 @@ node_modules
 
 # misc
 .DS_Store
+.env
+secret_keys.env
+session_secret.env
 .env.local
 .env.development.local
 .env.test.local

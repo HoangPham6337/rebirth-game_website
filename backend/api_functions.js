@@ -7,7 +7,7 @@ const Game = require("./models/Game");
 const User = require('./models/User.js')
 const Comment = require('./models/Comment.js');
 const Filters = require("./models/filters");;
-require('dotenv').config({ path: 'C:/Users/Test/Desktop/rebirth/rebirth/backend/secret_keys.env' });
+require('dotenv').config({ path: `${__dirname}/.env` });
 
 
 const transporter = nodemailer.createTransport({
